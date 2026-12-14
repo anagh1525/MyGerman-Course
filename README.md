@@ -2,7 +2,7 @@
 
 Your A1 German course ("Anagh's Deutschkurs") as a personal website:
 
-- **The course, unchanged.** All 85 lessons, revisions and weekly exams, audio, role-plays, tests, grammar glossary and progress view, exactly as in the Claude artifact.
+- **The course, unchanged.** All 86 lessons, revisions and weekly exams, audio, role-plays, tests, grammar glossary and progress view, exactly as in the Claude artifact.
 - **Sign in** with Google or email and password (Firebase Authentication).
 - **Progress saved to your account** in Cloud Firestore: lesson parts, flashcards, test scores, homework, mistakes and study days. It also keeps working offline and syncs when you're back online.
 - **Dashboard** with a one-tap **Resume**, learning streak and 16-week calendar, scores, and a map of every week and lesson.
