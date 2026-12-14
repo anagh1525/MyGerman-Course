@@ -8,6 +8,7 @@ import { currentUser, signOut } from '../firebase/auth.js';
 import { createProgressStore } from '../firebase/progress.js';
 import { buildSummary } from '../lib/summary.js';
 import { claimLocalCourseState } from '../lib/local.js';
+import { aiTutorEnabled, createTutor } from '../firebase/ai-tutor.js';
 
 const $ = (id) => document.getElementById(id);
 const reveal = () => document.documentElement.classList.remove('dk-pending');
@@ -169,11 +170,15 @@ async function main() {
     set(body) { return queueWrite(body && body.state); },
   };
 
+  let tutor = null;
   resolveBridge({
     use(name) {
       if (name === 'db') return Promise.resolve({ doc: () => progressDoc });
       if (name === 'user') return Promise.resolve({ id: async () => user.uid });
-      // 'sample' (Claude checking free answers) only exists inside Claude; the course falls back to its built-in checker.
+      // 'sample' is how the course asks for a teacher to grade free answers and homework. Inside
+      // Claude that is Claude; here it is Gemini (see src/firebase/ai-tutor.js). If the tutor is
+      // switched off or fails, the course falls back to its built-in checker.
+      if (name === 'sample' && aiTutorEnabled) return Promise.resolve(tutor || (tutor = createTutor(user.uid)));
       return Promise.reject(unavailable('capability_disabled'));
     },
   });

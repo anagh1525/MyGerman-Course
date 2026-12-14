@@ -2,6 +2,7 @@
 // These are public client identifiers, not secrets: access is enforced by Firestore rules
 // and by the authorised-domains list in Firebase Authentication.
 import { initializeApp } from 'firebase/app';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import { getAuth, connectAuthEmulator } from 'firebase/auth';
 import { initializeFirestore, connectFirestoreEmulator, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
 
@@ -31,6 +32,11 @@ export let app = null, auth = null, db = null;
 
 if (firebaseReady) {
   app = initializeApp(config);
+  // Optional App Check (reCAPTCHA Enterprise): proves requests come from this website, so nobody
+  // else can spend the AI tutor's free Gemini quota. Off unless VITE_RECAPTCHA_SITE_KEY is set.
+  if (!useEmulators && env.VITE_RECAPTCHA_SITE_KEY) {
+    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(env.VITE_RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled: true });
+  }
   auth = getAuth(app);
   // Offline cache: progress keeps working on a train and syncs when you're back online.
   db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });

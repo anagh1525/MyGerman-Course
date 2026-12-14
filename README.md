@@ -8,6 +8,7 @@ Your A1 German course ("Anagh's Deutschkurs") as a personal website:
 - **Dashboard** with a one-tap **Resume**, learning streak and 16-week calendar, scores, and a map of every week and lesson.
 - **Live cross-device sync**: study on your phone and your laptop's open course tab updates by itself.
 - **Secure rules**: each learner can read and write only their own data (tested, see `tests/`).
+- **AI tutor**: free answers, role-plays and homework are graded by Google Gemini (Firebase AI Logic, free tier). Its mistake tags feed the course's mistake log, so warm-ups, revisions and review days adapt to you, as in Claude.
 - **Free tier only**: Firebase Spark plan and Vercel Hobby. One runtime dependency (`firebase`); `vite` builds it.
 
 | Page | What it is |
@@ -43,7 +44,8 @@ Then follow:
 │   ├── firebase/
 │   │   ├── config.js          Firebase init from env variables (+ emulator switch)
 │   │   ├── auth.js            Google + email/password sign-in, friendly error messages
-│   │   └── progress.js        Firestore storage: per-lesson documents, batched writes, live watch
+│   │   ├── progress.js        Firestore storage: per-lesson documents, batched writes, live watch
+│   │   └── ai-tutor.js        Gemini (Firebase AI Logic) grading behind the course's AI calls
 │   ├── lib/
 │   │   ├── summary.js         Dashboard summary built from the course's own scoring logic
 │   │   ├── streak.js          Streak and calendar maths
@@ -76,5 +78,5 @@ Then follow:
 
 ## What changes compared with the Claude artifact
 
-- Free-text answers are checked by the course's **built-in rules** instead of by Claude (Claude isn't available outside claude.ai). Every exercise still works.
+- Free-text answers are checked by **Google Gemini** (the "AI tutor") instead of Claude. Turn it on once in the Firebase console (docs/SETUP.md, step 5). When it's off, busy or over the daily cap, the course's **built-in rules** check answers, and every exercise still works.
 - Lines in the course that say "ask me in chat" still refer to your Claude chat, where new weeks of the course are written.
