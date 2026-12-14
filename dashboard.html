@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deutschkurs · My dashboard</title>
+<meta name="theme-color" content="#2340B8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/src/styles/app.css">
+</head>
+<body>
+<header class="band">
+  <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="band-in gut">
+    <a class="brand" href="/dashboard.html"><span class="mark" aria-hidden="true">De</span><span class="brand-t"><strong>Deutschkurs</strong><span id="who">My dashboard</span></span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="/dashboard.html" aria-current="page">Dashboard</a>
+      <a href="/course.html#lesson">Course</a>
+      <a href="/course.html#progress">Detailed progress</a>
+      <button type="button" id="signOutBtn">Sign out</button>
+    </nav>
+  </div>
+</header>
+
+<main class="gut" id="main">
+  <div id="loading" class="spinner" style="margin-top:24px">Loading your progress…</div>
+  <div id="dash" hidden></div>
+</main>
+<script type="module" src="/src/pages/dashboard.js"></script>
+</body>
+</html>

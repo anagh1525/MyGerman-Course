@@ -1,0 +1,12 @@
+node_modules/
+dist/
+course.html
+.env
+.env.*
+!.env.example
+.firebaserc
+.vercel/
+*.log
+.DS_Store
+firebase-debug.log*
+firestore-debug.log*

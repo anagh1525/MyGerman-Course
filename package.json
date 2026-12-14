@@ -1,0 +1,25 @@
+{
+  "name": "deutschkurs-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Personal German learning website: the Deutschkurs course with Firebase sign-in and synced progress.",
+  "type": "module",
+  "scripts": {
+    "course": "node scripts/build-course.mjs",
+    "dev": "npm run course && vite",
+    "build": "npm run course && vite build",
+    "preview": "vite preview",
+    "emulators": "npx -y firebase-tools@latest emulators:start --only auth,firestore --project demo-deutschkurs",
+    "test:rules": "npx -y firebase-tools@latest emulators:exec --only firestore --project demo-deutschkurs \"node --test tests/firestore.rules.test.js\""
+  },
+  "dependencies": {
+    "firebase": "^13.5.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "vite": "^8.4.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
