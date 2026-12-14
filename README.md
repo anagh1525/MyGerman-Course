@@ -2,20 +2,23 @@
 
 Your A1 German course ("Anagh's Deutschkurs") as a personal website:
 
-- **The course, unchanged.** All 86 lessons, revisions and weekly exams, audio, role-plays, tests, grammar glossary and progress view, exactly as in the Claude artifact.
+- **The course, unchanged.** For approved accounts: all 86 lessons, revisions and weekly exams, audio, role-plays, tests, grammar glossary and progress view, exactly as in the Claude artifact.
 - **Sign in** with Google or email and password (Firebase Authentication).
 - **Progress saved to your account** in Cloud Firestore: lesson parts, flashcards, test scores, homework, mistakes and study days. It also keeps working offline and syncs when you're back online.
 - **Dashboard** with a one-tap **Resume**, learning streak and 16-week calendar, scores, and a map of every week and lesson.
 - **Live cross-device sync**: study on your phone and your laptop's open course tab updates by itself.
 - **Secure rules**: each learner can read and write only their own data (tested, see `tests/`).
+- **Demo and full access**: visitors and new accounts get a public course overview and the first three lessons; you approve accounts for the full course in the Firebase Console. The full course is served only by a server-side check, never as a public file. See [docs/ACCESS.md](docs/ACCESS.md).
 - **AI tutor**: free answers, role-plays and homework are graded by Google Gemini (Firebase AI Logic, free tier). Its mistake tags feed the course's mistake log, so warm-ups, revisions and review days adapt to you, as in Claude.
-- **Free tier only**: Firebase Spark plan and Vercel Hobby. One runtime dependency (`firebase`); `vite` builds it.
+- **Free tier only**: Firebase Spark plan and Vercel Hobby (one serverless function). Runtime dependencies: `firebase` (browser) and `jose` (token check in the function); `vite` builds it.
 
 | Page | What it is |
 | --- | --- |
-| `/` | Sign-in and sign-up |
-| `/dashboard.html` | Your dashboard |
-| `/course.html` | The course (needs sign-in) |
+| `/` | Sign-in and sign-up (with the access notice) |
+| `/overview.html` | Public course overview: roadmap, structure, method, free lessons |
+| `/dashboard.html` | Your dashboard (shows "waiting for approval" until you approve the account) |
+| `/course.html` | The course: full for approved accounts, the free sample lessons for everyone else |
+| `/api/course-app` | Serverless function: sends the full course to approved accounts only |
 
 ## Quick start
 
@@ -29,33 +32,44 @@ Then follow:
 
 1. [docs/SETUP.md](docs/SETUP.md): Firebase console (sign-in methods, Firestore, rules). About 10 minutes.
 2. [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): GitHub and Vercel, step by step.
-3. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how it's built, data model, updating the course later.
+3. [docs/ACCESS.md](docs/ACCESS.md): approving, disabling and revoking users in the Firebase Console.
+4. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how it's built, data model, updating the course later.
 
 ## Project structure
 
 ```
 .
 ├── index.html                 Sign-in page
+├── overview.html              Public course overview
 ├── dashboard.html             Dashboard
+├── api/
+│   ├── course-app.js          Vercel function: the full course, for approved accounts only
+│   └── _lib/access.js         Verifies the Firebase ID token, reads approved / disabled
 ├── course-source/
 │   └── deutschkurs.html       The course, exactly as exported from Claude (do not edit by hand)
-├── scripts/build-course.mjs   Builds course.html from it (adds the Firebase bridge, nothing else)
+├── scripts/
+│   ├── build-course.mjs       Builds course.html, the demo and the course map from it
+│   ├── course-lib.mjs         Splits the course into page, full script and lesson sections (build + API)
+│   └── course-demo.mjs        Cuts the course script down to the sample lessons
 ├── src/
 │   ├── firebase/
 │   │   ├── config.js          Firebase app + Auth init from env variables (+ emulator switch)
 │   │   ├── db.js              Cloud Firestore (only loaded by the dashboard and the course)
 │   │   ├── auth.js            Google + email/password sign-in, friendly error messages
 │   │   ├── progress.js        Firestore storage: per-lesson documents, batched writes, live watch
+│   │   ├── access.js          Creates users/{uid} with approved: false, watches access, fetches the course
 │   │   └── ai-tutor.js        Gemini (Firebase AI Logic) grading behind the course's AI calls
 │   ├── lib/
 │   │   ├── summary.js         Dashboard summary built from the course's own scoring logic
 │   │   ├── streak.js          Streak and calendar maths
 │   │   ├── local.js           Per-user local copy (no mixing on shared computers)
+│   │   ├── consent.js         The access notice accepted at registration
 │   │   └── dom.js             Small helpers
 │   ├── pages/
 │   │   ├── login.js
 │   │   ├── dashboard.js
-│   │   └── course-bridge.js   Connects the course's save system to Firebase
+│   │   ├── overview.js
+│   │   └── course-bridge.js   Full course or demo; connects the course's save system to Firebase
 │   └── styles/app.css         Shared look (tokens copied from the course)
 ├── public/favicon.svg         (public/course-assets/ is generated by the build)
 ├── firestore.rules            Security rules
@@ -80,7 +94,7 @@ Then follow:
 | `npm run emulators` | Local Firebase (auth + Firestore) for testing, needs Java |
 | `npm run test:rules` | Runs the security-rules tests against the emulator |
 | `npm run audit:course` | Checks every exercise, answer and lesson page of the course (needs Playwright, see the file) |
-| `npm run test:e2e` | Clicks through the whole site against the emulators: sign-in, saving, dashboard, resume, sync, import (needs Playwright, see the file) |
+| `npm run test:e2e` | Clicks through the whole site against the emulators: demo, registration and consent, approval, revocation, saving, dashboard, resume, sync, import (needs Playwright, see the file) |
 
 ## What changes compared with the Claude artifact
 

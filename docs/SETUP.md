@@ -34,6 +34,7 @@ npx firebase-tools deploy --only firestore:rules
 What the rules allow:
 
 - A signed-in learner can read and write only `users/{their uid}` and the documents under it.
+- Learners can never change their own access: `approved` can only start as `false`, `disabled` is yours alone, and the user document can't be deleted. You approve, disable and revoke accounts in the console: see [ACCESS.md](ACCESS.md).
 - Writes must have the expected fields and types, and size limits stop runaway documents.
 - Nobody can list all users, and every other path in the database is closed.
 

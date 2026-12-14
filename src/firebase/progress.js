@@ -8,12 +8,13 @@
 // Sharding by lesson keeps every document far below Firestore's 1 MiB limit for the whole
 // course, and each save only writes the lessons that actually changed.
 import {
-  doc, collection, getDoc, getDocs, writeBatch, onSnapshot, serverTimestamp,
+  doc, collection, getDoc, getDocs, writeBatch, onSnapshot, serverTimestamp, deleteField,
 } from 'firebase/firestore';
 import { db } from './db.js';
 
 const SCHEMA = 1;
 const MAX_BATCH = 450; // Firestore allows 500 writes per batch.
+const SUMMARY_FIELDS = ['current', 'stats', 'lessons', 'activeDays', 'needsRefresh', 'updatedAt', 'lastActiveAt', 'schema'];
 
 export function splitState(state) {
   const { lessons = {}, ...core } = state || {};
@@ -99,12 +100,16 @@ export function createProgressStore(uid) {
 
   async function deleteAll() {
     await load();
-    const refs = [coreRef, userRef, ...[...written.keys()].filter((k) => k !== 'core').map((id) => doc(lessonsCol, id))];
+    const refs = [coreRef, ...[...written.keys()].filter((k) => k !== 'core').map((id) => doc(lessonsCol, id))];
     for (let i = 0; i < refs.length; i += MAX_BATCH) {
       const batch = writeBatch(db);
       refs.slice(i, i + MAX_BATCH).forEach((r) => batch.delete(r));
       await batch.commit();
     }
+    // users/{uid} also holds the account's access (approved / disabled), which only the course
+    // owner may change, so it is kept: only the progress summary is removed from it.
+    const clear = Object.fromEntries(SUMMARY_FIELDS.map((k) => [k, deleteField()]));
+    await writeBatch(db).set(userRef, clear, { merge: true }).commit();
     written.clear(); lastSummary = null;
   }
 

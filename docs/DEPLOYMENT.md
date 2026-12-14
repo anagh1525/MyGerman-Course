@@ -12,12 +12,12 @@ npm install
 npm run build
 ```
 
-You should see `dist/index.html`, `dist/dashboard.html` and `dist/course.html`.
+You should see `dist/index.html`, `dist/overview.html`, `dist/dashboard.html`, `dist/course.html` and `dist/course-assets/demo-app.<hash>.js` (the free sample lessons). The full course is not in `dist/`: the function in `api/course-app.js` serves it to approved accounts (see [ACCESS.md](ACCESS.md)).
 
 ## 2. Put it on GitHub
 
 1. Go to [github.com/new](https://github.com/new).
-2. Name it, e.g. `deutschkurs-web`. Choose **Private**. Don't add a README, .gitignore or licence (the project has them).
+2. Name it, e.g. `deutschkurs-web`. Choose **Private** (required: the repository contains the complete course). Don't add a README, .gitignore or licence (the project has them).
 3. Create the repository, then in the project folder:
 
 ```bash
@@ -74,5 +74,6 @@ If you change the env variables in Vercel, redeploy (**Deployments → ⋯ → R
 | "Firebase isn't configured yet (missing …)" | Env variables are missing in Vercel. Add them and redeploy. |
 | Course says "Saved in this browser" and a yellow bar "Could not reach your account" | Rules aren't published, or Firestore isn't created (SETUP steps 2 and 3). |
 | Google popup closes straight away on a phone | Allow popups for the site; the site also falls back to a full-page redirect. If the redirect then returns without signing you in (Safari, Firefox), do the optional "Google sign-in by redirect" step in SETUP.md. |
+| Approved account still sees the sample lessons, or the course says "We couldn’t check your access" | Check the user's `approved` field is the boolean **true** (ACCESS.md). In Vercel → Deployments → the deployment → **Functions** / **Logs**, look at `/api/course-app`: `server_not_configured` means `VITE_FIREBASE_PROJECT_ID` is missing; `firestore_denied` means the new rules aren't published. |
 | Course content looks wrong after an update | Run `npm run audit:course` (see ARCHITECTURE.md, "Updating the course"). |
 | Build fails with "Could not find the … marker" | The course file in `course-source/` changed shape. See ARCHITECTURE.md, "Updating the course". |

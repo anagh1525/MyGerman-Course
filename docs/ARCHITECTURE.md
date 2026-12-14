@@ -12,7 +12,13 @@ The course artifact already had a storage layer: in Claude it saves progress to 
 4. A few label changes, so the checker is called "AI tutor" instead of Claude.
 5. Colour fallbacks for older browsers without CSS `color-mix()` (Safari before 16.2).
 
-It then moves the course script (about 2.4 MB) out of the page into `public/course-assets/course-app.<hash>.js`. The file name changes whenever the content changes, so browsers cache it for a year: a return visit downloads only the 190 KB page (36 KB compressed) instead of 2.6 MB.
+It then splits the result three ways (`scripts/course-lib.mjs`, `scripts/course-demo.mjs`):
+
+- **`course.html`** (public): the page around the course (header, styles, plan and how-it-works views) and the sections of the sample lessons only.
+- **`public/course-assets/demo-app.<hash>.js`** (public): the demo. The build parses the course script, cuts `LESSONS` down to the sample lessons (Week 1, Lessons 1–3) and drops every declaration nothing uses any more: the other lessons, revisions, exams, recall sets and question banks. About 0.3 MB instead of 2.4 MB. Where engine code still names a later lesson, that lesson is a locked stub with only its id and title.
+- **The full course** (not public): the whole script plus the Week 1–2 lesson sections that aren't samples. It is never written to `dist/`. `api/course-app.js` builds it from `course-source/` on the server and sends it to approved accounts (see below and [ACCESS.md](ACCESS.md)).
+
+The build also writes `src/generated/course-map.json` (titles, grammar topics, parts) for the public overview page.
 
 The sign-in page loads only Firebase Auth (44 KB compressed). Firestore is in `src/firebase/db.js`, which only the dashboard and the course import.
 
@@ -28,21 +34,30 @@ Inside Claude, the course calls `window.claude.use('sample')` and uses the retur
 ## Flow
 
 ```
+Overview (/overview.html, public) ──► Course (/course.html) ── not signed in ──► demo (Lessons 1–3, this browser only)
 Sign in (/)  ──►  Dashboard (/dashboard.html)  ──Resume──►  Course (/course.html?lesson=ID)
-                     ▲  live onSnapshot(users/{uid})            │ course saves → bridge → Firestore
+                     ▲  live onSnapshot(users/{uid})            │ GET /api/course-app with the ID token
+                     │                                          ├─ 200 approved ─► full course, saves → Firestore
+                     │                                          └─ 403 pending / disabled ─► demo
                      └──────────────── summary written with every save ◄─┘
 ```
 
-1. **Course load**: the bridge restores the Firebase session (or sends you to sign-in), then answers the course's `get()` with your saved state. The course itself decides which is newer, the local copy or the account copy (its `updatedAt` logic), and loads it.
-2. **Saving**: the course calls `set()` after every change (already debounced by the course). The bridge coalesces these to at most one batch every 4 s, writes only changed lessons, and adds the dashboard summary in the same atomic batch. On tab close it flushes; Firestore's offline cache keeps unsent writes in IndexedDB and sends them next time.
-3. **Cross-device**: the bridge listens to `users/{uid}/state/core`. When another device saves newer progress, it reloads and re-renders the course in place.
-4. **Resume**: `/course.html?lesson=A1-W2-L7` opens that lesson at the part you were on, if it's unlocked. Locked lessons are ignored.
-5. **Shared computers**: the course's local copy is tagged with the signed-in user id. Signing out deletes it; a different user signing in starts clean.
+1. **Access**: the bridge restores the Firebase session, makes sure `users/{uid}` exists (new accounts get `approved: false`), and asks `/api/course-app` for the full course with the user's ID token. The function verifies the token, reads `approved` / `disabled` from Firestore, and answers with the course or a 403. The bridge runs whichever script it got: the full course from the response, or the public demo.
+2. **Course load**: the bridge answers the course's `get()` with your saved state. The course itself decides which is newer, the local copy or the account copy (its `updatedAt` logic), and loads it. The demo saves only in the browser, under its own key (`deutschkurs.demo.state.v1`), so it can never overwrite account progress.
+3. **Saving**: the course calls `set()` after every change (already debounced by the course). The bridge coalesces these to at most one batch every 4 s, writes only changed lessons, and adds the dashboard summary in the same atomic batch. On tab close it flushes; Firestore's offline cache keeps unsent writes in IndexedDB and sends them next time.
+4. **Cross-device**: the bridge listens to `users/{uid}/state/core`. When another device saves newer progress, it reloads and re-renders the course in place.
+5. **Access changes**: the bridge also listens to `users/{uid}`. If `approved` turns false or `disabled` turns true, it flushes pending saves and reloads into the demo; if the account is approved, it reloads into the full course.
+6. **Resume**: `/course.html?lesson=A1-W2-L7` opens that lesson at the part you were on, if it's unlocked. Locked lessons are ignored.
+7. **Shared computers**: the course's local copy is tagged with the signed-in user id. Signing out deletes it; a different user signing in starts clean.
 
 ## Data model (Cloud Firestore)
 
 ```
-users/{uid}                       dashboard summary (~15 KB)
+users/{uid}                       access + dashboard summary (~15 KB)
+  approved     true = full course. Set by you in the Firebase Console only (new accounts: false)
+  disabled     true = full access turned off. Console only
+  consent      {version, acceptedAt}   the access notice the person accepted
+  createdAt
   profile      {name, email, provider}
   current      {id, label, title, week, part, parts, done}
   stats        {completed, coreLessonsCompleted, coreLessonsTotal, testsTaken, averageScore, lastScore, mistakes, totalLessons}
@@ -61,21 +76,23 @@ users/{uid}/lessons/{lessonId}    {json, updatedAt}           one per lesson: pa
 
 ## Security
 
-- `firestore.rules`: owner-only access to `users/{uid}/**`, field allow-lists, type and size checks, no listing of users, everything else denied. Covered by `tests/firestore.rules.test.js` (`npm run test:rules`).
-- Auth: Google (popup with redirect fallback) and email/password with a verification email and password reset.
+- `firestore.rules`: owner-only access to `users/{uid}/**`, field allow-lists, type and size checks, no listing of users, everything else denied. Learners can't write `approved` (except creating it as `false`) or `disabled`, and can't delete their user document. Covered by `tests/firestore.rules.test.js` (`npm run test:rules`).
+- Full course: only `api/course-app.js` sends it, after verifying the Firebase ID token with Google's public keys and reading the access fields with that token (so the rules apply). Checked on every load; responses are `private, no-cache` with an ETag, so browsers revalidate instead of reusing a copy. Details and limits in [ACCESS.md](ACCESS.md).
+- Auth: Google (popup with redirect fallback) and email/password with a verification email and password reset. Registration requires accepting the access notice (`src/lib/consent.js`).
 - `vercel.json` adds `X-Frame-Options: SAMEORIGIN` (no other site can frame the pages; Firebase's own sign-in frame can, if you serve sign-in from your domain), `nosniff`, HSTS, a strict referrer policy and a permissions policy.
 - The sign-in page only redirects to same-site paths after login (`?next=` is validated).
-- No secrets exist in the code. Firebase web config is public by design; see SETUP.md for optional API-key restrictions.
+- No secrets exist in the code. Firebase web config is public by design; see SETUP.md for optional API-key restrictions. The function needs no service account: it uses Google's public signing keys and the user's own token.
 
 ## Updating the course
 
 When the course gets new weeks in your Claude chat:
 
 1. Export the artifact's HTML (or ask Claude for the file) and save it over `course-source/deutschkurs.html`.
-2. `npm run audit:course`: checks every exercise's model answer against the course's own checker, every multiple-choice question, builder and matching task, and renders every part of every lesson (see `tests/course-audit.mjs`).
-3. `npm run build`, check it locally, then `git commit` and `git push`.
+2. If you want different free sample lessons, change `DEMO_LESSON_IDS` in `scripts/course-lib.mjs` (they must be the first lessons, in order).
+3. `npm run audit:course`: checks every exercise's model answer against the course's own checker, every multiple-choice question, builder and matching task, and renders every part of every lesson (see `tests/course-audit.mjs`).
+4. `npm run build`, check it locally, then `git commit` and `git push`. The build prints the demo's size and how many lessons it holds; the API picks up the new course on the next deployment.
 
-Progress is keyed by lesson ids such as `A1-W2-L7`, so existing progress carries over. If the build script can't find one of its three markers (`<head>`, `<header class="band">`, and the `Store.connect(); AI.init(); })();` boot lines), the course's internals changed. Adjust the marker in `scripts/build-course.mjs`.
+Progress is keyed by lesson ids such as `A1-W2-L7`, so existing progress carries over. If the build script can't find one of its three markers (`<head>`, `<header class="band">`, and the `Store.connect(); AI.init(); })();` boot lines), the course's internals changed. Adjust the marker in `scripts/course-lib.mjs`.
 
 ## Moving your existing progress from Claude
 

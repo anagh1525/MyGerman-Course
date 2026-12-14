@@ -152,3 +152,32 @@ details.wk summary .wkbar span{display:block;height:100%;background:var(--green)
 .acct dt{color:var(--muted)}
 .acct dd{margin:0;overflow-wrap:anywhere}
 .acct .row{margin-top:8px}
+
+/* ---------- access: consent notice, pending approval, public overview ---------- */
+.consent{border:1.5px solid var(--line-strong);border-radius:12px;padding:14px 16px;margin:0 0 16px;background:var(--amber-soft,#FFF1D6);font-size:14.5px;line-height:1.45}
+.consent .eyebrow{margin:0 0 6px}
+.consent p{margin:0 0 8px}
+.consent ul{margin:0 0 10px;padding-left:20px}
+.consent li{margin:3px 0}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:700;cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--blue)}
+.access{border-radius:14px;padding:18px 20px;margin:18px 0;border:1.5px solid var(--line-strong);background:var(--sheet)}
+.access.pending{background:var(--amber-soft,#FFF1D6)}
+.access.disabled{background:var(--red-soft,#FCEAE8)}
+.access h2{margin:0 0 6px}
+.access p{margin:6px 0}
+.access .row{margin-top:12px}
+.ov-hero{margin:26px 0 8px;max-width:760px}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+.ov-week{border:1px solid var(--line);border-radius:12px;background:var(--sheet);margin:10px 0}
+.ov-week summary{cursor:pointer;padding:12px 16px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-weight:700}
+.ov-week summary small{font-weight:400;color:var(--muted)}
+.ov-week .body{padding:0 16px 14px}
+.ov-week ul{margin:6px 0 0;padding:0;list-style:none}
+.ov-week li{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.ov-week li .t{min-width:0}
+.ov-week li .t small{display:block;color:var(--muted)}
+.chip.free{background:var(--green-soft,#E2F4EA);color:var(--green,#16784C)}
+.ov-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.ov-table td,.ov-table th{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+@media (min-width:900px){.ov-wide{grid-column:span 2}}
