@@ -4,10 +4,10 @@
 import { initializeApp } from 'firebase/app';
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import { getAuth, connectAuthEmulator } from 'firebase/auth';
-import { initializeFirestore, connectFirestoreEmulator, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
 
 const env = import.meta.env;
-const useEmulators = env.VITE_USE_EMULATORS === 'true';
+export const useEmulators = env.VITE_USE_EMULATORS === 'true';
+export const emulatorHost = env.VITE_EMULATOR_HOST || '127.0.0.1';
 
 const config = {
   apiKey: env.VITE_FIREBASE_API_KEY,
@@ -28,7 +28,8 @@ if (useEmulators) {
 export const firebaseReady = useEmulators || missing.length === 0;
 export const missingConfig = useEmulators ? [] : missing;
 
-export let app = null, auth = null, db = null;
+// Firestore lives in ./db.js, so the sign-in page doesn't download it.
+export let app = null, auth = null;
 
 if (firebaseReady) {
   app = initializeApp(config);
@@ -38,10 +39,5 @@ if (firebaseReady) {
     initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(env.VITE_RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled: true });
   }
   auth = getAuth(app);
-  // Offline cache: progress keeps working on a train and syncs when you're back online.
-  db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
-  if (useEmulators) {
-    connectAuthEmulator(auth, `http://${env.VITE_EMULATOR_HOST || '127.0.0.1'}:9099`, { disableWarnings: true });
-    connectFirestoreEmulator(db, env.VITE_EMULATOR_HOST || '127.0.0.1', 8080);
-  }
+  if (useEmulators) connectAuthEmulator(auth, `http://${emulatorHost}:9099`, { disableWarnings: true });
 }

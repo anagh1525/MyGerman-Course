@@ -10,6 +10,11 @@ The course artifact already had a storage layer: in Claude it saves progress to 
 2. The module `src/pages/course-bridge.js` and a slim account bar (Dashboard · name · Sign out) above the course header.
 3. One line at the end of the course script that exposes read-only helpers (`window.__dk`: lesson list, scores, `openLesson`, ...) so the dashboard summary uses the course's own scoring rules, and "Resume" can open a specific lesson.
 4. A few label changes, so the checker is called "AI tutor" instead of Claude.
+5. Colour fallbacks for older browsers without CSS `color-mix()` (Safari before 16.2).
+
+It then moves the course script (about 2.4 MB) out of the page into `public/course-assets/course-app.<hash>.js`. The file name changes whenever the content changes, so browsers cache it for a year: a return visit downloads only the 190 KB page (36 KB compressed) instead of 2.6 MB.
+
+The sign-in page loads only Firebase Auth (44 KB compressed). Firestore is in `src/firebase/db.js`, which only the dashboard and the course import.
 
 ## The AI tutor (adaptive practice)
 
@@ -58,7 +63,7 @@ users/{uid}/lessons/{lessonId}    {json, updatedAt}           one per lesson: pa
 
 - `firestore.rules`: owner-only access to `users/{uid}/**`, field allow-lists, type and size checks, no listing of users, everything else denied. Covered by `tests/firestore.rules.test.js` (`npm run test:rules`).
 - Auth: Google (popup with redirect fallback) and email/password with a verification email and password reset.
-- `vercel.json` adds `X-Frame-Options: DENY`, `nosniff`, HSTS, a strict referrer policy and a permissions policy.
+- `vercel.json` adds `X-Frame-Options: SAMEORIGIN` (no other site can frame the pages; Firebase's own sign-in frame can, if you serve sign-in from your domain), `nosniff`, HSTS, a strict referrer policy and a permissions policy.
 - The sign-in page only redirects to same-site paths after login (`?next=` is validated).
 - No secrets exist in the code. Firebase web config is public by design; see SETUP.md for optional API-key restrictions.
 
@@ -67,7 +72,8 @@ users/{uid}/lessons/{lessonId}    {json, updatedAt}           one per lesson: pa
 When the course gets new weeks in your Claude chat:
 
 1. Export the artifact's HTML (or ask Claude for the file) and save it over `course-source/deutschkurs.html`.
-2. `npm run build`, check it locally, then `git commit` and `git push`.
+2. `npm run audit:course`: checks every exercise's model answer against the course's own checker, every multiple-choice question, builder and matching task, and renders every part of every lesson (see `tests/course-audit.mjs`).
+3. `npm run build`, check it locally, then `git commit` and `git push`.
 
 Progress is keyed by lesson ids such as `A1-W2-L7`, so existing progress carries over. If the build script can't find one of its three markers (`<head>`, `<header class="band">`, and the `Store.connect(); AI.init(); })();` boot lines), the course's internals changed. Adjust the marker in `scripts/build-course.mjs`.
 

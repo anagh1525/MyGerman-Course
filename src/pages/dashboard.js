@@ -1,5 +1,6 @@
 import { doc, onSnapshot } from 'firebase/firestore';
-import { firebaseReady, db } from '../firebase/config.js';
+import { firebaseReady } from '../firebase/config.js';
+import { db } from '../firebase/db.js';
 import { currentUser, signOut, resendVerification } from '../firebase/auth.js';
 import { createProgressStore } from '../firebase/progress.js';
 import { computeStreak, dayKey, lastNDays } from '../lib/streak.js';

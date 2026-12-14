@@ -73,5 +73,6 @@ If you change the env variables in Vercel, redeploy (**Deployments → ⋯ → R
 | "This sign-in method is not switched on…" | Enable Google / Email in Firebase Authentication (SETUP step 1). |
 | "Firebase isn't configured yet (missing …)" | Env variables are missing in Vercel. Add them and redeploy. |
 | Course says "Saved in this browser" and a yellow bar "Could not reach your account" | Rules aren't published, or Firestore isn't created (SETUP steps 2 and 3). |
-| Google popup closes straight away on a phone | Allow popups for the site; the site also falls back to a full-page redirect. |
+| Google popup closes straight away on a phone | Allow popups for the site; the site also falls back to a full-page redirect. If the redirect then returns without signing you in (Safari, Firefox), do the optional "Google sign-in by redirect" step in SETUP.md. |
+| Course content looks wrong after an update | Run `npm run audit:course` (see ARCHITECTURE.md, "Updating the course"). |
 | Build fails with "Could not find the … marker" | The course file in `course-source/` changed shape. See ARCHITECTURE.md, "Updating the course". |
