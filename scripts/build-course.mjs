@@ -5,7 +5,8 @@
 //      knows how to use (window.claude.use('db' | 'user')), backed by Firebase once you sign in;
 //   2. the site's module script and a slim account bar above the course header;
 //   3. one line at the end of the course script that exposes read-only helpers
-//      (lesson list, scores, navigation) to the bridge, for the dashboard summary and "resume".
+//      (lesson list, scores, navigation) to the bridge, for the dashboard summary and "resume";
+//   4. a few label changes so the answer checker is called "AI tutor" (Gemini) rather than Claude.
 //
 // To update the course later: replace course-source/deutschkurs.html with a new export and run
 // `npm run build`. If a marker below is missing, the script stops with a clear message.
@@ -74,6 +75,26 @@ const HOOK = `window.__dk = { LESSONS, PARTS, S, byId, wkOf, LBL, officialOf, un
   getState: () => state, setState: (s) => { state = migrate(s); Store.saveLocal(); renderAll(); } };
 ${BOOT}`;
 html = replaceOnce(html, BOOT, HOOK, 'course boot', { last: true });
+
+// 4. Wording: on the website the free answers are checked by Gemini (src/firebase/ai-tutor.js),
+//    not by Claude, so the few labels that name the checker say "AI tutor" instead. Internal
+//    values (by:'Claude') stay as they are, so saved feedback keeps working. These are cosmetic:
+//    if a later course export words them differently, the build only warns.
+const LABELS = [
+  ['Free-text answers are checked by Claude when you allow it (it asks the first time and uses your Claude usage). Otherwise, built-in rules check them.',
+   'Free-text answers are checked by the AI tutor (Google Gemini). If it is unavailable or busy, built-in rules check them.'],
+  [", because Claude checks the writing and speaking answers'", ", because the AI tutor checks the writing and speaking answers'"],
+  ["toast('Claude is busy right now, so the built-in check was used.')", "toast('The AI tutor is busy or has reached today\\'s limit, so the built-in check was used.')"],
+  ["'Your free answers are checked by Claude. It asks your permission the first time.'", "'Your free answers are checked by the AI tutor (Google Gemini).'"],
+  ['checked by ${esc(r.by || \'built-in check\')}', 'checked by ${esc(r.by === \'Claude\' ? \'AI tutor\' : (r.by || \'built-in check\'))}'],
+  ["'Claude is checking…'", "'The AI tutor is checking…'", 2],
+  ["f.by === 'Claude' ? 'checked by Claude' : ", "f.by === 'Claude' ? 'checked by AI tutor' : "],
+];
+for (const [from, to, times = 1] of LABELS) {
+  const n = html.split(from).length - 1;
+  if (n !== times) { console.warn(`[build-course] label not updated (found ${n}×, expected ${times}×): ${from.slice(0, 70)}`); continue; }
+  html = html.split(from).join(to);
+}
 
 writeFileSync(OUT, html);
 console.log(`[build-course] course.html written (${(html.length / 1048576).toFixed(2)} MB)`);

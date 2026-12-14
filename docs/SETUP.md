@@ -1,6 +1,6 @@
 # Firebase setup
 
-Your project **mygerman-course** and its web app already exist, and `.env.local` already holds its config. Four things are left in the [Firebase console](https://console.firebase.google.com/project/mygerman-course). Everything here is on the free **Spark** plan; you never need to add a card.
+Your project **mygerman-course** and its web app already exist, and `.env.local` already holds its config. Five things are left in the [Firebase console](https://console.firebase.google.com/project/mygerman-course). Everything here is on the free **Spark** plan; you never need to add a card.
 
 ## 1. Turn on sign-in methods
 
@@ -43,6 +43,16 @@ What the rules allow:
 
 Without this, Google sign-in shows "This website's domain is not authorised".
 
+## 5. Turn on the AI tutor (Gemini, free)
+
+The course grades free answers (writing, speaking, role-plays, test questions, homework) with an AI teacher. On the website that teacher is Google **Gemini**, through **Firebase AI Logic** on the free tier.
+
+**AI Services → AI Logic → Get started → Gemini Developer API** (follow the guided steps; it switches on the APIs it needs and allows them on your web API key).
+
+- No API key goes into the code or Vercel: Firebase calls Gemini for the site.
+- Until this is done, or if Gemini is busy, the course uses its built-in checker, exactly as before.
+- If you restricted the browser API key (see *Optional hardening*), make sure **Firebase AI Logic API** is in its API restrictions list. Don't add the "Generative Language API".
+
 ## Environment variables
 
 | Variable | Value for your project |
@@ -57,11 +67,14 @@ These are **public identifiers**, not passwords: Firebase web config always ends
 ### Optional hardening (free)
 
 - **Restrict the API key**: [Google Cloud console → APIs & Services → Credentials](https://console.cloud.google.com/apis/credentials?project=mygerman-course) → *Browser key* → Application restrictions → *Websites* → add `https://mygerman-course.vercel.app/*`, `https://mygerman-course.firebaseapp.com/*` and `http://localhost:5173/*`.
+- **App Check for the AI tutor**: stops other websites from using your free Gemini quota. In Google Cloud create a *reCAPTCHA Enterprise* website key for `mygerman-course.vercel.app`, then in Firebase **App Check → Apps → Register** your web app with that key, add the key in Vercel as `VITE_RECAPTCHA_SITE_KEY`, redeploy, and after a day of normal use press **Enforce** for Firebase AI Logic. Optional: the site also caps each learner at 150 AI checks a day.
 - **Budget alert**: you're on Spark, so you can't be billed. If you ever upgrade to Blaze, set a budget alert first.
 
 ## Free-tier headroom
 
 The site keeps usage small: it saves at most once every 4 seconds, writes only the lessons that changed, and reads your progress once per page load. A long study day is roughly a few hundred writes, against the free daily quota of 20,000 writes, 50,000 reads and 1 GiB of storage.
+
+The AI tutor makes one Gemini request per checked answer (a lesson is roughly 15 to 30). It uses `gemini-3.5-flash-lite` and moves to `gemini-3.1-flash-lite` when the first is busy; each has its own free daily limit. You can change the models with `VITE_GEMINI_MODELS` and the per-learner cap with `VITE_AI_DAILY_LIMIT` (see `.env.example`). Free-tier Gemini requests may be used by Google to improve its products, so don't type private information into answers.
 
 ## Test locally first (optional)
 

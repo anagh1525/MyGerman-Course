@@ -9,6 +9,16 @@ The course artifact already had a storage layer: in Claude it saves progress to 
 1. A small inline stub in `<head>` that defines `window.claude.use(...)` and waits for sign-in.
 2. The module `src/pages/course-bridge.js` and a slim account bar (Dashboard · name · Sign out) above the course header.
 3. One line at the end of the course script that exposes read-only helpers (`window.__dk`: lesson list, scores, `openLesson`, ...) so the dashboard summary uses the course's own scoring rules, and "Resume" can open a specific lesson.
+4. A few label changes, so the checker is called "AI tutor" instead of Claude.
+
+## The AI tutor (adaptive practice)
+
+Inside Claude, the course calls `window.claude.use('sample')` and uses the returned `json(prompt)` to grade free answers and homework. Those grades come with mistake tags that go into the course's mistake log, and the course builds each lesson's warm-up, the weekly revisions and the review days from that log. On the website the bridge answers `use('sample')` with `src/firebase/ai-tutor.js`, which sends the same prompts to Gemini through Firebase AI Logic (Gemini Developer API, free tier) and returns the parsed JSON. So the adaptive loop is the same as in Claude.
+
+- Models: `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite` if the first is busy or retired (`VITE_GEMINI_MODELS`).
+- Per-learner cap: 150 checks a day per browser (`VITE_AI_DAILY_LIMIT`).
+- Failures map to the error codes the course already handles: AI Logic not enabled → tutor off for the visit; busy or over the cap → built-in check for that answer, with a short notice.
+- Optional App Check (`VITE_RECAPTCHA_SITE_KEY`) proves requests come from the site. See SETUP.md.
 
 ## Flow
 
