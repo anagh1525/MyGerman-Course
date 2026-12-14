@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 // Serves api/*.js (Vercel functions in production) from the dev and preview servers too, so
 // `npm run dev`, `npm run preview` and the end-to-end test work the same way locally.
 function localApi(env) {
-  const routes = { '/api/course-app': './api/course-app.js' };
+  const routes = { '/api/course-app': './api/course-app.js', '/api/course-audio': './api/course-audio.js' };
   const mount = (server) => {
     server.middlewares.use(async (req, res, next) => {
       const path = (req.url || '').split('?')[0];

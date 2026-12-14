@@ -90,7 +90,8 @@ When the course gets new weeks in your Claude chat:
 1. Export the artifact's HTML (or ask Claude for the file) and save it over `course-source/deutschkurs.html`.
 2. If you want different free sample lessons, change `DEMO_LESSON_IDS` in `scripts/course-lib.mjs` (they must be the first lessons, in order).
 3. `npm run audit:course`: checks every exercise's model answer against the course's own checker, every multiple-choice question, builder and matching task, and renders every part of every lesson (see `tests/course-audit.mjs`).
-4. `npm run build`, check it locally, then `git commit` and `git push`. The build prints the demo's size and how many lessons it holds; the API picks up the new course on the next deployment.
+4. Natural voice: `npm run audio:harvest`, then `scripts/audio/generate.py` for the new phrases (see [AUDIO.md](AUDIO.md)). Phrases without a clip play with the browser voice until then.
+5. `npm run build`, check it locally, then `git commit` and `git push`. The build prints the demo's size and how many lessons it holds; the API picks up the new course on the next deployment.
 
 Progress is keyed by lesson ids such as `A1-W2-L7`, so existing progress carries over. If the build script can't find one of its three markers (`<head>`, `<header class="band">`, and the `Store.connect(); AI.init(); })();` boot lines), the course's internals changed. Adjust the marker in `scripts/course-lib.mjs`.
 

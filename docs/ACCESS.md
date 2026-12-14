@@ -55,7 +55,7 @@ Delete an account completely: Authentication → Users → ⋮ → **Delete acco
   It does this on **every** course load. The response is marked `private, no-cache`, so the browser must ask again each time and a revoked account can't reuse a cached copy.
 - **Open sessions react live.** The course and the dashboard watch the user's document. When `approved` turns false or `disabled` turns true, an open course tab saves pending progress and reloads into the demo; when an account is approved, it reloads into the full course.
 - **Progress is never lost by switching.** The demo saves under its own browser key and never writes to the account, so a revoked or pending account can't overwrite its full-course progress. "Delete all my progress" on the dashboard clears the progress but keeps the access fields.
-- **Audio.** The course has no audio files: every speaker button uses the browser's German text-to-speech voice, reading text that is inside the protected course script. So audio for locked lessons is protected the same way as their text.
+- **Audio.** The natural-voice clips (see [AUDIO.md](AUDIO.md)) are served by `api/course-audio.js` with the same check: clips of the sample lessons are public, every other clip needs an approved account's ID token. Approval answers are remembered for at most 5 minutes per server instance, so a revoked account can fetch new clips for up to 5 minutes (the open page already switches to the demo at once). Like the course text, the clips are also in the repository's `course-audio/` folder, so keep the repository private.
 
 ## Limits worth knowing
 

@@ -91,7 +91,38 @@ const LABELS = [
   ["f.by === 'Claude' ? 'checked by Claude' : ", "f.by === 'Claude' ? 'checked by AI tutor' : "],
 ];
 
-const LESSON_OPEN = /<section class="lesson" data-lesson="([^"]+)" hidden>/g;
+// Natural voice (src/lib/course-audio.js): the course's one speech function first asks
+// window.__dkAudio for a pre-recorded clip of the phrase. With no clip, no natural voice chosen or
+// any loading error, the course's own browser speech runs exactly as before (the fallback).
+// The first two hooks are required; the rest only add the voice menu entry and lesson prefetch.
+const AUDIO_HOOKS = [
+  ['  speak(text, opt){\n    opt = opt || {};\n',
+    '  speak(text, opt){\n    opt = opt || {};\n    if (window.__dkAudio) { const r = window.__dkAudio.speak(this, text, opt); if (r) return r; }\n', 'speech function', true],
+  ['  stop(){ this.seq++; try { speechSynthesis.cancel(); } catch (e) {} this.mark(null); },',
+    '  stop(){ this.seq++; if (window.__dkAudio) window.__dkAudio.stop(); try { speechSynthesis.cancel(); } catch (e) {} this.mark(null); },', 'speech stop', true],
+  ['function voiceUI(){\n',
+    'function voiceUI(){\n  if (window.__dkAudio && window.__dkAudio.voiceUI(TTS, esc)) return;\n', 'voice menu', false],
+  ["  if (t.classList && t.classList.contains('voice-select')) {\n",
+    "  if (t.classList && t.classList.contains('voice-select')) {\n    if (window.__dkAudio && window.__dkAudio.chooseVoice(t.value)) { voiceUI(); TTS.speak('Hallo! Wie geht es Ihnen?'); return; }\n", 'voice choice', false],
+  ['function openLesson(ls, user){\n',
+    'function openLesson(ls, user){\n  if (window.__dkAudio) window.__dkAudio.prefetchLesson(ls.id);\n', 'lesson prefetch', false],
+];
+
+/** Adds the natural-voice hooks to the course HTML. Used by splitCourse and by the audio scripts. */
+export function applyAudioHooks(html, warnings = []) {
+  for (const [from, to, label, required] of AUDIO_HOOKS) {
+    const n = html.split(from).length - 1;
+    if (n === 1) { html = html.replace(from, () => to); continue; }
+    if (required) {
+      throw new MarkerError(`[course] Could not find the ${label} (found ${n}×) in course-source/deutschkurs.html.\n`
+        + '  The natural-voice hook needs it. See docs/AUDIO.md, "Updating the course".');
+    }
+    warnings.push(`natural voice: ${label} hook not added (found ${n}×); the course still works with fewer options`);
+  }
+  return html;
+}
+
+const LESSON_OPEN =/<section class="lesson" data-lesson="([^"]+)" hidden>/g;
 const VIEW_LESSON_END = '\n</section>\n\n<!-- ============================== PLAN';
 
 /**
@@ -107,6 +138,7 @@ export function splitCourse(html, sampleIds = DEMO_LESSON_IDS) {
   html = replaceOnce(html, '<head>', HEAD_INJECT, '<head>');
   html = replaceOnce(html, '<header class="band">', BAR, 'course header');
   html = replaceOnce(html, BOOT, HOOK, 'course boot', { last: true });
+  html = applyAudioHooks(html, warnings);
   for (const [from, to, times = 1] of LABELS) {
     const n = html.split(from).length - 1;
     if (n !== times) { warnings.push(`label not updated (found ${n}×, expected ${times}×): ${from.slice(0, 70)}`); continue; }

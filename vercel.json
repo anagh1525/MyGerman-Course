@@ -70,6 +70,10 @@
     "api/course-app.js": {
       "includeFiles": "{course-source/**,scripts/course-lib.mjs}",
       "maxDuration": 10
+    },
+    "api/course-audio.js": {
+      "includeFiles": "course-audio/{clips/**,public-ids.json}",
+      "maxDuration": 10
     }
   }
 }

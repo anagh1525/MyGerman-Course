@@ -19,6 +19,7 @@ import { ensureUserDoc, fetchFullCourse, watchAccess } from '../firebase/access.
 import { buildSummary } from '../lib/summary.js';
 import { claimLocalCourseState } from '../lib/local.js';
 import { aiTutorEnabled, createTutor } from '../firebase/ai-tutor.js';
+import { initCourseAudio } from '../lib/course-audio.js';
 
 const $ = (id) => document.getElementById(id);
 const reveal = () => document.documentElement.classList.remove('dk-pending');
@@ -71,6 +72,8 @@ const DEMO_BANNERS = {
 };
 
 async function startDemo(kind, user) {
+  // Natural voice: sample-lesson clips only (they need no account).
+  initCourseAudio();
   banner(DEMO_BANNERS[kind]());
   document.documentElement.dataset.dkAccess = kind === 'guest' || kind === 'noconfig' ? 'guest' : kind;
   if (!user) {
@@ -132,6 +135,8 @@ let flushNow = () => Promise.resolve();
 
 async function startFull(user, code) {
   document.documentElement.dataset.dkAccess = 'full';
+  // Natural voice: every clip, fetched with the account's ID token (checked by /api/course-audio).
+  initCourseAudio({ getToken: () => user.getIdToken() });
   const store = createProgressStore(user.uid);
   let knownDays = [];
   let lastSummaryJson = null;

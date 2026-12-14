@@ -44,13 +44,16 @@ Then follow:
 ├── dashboard.html             Dashboard
 ├── api/
 │   ├── course-app.js          Vercel function: the full course, for approved accounts only
+│   ├── course-audio.js        Vercel function: natural-voice clips (sample lessons public, rest approved only)
 │   └── _lib/access.js         Verifies the Firebase ID token, reads approved / disabled
 ├── course-source/
 │   └── deutschkurs.html       The course, exactly as exported from Claude (do not edit by hand)
+├── course-audio/              Natural German voice: clips/ (MP3), phrases.json, public-ids.json (docs/AUDIO.md)
 ├── scripts/
 │   ├── build-course.mjs       Builds course.html, the demo and the course map from it
 │   ├── course-lib.mjs         Splits the course into page, full script and lesson sections (build + API)
-│   └── course-demo.mjs        Cuts the course script down to the sample lessons
+│   ├── course-demo.mjs        Cuts the course script down to the sample lessons
+│   └── audio/                 Finds every spoken phrase, makes the clips (Piper), checks them (Whisper)
 ├── src/
 │   ├── firebase/
 │   │   ├── config.js          Firebase app + Auth init from env variables (+ emulator switch)
@@ -64,6 +67,8 @@ Then follow:
 │   │   ├── streak.js          Streak and calendar maths
 │   │   ├── local.js           Per-user local copy (no mixing on shared computers)
 │   │   ├── consent.js         The access notice accepted at registration
+│   │   ├── course-audio.js    Plays the natural-voice clips; browser voice as fallback
+│   │   ├── audio-key.js       Phrase → clip id (shared by the scripts and the page)
 │   │   └── dom.js             Small helpers
 │   ├── pages/
 │   │   ├── login.js
@@ -94,6 +99,8 @@ Then follow:
 | `npm run emulators` | Local Firebase (auth + Firestore) for testing, needs Java |
 | `npm run test:rules` | Runs the security-rules tests against the emulator |
 | `npm run audit:course` | Checks every exercise, answer and lesson page of the course (needs Playwright, see the file) |
+| `npm run audio:harvest` | Lists every German phrase the course speaks into `course-audio/phrases.json` (then make clips, see docs/AUDIO.md) |
+| `npm run audio:status` | Shows phrases that have no clip yet |
 | `npm run test:e2e` | Clicks through the whole site against the emulators: demo, registration and consent, approval, revocation, saving, dashboard, resume, sync, import (needs Playwright, see the file) |
 
 ## What changes compared with the Claude artifact
