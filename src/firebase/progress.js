@@ -10,7 +10,7 @@
 import {
   doc, collection, getDoc, getDocs, writeBatch, onSnapshot, serverTimestamp,
 } from 'firebase/firestore';
-import { db } from './config.js';
+import { db } from './db.js';
 
 const SCHEMA = 1;
 const MAX_BATCH = 450; // Firestore allows 500 writes per batch.

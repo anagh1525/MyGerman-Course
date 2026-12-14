@@ -82,7 +82,9 @@ input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px var(--blu
 
 /* ---------- sign-in page ---------- */
 .auth-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,440px);gap:clamp(20px,4vw,48px);align-items:start;max-width:1080px;margin:0 auto;padding-block:clamp(24px,6vw,64px) 64px}
-@media (max-width:860px){.auth-wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.auth-wrap{grid-template-columns:minmax(0,1fr)}
+  /* On phones and tablets, show the sign-in form right after the welcome text, before the feature list. */
+  .auth-wrap .pitch{display:contents}.auth-wrap .pitch>*{margin-block:0}.auth-wrap .pitch ul{order:2}.auth-wrap>.card{order:1}}
 .pitch ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
 .pitch li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
 .pitch li b{display:block}

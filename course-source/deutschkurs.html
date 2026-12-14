@@ -3194,7 +3194,7 @@ const L4 = {
   },
   RP:{turns:[
     {who:'Lena · colleague', tag:'aus-in', say:'Sagen Sie mal, woher kommen Sie?', en:'Tell me, where are you from?', task:'Say which country you come from.', hint:'Ich komme aus + your country.',
-     model:'Ich komme aus …', situation:'Team lunch in the office canteen. Colleague Lena asks the student where they come from. Accept any country or city.',
+     model:'Ich komme aus Indien.', situation:'Team lunch in the office canteen. Colleague Lena asks the student where they come from. Accept any country or city.',
      grade: raw => rubric(raw, {model:'Ich komme aus [your country].', parts:[
        {re:/\bich komme aus [a-z]+/, pts:10, alt:[{re:/\bich (kommen|kommt|kommst) aus\b/, pts:5, fb:'With ich, the verb ends in -e: Ich komme aus …', m:M('verb-endings', 'Wrong ending with ich')}, {re:/\bich komme (in|von) [a-z]+/, pts:6, fb:'For your origin, use aus: Ich komme aus …', m:M('aus-in', 'in/von instead of aus')}, {re:/\baus [a-z]+/, pts:6, fb:'Answer in a full sentence: Ich komme aus …', m:M('subject', 'No subject and verb')}], fb:'Say: Ich komme aus + your country.', m:M('aus-in', 'No origin given')}
      ]})},
@@ -16363,7 +16363,7 @@ ${GT(['Term','Meaning','Example'],[
 ['Konjugation','changing the verb ending for each person',D('ich heiße, du heißt')],
 ['Subjekt','who or what does the action (nominative)',D('<u>Ich</u> lerne Deutsch.')],
 ['Objekt','who or what the action is done to (accusative or dative)',D('Ich lerne <u>Deutsch</u>.')],
-['Kasus','case: nominative, accusative, dative, genitive',''],
+['Kasus','case: nominative, accusative, dative, genitive',D('der Tisch · den Tisch · dem Tisch')],
 ['Präposition','small word for place, time or direction',D('in, mit, für')],
 ['Adjektiv','describing word',D('groß, gut')],
 ['Adverb','describes how, when or where',D('heute, gern, hier')],

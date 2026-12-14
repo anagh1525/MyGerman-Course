@@ -6,18 +6,24 @@
 //   2. the site's module script and a slim account bar above the course header;
 //   3. one line at the end of the course script that exposes read-only helpers
 //      (lesson list, scores, navigation) to the bridge, for the dashboard summary and "resume";
-//   4. a few label changes so the answer checker is called "AI tutor" (Gemini) rather than Claude.
+//   4. a few label changes so the answer checker is called "AI tutor" (Gemini) rather than Claude;
+//   5. colour fallbacks for older browsers that don't support CSS color-mix().
+// It then moves the course script (with the changes above) into public/course-assets/course-app.<hash>.js so
+// browsers can cache it (the HTML page itself is re-checked on every visit).
 //
 // To update the course later: replace course-source/deutschkurs.html with a new export and run
 // `npm run build`. If a marker below is missing, the script stops with a clear message.
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(root, 'course-source', 'deutschkurs.html');
 const OUT = join(root, 'course.html');
+// Generated, git-ignored. Vite copies public/ into dist/ as it is.
+const ASSET_DIR = join(root, 'public', 'course-assets');
 
 let html = readFileSync(SRC, 'utf8');
 
@@ -47,6 +53,14 @@ html.dk-pending body{visibility:hidden}
 .dk-acct .sync{color:var(--muted,#566079);font-weight:400}
 .dk-banner{background:var(--amber-soft,#FFF1D6);color:var(--ink,#172033);border-bottom:1px solid var(--line,#DCE2EE);font:400 14px/1.4 var(--body,system-ui,sans-serif)}
 .dk-banner .in{max-width:1180px;margin:0 auto;padding-block:9px}
+/* Older browsers (Safari before 16.2, Chrome before 111, Firefox before 113) drop the course's
+   color-mix() borders and fills entirely. Give them the nearest theme colour instead. */
+@supports not (color:color-mix(in srgb,red 50%,blue)){
+.fb.good,.fb.mid,.fb.bad,.msg.me{border-color:var(--line,#DCE2EE)}
+.tile{border:1.5px solid var(--line,#DCE2EE)}
+.done-card{border:1px solid var(--line,#DCE2EE)}
+.sc .meter.g1{background:var(--green,#16784C);opacity:.6}
+}
 </style>
 <script>
 /* Bridge stub: the course asks window.claude.use('db'|'user'|'sample') for storage.
@@ -96,5 +110,24 @@ for (const [from, to, times = 1] of LABELS) {
   html = html.split(from).join(to);
 }
 
+// 5. Speed: move the course's one big inline script (about 2.4 MB) into its own file, named by a
+//    hash of its content. Browsers then keep it in their cache for a year (see vercel.json), so a
+//    return visit downloads only the small HTML page, and the page can render while the script
+//    loads. The script's content is not changed by this step, and it still runs at the same point of the page,
+//    after the bridge stub and before anything else, because it stays a classic script tag.
+const OPEN = '\n<script>\n', CLOSE = '</script>';
+const s0 = html.lastIndexOf(OPEN), s1 = html.lastIndexOf(CLOSE);
+if (s0 < 0 || s1 < s0 || !/^\s*<\/body>/.test(html.slice(s1 + CLOSE.length))) {
+  console.error('\n[build-course] Could not find the course script at the end of the page. See docs/ARCHITECTURE.md, "Updating the course".\n');
+  process.exit(1);
+}
+const script = html.slice(s0 + OPEN.length, s1);
+const hash = createHash('sha256').update(script).digest('hex').slice(0, 10);
+const assetName = `course-app.${hash}.js`;
+rmSync(ASSET_DIR, { recursive: true, force: true });
+mkdirSync(ASSET_DIR, { recursive: true });
+writeFileSync(join(ASSET_DIR, assetName), script);
+html = html.slice(0, s0) + `\n<script src="/course-assets/${assetName}"></script>` + html.slice(s1 + CLOSE.length);
+
 writeFileSync(OUT, html);
-console.log(`[build-course] course.html written (${(html.length / 1048576).toFixed(2)} MB)`);
+console.log(`[build-course] course.html written (${(html.length / 1024).toFixed(0)} KB) + public/course-assets/${assetName} (${(script.length / 1048576).toFixed(2)} MB)`);

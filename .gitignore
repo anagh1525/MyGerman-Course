@@ -1,6 +1,7 @@
 node_modules/
 dist/
 course.html
+public/course-assets/
 .env
 .env.*
 !.env.example
