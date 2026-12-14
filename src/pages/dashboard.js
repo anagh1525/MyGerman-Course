@@ -6,6 +6,8 @@ import { createProgressStore } from '../firebase/progress.js';
 import { computeStreak, dayKey, lastNDays } from '../lib/streak.js';
 import { claimLocalCourseState, clearLocalCourseState } from '../lib/local.js';
 import { esc, toast, download } from '../lib/dom.js';
+import { accessOf, ensureUserDoc, hasConsent, recordConsent } from '../firebase/access.js';
+import { ACCESS_NOTICE_HTML, CONSENT_LABEL } from '../lib/consent.js';
 
 const $ = (id) => document.getElementById(id);
 const courseLink = (id) => `/course.html?lesson=${encodeURIComponent(id)}#lesson`;
@@ -19,6 +21,8 @@ async function main() {
   $('who').textContent = user.displayName || user.email || 'My dashboard';
   $('signOutBtn').onclick = signOut;
   const store = createProgressStore(user.uid);
+  // New accounts get users/{uid} with approved: false (and the notice they accepted, if any).
+  await Promise.race([ensureUserDoc(user).catch((e) => console.warn('[deutschkurs] user doc', e)), new Promise((r) => setTimeout(r, 4000))]);
 
   // Live: the dashboard updates by itself when you study on another device.
   onSnapshot(doc(db, 'users', user.uid), (snap) => {
@@ -40,17 +44,52 @@ function heatmap(days) {
   }</div>`;
 }
 
+// Shown to accounts without full access. The server decides access (api/course-app.js); this is
+// only the explanation.
+function accessCard(access) {
+  if (access === 'full') return '';
+  if (access === 'disabled') {
+    return `<section class="access disabled" aria-labelledby="accessH"><h2 id="accessH">Full access is turned off for this account</h2>
+      <p>The course owner has turned off full access. Your saved progress is kept in your account, and you can still use the free sample lessons (Week 1, Lessons 1–3).</p>
+      <p class="small muted">If you think this is a mistake, contact the course owner.</p>
+      <div class="row"><a class="btn" href="/course.html#lesson">Open the sample lessons</a><a class="btn" href="/overview.html">Course map</a></div></section>`;
+  }
+  return `<section class="access pending" aria-labelledby="accessH"><p class="eyebrow">Demo access</p><h2 id="accessH">Your account is waiting for approval</h2>
+    <p>Until the course owner approves your account, you can use the free sample lessons: <b>Week 1, Lessons 1–3</b>. Approval is done by hand and is not automatic.</p>
+    <p class="small muted">You don’t need to do anything else. Once you’re approved, this page and the course switch to the full course by themselves.</p>
+    <div class="row"><a class="btn primary" href="/course.html#lesson">Try the sample lessons</a><a class="btn" href="/overview.html">See the full course map</a></div></section>`;
+}
+
+function consentGate(user, s) {
+  const host = $('dash');
+  host.innerHTML = `<p class="eyebrow">One more step</p><h1>Before you start</h1>
+    <div class="consent" style="max-width:720px;margin-top:16px">${ACCESS_NOTICE_HTML}
+      <label class="check"><input type="checkbox" data-agree> <span>${esc(CONSENT_LABEL)}</span></label>
+      <div class="row" style="margin-top:14px"><button class="btn primary" type="button" data-accept>Continue</button><button class="btn link" type="button" data-leave>Sign out instead</button></div>
+    </div>`;
+  host.querySelector('[data-leave]').onclick = signOut;
+  host.querySelector('[data-accept]').onclick = async () => {
+    if (!host.querySelector('[data-agree]').checked) { toast('Please tick the box to continue.'); return; }
+    try { await recordConsent(user.uid); } catch (e) { toast('Could not save that: ' + (e.code || e.message)); }
+  };
+}
+
 function render(user, store, s) {
   $('loading').hidden = true;
   const host = $('dash');
   host.hidden = false;
+  const access = accessOf(s);
+  document.documentElement.dataset.dkAccess = access;
+  // Accounts created with "Continue with Google" on the sign-in tab haven't seen the notice yet.
+  if (access !== 'full' && !hasConsent(s)) { consentGate(user, s); return; }
+  const accessHtml = accessCard(access);
   const name = (s && s.profile && s.profile.name) || user.displayName || '';
   const first = name.split(' ')[0];
   const unverified = user.providerData.some((p) => p.providerId === 'password') && !user.emailVerified;
   const verifyMsg = unverified ? `<div class="msg info" style="margin-bottom:12px">Please confirm your email address. We sent you a link. <button class="btn link" type="button" data-resend>Send it again</button></div>` : '';
 
   if (!s || !Array.isArray(s.lessons) || !s.lessons.length) {
-    host.innerHTML = `${verifyMsg}
+    host.innerHTML = `${verifyMsg}${accessHtml}
       <p class="eyebrow">Willkommen${first ? ', ' + esc(first) : ''}!</p>
       <h1>Ready for your first lesson?</h1>
       <p class="lede">Lesson 1 takes about 30 minutes: greetings, your name and saying goodbye. Your dashboard fills in as you go.</p>
@@ -68,7 +107,7 @@ function render(user, store, s) {
   const curWeek = cur ? cur.week : weeks[0];
   const tests = lessons.filter((l) => l.score != null).sort((a, b) => (a.testAt || 0) - (b.testAt || 0)).slice(-8);
 
-  host.innerHTML = `${verifyMsg}
+  host.innerHTML = `${verifyMsg}${accessHtml}
   ${s.needsRefresh ? '<div class="msg info" style="margin-bottom:12px">Your imported progress is saved. <a href="/course.html#lesson">Open the course</a> once to refresh these numbers.</div>' : ''}
   <p class="eyebrow">${streak.studiedToday ? 'Gut gemacht heute!' : 'Willkommen zurück'}${first ? ', ' + esc(first) : ''}</p>
   <h1>Your German, A1</h1>

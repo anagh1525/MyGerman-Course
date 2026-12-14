@@ -3,6 +3,7 @@ import {
   onUser, completeRedirectSignIn, signInWithGoogle, signInWithEmail, signUpWithEmail, resetPassword, authMessage,
 } from '../firebase/auth.js';
 import { claimLocalCourseState } from '../lib/local.js';
+import { ACCESS_NOTICE_HTML, CONSENT_LABEL, rememberConsent } from '../lib/consent.js';
 
 const $ = (id) => document.getElementById(id);
 let mode = 'in';
@@ -26,6 +27,9 @@ function setMode(m) {
   $('submitBtn').textContent = m === 'up' ? 'Create account' : 'Sign in';
   $('password').autocomplete = m === 'up' ? 'new-password' : 'current-password';
   $('forgotBtn').hidden = m === 'up';
+  $('consentBox').hidden = m !== 'up';
+  $('newHint').hidden = m === 'up';
+  $('googleBtn').lastChild.textContent = m === 'up' ? ' Create account with Google' : ' Continue with Google';
   say('');
 }
 
@@ -38,7 +42,19 @@ function goIn(user) {
   location.replace(nextUrl());
 }
 
+// Registration needs the access notice accepted first (mandatory checkbox).
+function consentOk() {
+  if (mode !== 'up') return true;
+  if ($('consentChk').checked) { rememberConsent(); return true; }
+  say('Please read the notice above and tick the box to create an account.');
+  $('consentChk').focus();
+  return false;
+}
+
 async function init() {
+  $('consentText').innerHTML = ACCESS_NOTICE_HTML;
+  $('consentLabel').textContent = CONSENT_LABEL;
+  if (new URLSearchParams(location.search).get('signup') === '1') setMode('up');
   if (!firebaseReady) {
     $('authLoading').hidden = true; $('authBox').hidden = false;
     $('configMsg').hidden = false;
@@ -57,6 +73,7 @@ async function init() {
   $('tabUp').onclick = () => setMode('up');
 
   $('googleBtn').onclick = async () => {
+    if (!consentOk()) return;
     busy(true); say('');
     try { await signInWithGoogle(); } catch (e) { say(authMessage(e)); } finally { busy(false); }
   };
@@ -66,6 +83,7 @@ async function init() {
     const email = $('email').value.trim(), password = $('password').value, name = $('name').value.trim();
     if (!email) return say('Please enter your email.');
     if (mode === 'up' && password.length < 8) return say('Please use a password with at least 8 characters.');
+    if (!consentOk()) return;
     busy(true); say('');
     try {
       if (mode === 'up') await signUpWithEmail(name, email, password);

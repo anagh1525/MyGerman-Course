@@ -1,11 +1,21 @@
-// Connects the original course to Firebase.
+// Connects the original course to Firebase, and decides between the full course and the demo.
 //
 // The course already knows how to save to "an account": it asks window.claude.use('db') and
 // window.claude.use('user') (see the stub in course.html). This module answers those calls with
 // Firestore + Firebase Auth, so the course code and content stay exactly as they were.
+//
+// Which course runs is decided by the server (api/course-app.js):
+//   - approved account   → the full course is fetched with the user's ID token and run; progress
+//                          syncs to Firestore as before;
+//   - guest, or an account that is pending or disabled → the public demo (sample lessons only),
+//                          saved in this browser under its own key, so it never touches the
+//                          account's saved progress.
+// While the page is open, the access fields are watched live: if the owner revokes access the page
+// reloads into the demo; if the owner approves the account, it reloads into the full course.
 import { firebaseReady, missingConfig } from '../firebase/config.js';
-import { currentUser, signOut } from '../firebase/auth.js';
+import { currentUser, onUser, signOut } from '../firebase/auth.js';
 import { createProgressStore } from '../firebase/progress.js';
+import { ensureUserDoc, fetchFullCourse, watchAccess } from '../firebase/access.js';
 import { buildSummary } from '../lib/summary.js';
 import { claimLocalCourseState } from '../lib/local.js';
 import { aiTutorEnabled, createTutor } from '../firebase/ai-tutor.js';
@@ -14,6 +24,7 @@ const $ = (id) => document.getElementById(id);
 const reveal = () => document.documentElement.classList.remove('dk-pending');
 const unavailable = (code) => Object.assign(new Error(code), { code });
 const resolveBridge = (bridge) => window.__dkResolveBridge && window.__dkResolveBridge(bridge);
+const here = () => location.pathname + location.search + location.hash;
 
 function banner(html) {
   $('dkBannerText').innerHTML = html;
@@ -23,32 +34,110 @@ function banner(html) {
 // A bridge with no account: the course falls back to saving in this browser only.
 const browserOnly = { use: () => Promise.reject(unavailable('capability_disabled')) };
 
-async function main() {
-  if (!firebaseReady) {
-    banner(`<b>Firebase is not configured</b>, so progress is saved in this browser only. Missing: ${missingConfig.join(', ')}. See docs/SETUP.md.`);
-    $('dkAcct').hidden = true;
-    resolveBridge(browserOnly);
-    reveal();
-    return;
+/** Runs a course script: the public demo by URL, or the full course from the API's text. */
+function runScript({ src, code }) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    const url = code != null ? URL.createObjectURL(new Blob([code], { type: 'text/javascript' })) : src;
+    s.src = url;
+    s.onload = () => { if (code != null) URL.revokeObjectURL(url); resolve(); };
+    s.onerror = () => reject(new Error('course script failed to load'));
+    document.body.appendChild(s);
+  });
+}
+
+function applyDeepLink(dk) {
+  const params = new URLSearchParams(location.search);
+  const id = params.get('lesson');
+  if (!id) return;
+  const ls = dk.byId(id);
+  if (ls && dk.unlocked(ls)) { dk.showView('lesson'); dk.openLesson(ls, true); window.scrollTo(0, 0); }
+  params.delete('lesson');
+  const q = params.toString();
+  history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+}
+
+const SAMPLE_TEXT = 'the free sample lessons (Week 1, Lessons 1–3)';
+const DEMO_BANNERS = {
+  guest: () => `<b>Demo:</b> you are trying ${SAMPLE_TEXT}. Your answers are saved in this browser only. `
+    + `<a href="/?next=${encodeURIComponent('/dashboard.html')}">Create an account or sign in</a> · <a href="/overview.html">See the full course map</a>`,
+  pending: () => `<b>Your account is waiting for approval.</b> Until the course owner approves it, you have demo access: ${SAMPLE_TEXT}. `
+    + 'This page switches to the full course by itself once you are approved. <a href="/overview.html">See the full course map</a>',
+  disabled: () => '<b>Full access for this account is turned off.</b> You can still use the sample lessons. Your saved progress is kept in your account. '
+    + 'Contact the course owner if you think this is a mistake.',
+  error: () => '<b>We couldn’t check your access right now</b> (no connection, or the server is busy), so the sample lessons are shown. '
+    + '<a href="">Reload</a> to try again. Your saved progress is safe in your account.',
+  noconfig: () => `<b>Firebase is not configured</b>, so only the sample lessons are available and progress is saved in this browser. Missing: ${missingConfig.join(', ')}. See docs/SETUP.md.`,
+};
+
+async function startDemo(kind, user) {
+  banner(DEMO_BANNERS[kind]());
+  document.documentElement.dataset.dkAccess = kind === 'guest' || kind === 'noconfig' ? 'guest' : kind;
+  if (!user) {
+    $('dkWho').hidden = true;
+    $('dkSignOut').hidden = true;
+    const home = $('dkHome');
+    home.textContent = 'Sign in';
+    home.href = '/?next=' + encodeURIComponent('/dashboard.html');
   }
+  resolveBridge(browserOnly);
+  try {
+    await runScript({ src: window.__dkDemoSrc });
+    if (window.__dk) applyDeepLink(window.__dk);
+  } catch (e) {
+    banner('<b>The course could not be loaded.</b> Check your connection and <a href="">reload</a>.');
+    throw e;
+  } finally {
+    reveal();
+  }
+}
+
+async function main() {
+  if (!firebaseReady) { $('dkAcct').hidden = true; await startDemo('noconfig', null); return; }
 
   const user = await currentUser();
-  if (!user) {
-    location.replace('/?next=' + encodeURIComponent(location.pathname + location.search + location.hash));
-    return;
-  }
+  if (!user) { await startDemo('guest', null); return; }
   // The local copy belongs to someone else (shared computer): drop it and start clean.
-  if (claimLocalCourseState(user.uid)) { location.reload(); return; }
+  claimLocalCourseState(user.uid);
 
+  $('dkWho').textContent = user.displayName || user.email || '';
+  let leaving = false;
+  $('dkSignOut').addEventListener('click', async () => { leaving = true; await flushNow().catch(() => {}); signOut(); });
+
+  // New accounts get users/{uid} with approved: false. Never blocks the page for long.
+  await Promise.race([ensureUserDoc(user).catch((e) => console.warn('[deutschkurs] user doc', e)), new Promise((r) => setTimeout(r, 4000))]);
+  const result = await fetchFullCourse(user);
+
+  // Live access changes: approval → full course; revocation → demo. Also if the account is
+  // signed out or disabled in Firebase Authentication (its token can no longer be refreshed).
+  const mode = result.access === 'full' ? 'full' : 'demo';
+  const reloadInto = async (why) => {
+    if (leaving) return; leaving = true;
+    console.info('[deutschkurs] access changed:', why);
+    await flushNow().catch(() => {});
+    location.reload();
+  };
+  watchAccess(user.uid, (access) => {
+    if (mode === 'full' && access !== 'full') reloadInto(access);
+    if (mode === 'demo' && access === 'full') reloadInto(access);
+  });
+  onUser((u) => { if (!u && !leaving) { leaving = true; location.replace('/?next=' + encodeURIComponent(here())); } });
+
+  if (mode === 'demo') { flushNow = () => Promise.resolve(); await startDemo(result.access, user); return; }
+  await startFull(user, result.code);
+}
+
+// Replaced by the full course's write queue once it runs.
+let flushNow = () => Promise.resolve();
+
+async function startFull(user, code) {
+  document.documentElement.dataset.dkAccess = 'full';
   const store = createProgressStore(user.uid);
   let knownDays = [];
   let lastSummaryJson = null;
 
-  // ---------- account bar ----------
-  $('dkWho').textContent = user.displayName || user.email || '';
   const syncEl = $('dkSync');
   const setSync = (t) => { syncEl.textContent = t; };
-  $('dkSignOut').addEventListener('click', async () => { await flushNow().catch(() => {}); signOut(); });
 
   // ---------- summary for the dashboard ----------
   const summaryKey = (s) => JSON.stringify([s.current, s.stats, s.lessons, s.activeDays, s.profile]);
@@ -100,12 +189,12 @@ async function main() {
     setSync('Saving…');
     return new Promise((resolve, reject) => { waiters.push({ resolve, reject }); schedule(); });
   }
-  function flushNow() {
+  flushNow = function () {
     if (!pending) return Promise.resolve();
     const p = new Promise((resolve, reject) => waiters.push({ resolve, reject }));
     clearTimeout(timer); timer = null; schedule(0);
     return p;
-  }
+  };
   // Firestore queues writes in IndexedDB, so starting the write on the way out is enough.
   addEventListener('pagehide', () => { flushNow().catch(() => {}); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushNow().catch(() => {}); });
@@ -140,17 +229,6 @@ async function main() {
     });
   }
 
-  function applyDeepLink(dk) {
-    const params = new URLSearchParams(location.search);
-    const id = params.get('lesson');
-    if (!id) return;
-    const ls = dk.byId(id);
-    if (ls && dk.unlocked(ls)) { dk.showView('lesson'); dk.openLesson(ls, true); window.scrollTo(0, 0); }
-    params.delete('lesson');
-    const q = params.toString();
-    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
-  }
-
   // ---------- the storage API the course expects ----------
   const progressDoc = {
     async get() {
@@ -182,6 +260,8 @@ async function main() {
       return Promise.reject(unavailable('capability_disabled'));
     },
   });
+
+  await runScript({ code });
 
   // Show the page once the course has loaded your account's progress (or after a short wait).
   const showWhenReady = () => (started ? reveal() : setTimeout(showWhenReady, 50));

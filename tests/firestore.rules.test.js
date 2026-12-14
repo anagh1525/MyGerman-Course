@@ -3,7 +3,7 @@ import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, deleteDoc, collection, getDocs, serverTimestamp } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, deleteDoc, deleteField, collection, getDocs, serverTimestamp } from 'firebase/firestore';
 
 let env;
 const shard = (json = '{}') => ({ json, updatedAt: Date.now() });
@@ -67,10 +67,63 @@ test('bad shapes and oversized documents are rejected', async () => {
   await assertFails(setDoc(doc(db, 'users/alice/lessons/bad id!'), shard()));
   await assertFails(setDoc(doc(db, 'users/alice/state/other'), shard()));
   await assertFails(setDoc(doc(db, 'users/alice'), { role: 'admin' }));
+  await assertFails(setDoc(doc(db, 'users/alice'), { consent: { version: 1, acceptedAt: serverTimestamp(), extra: 1 } }));
   await assertFails(setDoc(doc(db, 'users/alice'), { lessons: 'not a list' }));
 });
 
 test('unknown top-level collections are denied', async () => {
   await assertFails(setDoc(doc(as('alice'), 'public/notes'), { a: 1 }));
   await assertFails(getDoc(doc(as('alice'), 'public/notes')));
+});
+
+// ---------- access control: approved / disabled belong to the course owner ----------
+const admin = (fn) => env.withSecurityRulesDisabled((ctx) => fn(ctx.firestore()));
+
+test('a new account can create its document only with approved: false', async () => {
+  const db = as('newbie');
+  await assertFails(setDoc(doc(db, 'users/newbie'), { approved: true }));
+  await assertFails(setDoc(doc(db, 'users/newbie'), { approved: false, disabled: false }));
+  await assertFails(setDoc(doc(db, 'users/newbie'), { approved: 'yes' }));
+  await assertSucceeds(setDoc(doc(db, 'users/newbie'), {
+    approved: false, createdAt: serverTimestamp(), profile: { name: 'N', email: 'n@example.com', provider: 'password' },
+    consent: { version: 1, acceptedAt: serverTimestamp() },
+  }));
+  const snap = await getDoc(doc(db, 'users/newbie'));
+  assert.equal(snap.data().approved, false);
+});
+
+test('learners cannot approve, un-disable or delete themselves', async () => {
+  await admin((db) => setDoc(doc(db, 'users/alice'), { approved: false, stats: {} }));
+  const db = as('alice');
+  await assertFails(setDoc(doc(db, 'users/alice'), { approved: true }, { merge: true }));
+  await assertFails(updateDoc(doc(db, 'users/alice'), { approved: true }));
+  await assertFails(updateDoc(doc(db, 'users/alice'), { approved: deleteField() }));
+  await assertFails(setDoc(doc(db, 'users/alice'), { stats: {} })); // a full overwrite would drop approved
+  await assertFails(setDoc(doc(db, 'users/alice'), { disabled: false }, { merge: true }));
+  await assertFails(deleteDoc(doc(db, 'users/alice')));
+  // The summary itself still saves.
+  await assertSucceeds(setDoc(doc(db, 'users/alice'), { stats: { completed: 3 }, updatedAt: Date.now(), lastActiveAt: serverTimestamp() }, { merge: true }));
+
+  await admin((a) => setDoc(doc(a, 'users/alice'), { approved: true, disabled: true, approvedNote: 'set in console' }, { merge: true }));
+  await assertFails(updateDoc(doc(db, 'users/alice'), { disabled: deleteField() }));
+  await assertFails(updateDoc(doc(db, 'users/alice'), { disabled: false }));
+  await assertFails(updateDoc(doc(db, 'users/alice'), { approved: false }));
+  await assertFails(updateDoc(doc(db, 'users/alice'), { approvedNote: 'changed' }));
+  await assertSucceeds(setDoc(doc(db, 'users/alice'), { current: null, lessons: [], updatedAt: Date.now() }, { merge: true }));
+});
+
+test('an older document without approved may only gain approved: false', async () => {
+  await admin((db) => setDoc(doc(db, 'users/owner'), { stats: { completed: 12 }, lessons: [] }));
+  const db = as('owner');
+  await assertFails(setDoc(doc(db, 'users/owner'), { approved: true }, { merge: true }));
+  await assertSucceeds(setDoc(doc(db, 'users/owner'), { approved: false }, { merge: true }));
+  await assertFails(setDoc(doc(db, 'users/owner'), { approved: true }, { merge: true }));
+});
+
+test('"delete all my progress" can clear the summary but keeps the access fields', async () => {
+  await admin((db) => setDoc(doc(db, 'users/alice'), { approved: true, stats: { completed: 3 }, lessons: [], activeDays: ['2026-12-14'] }));
+  const db = as('alice');
+  await assertSucceeds(setDoc(doc(db, 'users/alice'), { stats: deleteField(), lessons: deleteField(), activeDays: deleteField() }, { merge: true }));
+  const snap = await getDoc(doc(db, 'users/alice'));
+  assert.deepEqual(snap.data(), { approved: true });
 });
