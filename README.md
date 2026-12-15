@@ -9,7 +9,7 @@ Your A1 German course ("Anagh's Deutschkurs") as a personal website:
 - **Live cross-device sync**: study on your phone and your laptop's open course tab updates by itself.
 - **Secure rules**: each learner can read and write only their own data (tested, see `tests/`).
 - **Demo and full access**: visitors and new accounts get a public course overview and the first three lessons; you approve accounts for the full course in the Firebase Console. The full course is served only by a server-side check, never as a public file. See [docs/ACCESS.md](docs/ACCESS.md).
-- **AI tutor**: free answers, role-plays and homework are graded by Google Gemini (Firebase AI Logic, free tier). Its mistake tags feed the course's mistake log, so warm-ups, revisions and review days adapt to you, as in Claude.
+- **AI tutor**: free answers, role-plays and homework are graded by Google Gemini (Firebase AI Logic, free tier). Its mistake tags (homework included) feed the course's mistake log. Lesson warm-ups are the same for everyone; each weekly revision and review day lists your mistakes to fix (type or say them, with an "Explain more" from the AI tutor) and picks its focus topics from them.
 - **Free tier only**: Firebase Spark plan and Vercel Hobby (one serverless function). Runtime dependencies: `firebase` (browser) and `jose` (token check in the function); `vite` builds it.
 
 | Page | What it is |

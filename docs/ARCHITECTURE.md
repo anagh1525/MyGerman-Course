@@ -29,7 +29,7 @@ The sign-in page loads only Firebase Auth (44 KB compressed). Firestore is in `s
 
 ## The AI tutor (adaptive practice)
 
-Inside Claude, the course calls `window.claude.use('sample')` and uses the returned `json(prompt)` to grade free answers and homework. Those grades come with mistake tags that go into the course's mistake log, and the course builds each lesson's warm-up, the weekly revisions and the review days from that log. On the website the bridge answers `use('sample')` with `src/firebase/ai-tutor.js`, which sends the same prompts to Gemini through Firebase AI Logic (Gemini Developer API, free tier) and returns the parsed JSON. So the adaptive loop is the same as in Claude.
+Inside Claude, the course calls `window.claude.use('sample')` and uses the returned `json(prompt)` to grade free answers and homework. Those grades come with mistake tags that go into the course's mistake log, and the course uses that log in each weekly revision and Week 18 review day: focus topics, quiz picks and a "Your mistakes this week" list to fix by typing or speaking (browser speech recognition), with an optional AI "Explain more". Lesson warm-ups are fixed (recall and homework check only). On the website the bridge answers `use('sample')` with `src/firebase/ai-tutor.js`, which sends the same prompts to Gemini through Firebase AI Logic (Gemini Developer API, free tier) and returns the parsed JSON.
 
 - Models: `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite` if the first is busy or retired (`VITE_GEMINI_MODELS`).
 - Per-learner cap: 150 checks a day per browser (`VITE_AI_DAILY_LIMIT`).

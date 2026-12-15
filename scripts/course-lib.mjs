@@ -146,16 +146,17 @@ const HOW_TAB = `${HOW_START}
     <div class="card"><h3>Your week</h3>
       <ul class="tidy">
         <li><b>Days 1–5:</b> a new lesson each day</li>
-        <li><b>Day 6:</b> a revision of the week</li>
+        <li><b>Day 6:</b> a revision of the week, with every mistake you made that week (and in last week’s exam) to fix</li>
         <li><b>Day 7:</b> a short exam on the week, scored out of 100</li>
       </ul>
       <p>Missed a day? No problem. Just carry on where you stopped.</p></div>
     <div class="card"><h3>Listen and speak</h3>
       <p>Tap any speaker button to hear the German. Use <b>¾×</b> or <b>½×</b> at the top to slow it down.</p>
-      <p>Best habit: listen, say it out loud twice, then type it.</p></div>
+      <p>Best habit: listen, say it out loud twice, then type it.</p>
+      <p>In the weekly revision, <b>Say it out loud</b> lets your browser listen and check your corrected sentence (Chrome, Edge and Safari; allow the microphone when asked).</p></div>
     <div class="card"><h3>Your answers</h3>
       <p>Most answers are checked straight away. Written answers are checked by an AI tutor.</p>
-      <p>Words you get wrong come back in later lessons, so you practise what you find hard.</p></div>
+      <p>Every mistake is saved, including homework. Each week’s revision shows them all again with why they were wrong, and you fix each one by typing or saying it. <b>Explain more</b> gives a simpler explanation with extra examples.</p></div>
     <div class="card"><h3>Typing German letters</h3>
       <p>Can’t type ä, ö, ü or ß? Type <b>ae</b>, <b>oe</b>, <b>ue</b> and <b>ss</b> instead. They are always accepted.</p>
       <p class="small muted">On a phone or Mac, press and hold a, o or u to pick ä, ö or ü.</p></div>

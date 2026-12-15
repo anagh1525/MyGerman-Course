@@ -2228,7 +2228,7 @@ button.dot{appearance:none;font:700 12.5px/1 var(--display);padding:0}
       <p>The speaker buttons use your device's German voice. It's computer-generated: close to standard German, but not a native speaker. Use the <b>Voice</b> button at the top to switch voices; ones marked Enhanced or Premium sound more natural.</p>
       <p>For real recordings, use Deutsche Welle's free course at <a href="https://learngerman.dw.com" target="_blank" rel="noopener">learngerman.dw.com</a> and the free practice exams on <a href="https://www.goethe.de" target="_blank" rel="noopener">goethe.de</a>.</p></div>
     <div class="card"><h3>Speaking and checking</h3>
-      <p>This page can't hear you. Say every answer out loud before typing it. Typed role-plays count as speaking practice for now; later, a tandem partner or class helps with real pronunciation.</p>
+      <p>Say every answer out loud before typing it. In the weekly revision, <b>Say it out loud</b> lets your browser listen and check your corrected sentences, where the browser allows the microphone. Typed role-plays count as speaking practice for now; later, a tandem partner or class helps with real pronunciation.</p>
       <p>Free-text answers are checked by Claude when you allow it (it asks the first time and uses your Claude usage). Otherwise, built-in rules check them.</p></div>
     <div class="card"><h3>Typing German letters on a Mac</h3>
       <ul class="tidy">
@@ -16422,14 +16422,11 @@ function renderProgress(){
       ${state.mistakes.length ? `<div class="tablewrap"><table class="cards mlog"><thead><tr><th>Where</th><th>You wrote</th><th>Correct</th><th>Why</th><th>Practise</th></tr></thead><tbody>
       ${state.mistakes.slice().reverse().slice(0, 50).map(m => { const p = PRACTICE[m.tag] || PRACTICE.other; return `<tr><td data-l="Where">${esc(m.where)}<br><span class="chip nocaps" style="margin-top:4px">${esc(TAG_LABEL[m.tag] || m.tag)}</span></td><td data-l="You wrote"><span class="strike">${esc(m.yours)}</span></td><td data-l="Correct">${m.correct ? `<span class="de">${esc(m.correct)}</span>` : '—'}</td><td data-l="Why"><b>${esc(m.what)}.</b> ${esc(m.why)}</td><td data-l="Practise"><details><summary class="small">${esc(p[0])}</summary><p class="small" style="margin:6px 0 0">${esc(p[1])}</p></details></td></tr>`; }).join('')}
       </tbody></table></div>` : '<p class="muted">Empty for now.</p>'}</div>
-    <div class="panel full"><h2>Take your progress to a new chat</h2>
-      <p class="small muted">If you start a new conversation with me, paste this summary first.</p>
-      <textarea readonly style="min-height:170px;font-size:14px" aria-label="Progress summary">${esc(summaryText())}</textarea>
-      <div class="row" style="margin-top:10px"><button class="btn" type="button" data-sum-copy>Copy summary</button><span class="small muted" data-sum-msg aria-live="polite"></span><span style="margin-left:auto"></span><button class="btn danger" type="button" data-reset>Reset all progress</button></div>
+    <div class="panel full"><h2>Reset progress</h2>
+      <div class="row"><span class="small muted">Starts the whole course again from Lesson 1.</span><span style="margin-left:auto"></span><button class="btn danger" type="button" data-reset>Reset all progress</button></div>
       <div data-reset-confirm></div></div>
   </div>`;
   decorate($('#dash')); saveChip(Store.mode === 'account' ? 'saved' : undefined);
-  $('[data-sum-copy]').onclick = () => copyText(summaryText(), $('[data-sum-msg]'));
   $('[data-reset]').onclick = () => {
     const box = $('[data-reset-confirm]');
     box.innerHTML = `<div class="fb bad" style="margin-top:12px"><p>This clears every score, homework answer and mistake, on every device. It can't be undone.</p><div class="row" style="margin-top:8px"><button class="btn danger" type="button" data-reset-yes>Yes, reset everything</button><button class="btn" type="button" data-reset-no>Cancel</button></div></div>`;
