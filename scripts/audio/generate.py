@@ -6,8 +6,9 @@
 - Downloads the pinned Piper voice once (checked against its SHA-256) into .scratch/voice/.
 - Skips phrases that already have a clip, so after a course update only new phrases are made.
 - Deletes clips whose phrase is gone from the course.
-- Text is spoken as written, except: "·" and " / " between alternatives become a short pause, and
-  the respellings in scripts/audio/lexicon.json are applied (for words the voice gets wrong).
+- Text is spoken as written, except: "·", " / " and "→" between alternatives become a short pause,
+  dates such as "am 3. Mai" are read as ordinals ("am dritten Mai"), and the respellings in
+  scripts/audio/lexicon.json are applied (for words the voice gets wrong).
 - Each clip: silence trimmed, 60 ms lead-in and 120 ms tail, peak-normalised, MP3 32 kbps mono 22 kHz.
 """
 import argparse, hashlib, json, os, re, subprocess, sys, urllib.request
@@ -46,8 +47,36 @@ def load_lexicon():
     return [(re.compile(r'(?<![\wÄÖÜäöüß])' + re.escape(k) + r'(?![\wÄÖÜäöüß])'), v) for k, v in data.get('respell', {}).items()]
 
 
+MONTHS = 'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember'
+CARD = ['null', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn',
+        'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn', 'zwanzig', 'einundzwanzig', 'zweiundzwanzig',
+        'dreiundzwanzig', 'vierundzwanzig', 'fünfundzwanzig', 'sechsundzwanzig', 'siebenundzwanzig', 'achtundzwanzig',
+        'neunundzwanzig', 'dreißig', 'einunddreißig']
+
+
+def ordinal(n, ending):
+    if n < 20:
+        stem = {1: 'ers', 3: 'drit', 7: 'sieb', 8: 'ach'}.get(n, CARD[n]) + 't'
+    else:
+        stem = CARD[n] + 'st'
+    return stem + ending
+
+
+def dates(t):
+    # "der 3. Mai" → "der dritte Mai"; "am 3. Mai" (and any other) → "am dritten Mai". Espeak reads "3." as "drei".
+    def sub(m):
+        art, n = m.group(1), int(m.group(2))
+        if not 1 <= n <= 31:
+            return m.group(0)
+        word = ordinal(n, 'e' if art and art.strip().lower() == 'der' else 'en')
+        return (art or '') + word + ' '
+    return re.sub(r'(\b[Dd]er\s+|\b\w+\s+)?\b(\d{1,2})\.\s*(?=(?:' + MONTHS + r')\b|bis\b)',
+                  sub, t)
+
+
 def speech_text(key, lex):
-    t = key.replace(' · ', ', ').replace('·', ',').replace(' / ', ', ')
+    t = key.replace(' · ', ', ').replace('·', ',').replace(' / ', ', ').replace(' → ', ', ').replace('→', ', ')
+    t = dates(t)
     for rx, v in lex:
         t = rx.sub(v, t)
     return t

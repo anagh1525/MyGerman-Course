@@ -22,6 +22,14 @@ Every German phrase in the course plays as a recorded clip in a natural native v
 
 Not chosen: Piper `thorsten-high` (fine-tuned from the "lessac" voice, whose recordings are licensed for research only), Coqui VITS Thorsten (Apache 2.0, but noticeably less accurate in our checks). This is a reading of the published licences, not legal advice.
 
+## Pronunciation check
+
+Whisper large-v3-turbo transcribed 950 clips (all 211 sample-lesson clips, 600 random lesson clips and every clip touched by a fix) and the transcripts were compared with the course text (`course-audio/check-report.json`). What it found and what was fixed:
+
+- **Fixed in the text sent to the voice** (`scripts/audio/generate.py`): dates such as "am 3. Mai" or "vom 3. bis zum 5. Mai" were read as cardinals ("am drei Mai") and are now ordinals ("am dritten Mai"). "→" was read aloud as "Rechtspfeil" and is now a pause.
+- **Respelled** (`scripts/audio/lexicon.json`): "Hi!" and "Hey!" sounded like "nein", "Ingenieur(in)" was garbled, plus "Recruiter(in)" and "Doppel-S". All 162 affected clips were remade and checked again.
+- **Left as they are**: most remaining flags are the recogniser, not the voice: single spelled letters ("Beh", "Zeh"), names ("Anagh" heard as "Anak", which is how German reads it), and digits it writes differently. A full check of all clips takes about 4 hours on a 4-core CPU: `scripts/audio/check.py`.
+
 ## How it plays
 
 - `scripts/course-lib.mjs` adds five small hooks to the course at build time (the course source stays untouched): its speech function first asks `window.__dkAudio` (`src/lib/course-audio.js`) for a clip, its stop button stops clips too, the voice menu gets **Thorsten · natural German voice** as the first entry, and opening a lesson loads its first few clips.
