@@ -91,7 +91,7 @@ window.__dkViewUrl = function (v) {
 <script type="module" src="/src/pages/course-bridge.js"></script>`;
 
 const BAR = `<div class="dk-loading" id="dkLoading" role="status" aria-live="polite"><div class="spin" aria-hidden="true"></div><div id="dkLoadingText">Loading your course…</div><div class="slow" id="dkLoadingSlow" hidden>This is taking longer than usual (slow connection?). It will open by itself, or you can <a href="">reload</a>.</div></div>
-<div class="dk-acct" id="dkAcct"><div class="in gut"><a href="/dashboard" id="dkHome">&larr; My dashboard</a><a href="/overview">Course overview</a><span class="sync" id="dkSync"></span><span class="who" id="dkWho"></span><button type="button" id="dkSignOut">Sign out</button></div></div>
+<div class="dk-acct" id="dkAcct"><div class="in gut"><a href="/dashboard" id="dkHome">&larr; My dashboard</a><a href="/practice">My practice</a><a href="/overview">Course overview</a><span class="sync" id="dkSync"></span><span class="who" id="dkWho"></span><button type="button" id="dkSignOut">Sign out</button></div></div>
 <div class="dk-banner" id="dkBanner" hidden><div class="in gut" id="dkBannerText"></div></div>
 <header class="band">`;
 

@@ -4,6 +4,8 @@
 //   users/{uid}                      dashboard summary: profile, current lesson, scores, streak days
 //   users/{uid}/state/core           course state without lessons (mistake log, active lesson, ...)
 //   users/{uid}/lessons/{lessonId}   one document per lesson (parts, flashcards, tests, homework)
+//   users/{uid}/practice/{setId}     My practice sets (src/firebase/practice-store.js); included in
+//                                    export and "delete all my progress"
 //
 // Sharding by lesson keeps every document far below Firestore's 1 MiB limit for the whole
 // course, and each save only writes the lessons that actually changed.
@@ -25,6 +27,7 @@ export function createProgressStore(uid) {
   const userRef = doc(db, 'users', uid);
   const coreRef = doc(db, 'users', uid, 'state', 'core');
   const lessonsCol = collection(db, 'users', uid, 'lessons');
+  const practiceCol = collection(db, 'users', uid, 'practice');
   const written = new Map(); // 'core' | lessonId  ->  JSON string last read or written
   let lastSummary = null;
 
@@ -100,7 +103,9 @@ export function createProgressStore(uid) {
 
   async function deleteAll() {
     await load();
-    const refs = [coreRef, ...[...written.keys()].filter((k) => k !== 'core').map((id) => doc(lessonsCol, id))];
+    const practice = await getDocs(practiceCol).catch(() => null);
+    const refs = [coreRef, ...[...written.keys()].filter((k) => k !== 'core').map((id) => doc(lessonsCol, id)),
+      ...(practice ? practice.docs.map((d) => d.ref) : [])];
     for (let i = 0; i < refs.length; i += MAX_BATCH) {
       const batch = writeBatch(db);
       refs.slice(i, i + MAX_BATCH).forEach((r) => batch.delete(r));
@@ -115,7 +120,9 @@ export function createProgressStore(uid) {
 
   async function exportAll() {
     const { state, summary } = await load();
-    return { app: 'deutschkurs-web', schema: SCHEMA, exportedAt: new Date().toISOString(), state, summary: summary ? { ...summary, lastActiveAt: undefined } : null };
+    const practice = [];
+    try { (await getDocs(practiceCol)).forEach((d) => { try { practice.push({ ...JSON.parse(d.data().json), id: d.id }); } catch { /* skip */ } }); } catch { /* offline */ }
+    return { app: 'deutschkurs-web', schema: SCHEMA, exportedAt: new Date().toISOString(), state, summary: summary ? { ...summary, lastActiveAt: undefined } : null, practice };
   }
 
   return { load, save, saveSummaryOnly, watchRemote, replaceAll, deleteAll, exportAll, get lastSummary() { return lastSummary; } };

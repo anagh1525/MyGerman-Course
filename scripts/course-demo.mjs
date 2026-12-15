@@ -42,13 +42,22 @@ function evaluateLessons(script, body) {
   const k = body.findIndex((st) => st.type === 'VariableDeclaration' && st.declarations.some((d) => d.id.name === 'SKILLS'));
   if (k < 0) throw new Error('[course-demo] Could not find "const SKILLS" in the course script.');
   const names = body.slice(0, k).flatMap(declNames).filter((n) => LESSON_NAME.test(n));
-  const code = `'use strict';\n${body.slice(0, k).map((st) => script.slice(st.start, st.end)).join('\n')}\n;return {LESSONS, PARTS, WEEKS, byName:{${names.join(',')}}};`;
+  const code = `'use strict';\n${body.slice(0, k).map((st) => script.slice(st.start, st.end)).join('\n')}\n;return {LESSONS, PARTS, WEEKS, TAG_LABEL, TAG_WHY, byName:{${names.join(',')}}};`;
   const any = new Proxy(function () {}, { get: (t, p) => (p === Symbol.toPrimitive ? () => '' : any), apply: () => any, construct: () => any });
   const sandbox = { window: any, document: any, navigator: any, location: any, localStorage: { getItem: () => null, setItem() {} }, console, setTimeout, clearTimeout, URLSearchParams };
   return vm.runInNewContext(`(function(){${code}})()`, sandbox, { timeout: 10000 });
 }
 
 const kindOf = (l) => (l.exam ? 'exam' : l.revision ? 'revision' : l.label ? 'review' : 'lesson');
+
+/**
+ * The mistake types the course tags answers with, and the one-line rule for each. These are part of
+ * the public demo engine already; My practice (src/pages/practice.js) uses them to name weak spots.
+ */
+export function extractMistakeTags(script) {
+  const { TAG_LABEL, TAG_WHY } = evaluateLessons(script, parseCourse(script));
+  return Object.fromEntries(Object.entries(TAG_LABEL).map(([tag, label]) => [tag, { label: String(label), why: String((TAG_WHY && TAG_WHY[tag]) || '') }]));
+}
 
 /** The public course map: every week and lesson with its title, grammar topic and parts. No exercises or answers. */
 export function extractCourseMap(script) {

@@ -6,12 +6,15 @@
 // revisions and review days are built from. This module gives the course the same json(prompt)
 // call, answered by Gemini, so the course code stays unchanged.
 //
+// My practice (src/pages/practice.js) uses the same tutor to write personal practice sets.
+//
 // Protecting the free quota:
-//   - each learner gets at most VITE_AI_DAILY_LIMIT checks a day (default 150), counted per browser;
+//   - each learner gets at most VITE_AI_DAILY_LIMIT checks a day (default 150), counted per browser
+//     and shared with My practice (writing a practice set counts as one check);
 //   - when a model is busy (HTTP 429) or retired (404), the next model in VITE_GEMINI_MODELS is tried;
 //   - any failure returns an error the course understands, so it falls back to its built-in checker.
 // For stronger protection against other sites using your project's quota, turn on App Check (docs/SETUP.md).
-import { app } from './config.js';
+import { app, useEmulators } from './config.js';
 
 const env = import.meta.env;
 const MODELS = (env.VITE_GEMINI_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite')
@@ -69,28 +72,37 @@ export function createTutor(uid) {
   let sdk = null, ai = null;
   const models = new Map();
 
-  async function model(name, json) {
+  // opts: { temperature, maxOutputTokens } for longer, more varied replies (My practice writes
+  // whole question sets). Other keys, like the course's { modelTier }, are ignored.
+  async function model(name, json, opts) {
     if (!sdk) {
       sdk = await import('firebase/ai');
       ai = sdk.getAI(app, { backend: new sdk.GoogleAIBackend() });
     }
-    const key = name + (json ? ':json' : ':text');
+    const temperature = Number.isFinite(opts && opts.temperature) ? opts.temperature : 0.2;
+    const maxOutputTokens = Number.isFinite(opts && opts.maxOutputTokens) ? opts.maxOutputTokens : 2048;
+    const key = [name, json ? 'json' : 'text', temperature, maxOutputTokens].join(':');
     if (!models.has(key)) {
       models.set(key, sdk.getGenerativeModel(ai, {
         model: name,
-        generationConfig: Object.assign({ temperature: 0.2, maxOutputTokens: 2048 }, json ? { responseMimeType: 'application/json' } : {}),
+        generationConfig: Object.assign({ temperature, maxOutputTokens }, json ? { responseMimeType: 'application/json' } : {}),
       }, { timeout: TIMEOUT_MS }));
     }
     return models.get(key);
   }
 
-  async function generate(prompt, json) {
+  async function generate(prompt, json, opts) {
     if (budget.left() <= 0) throw fail('rate_limited');
     budget.spend();
+    // End-to-end tests (emulator builds only, never in production) answer with a stand-in tutor.
+    if (useEmulators && typeof window !== 'undefined' && typeof window.__dkFakeAI === 'function') {
+      const t = await window.__dkFakeAI(String(prompt), !!json);
+      return typeof t === 'string' ? t : JSON.stringify(t);
+    }
     let last = null;
     for (const name of MODELS) {
       try {
-        const m = await model(name, json);
+        const m = await model(name, json, opts);
         const res = await m.generateContent(String(prompt));
         return res.response.text();
       } catch (e) {
@@ -109,12 +121,14 @@ export function createTutor(uid) {
   }
 
   return {
-    async json(prompt) {
-      const text = await generate(prompt, true);
+    async json(prompt, opts) {
+      const text = await generate(prompt, true, opts);
       return parseJsonReply(text);
     },
-    async text(prompt) {
-      return generate(prompt, false);
+    async text(prompt, opts) {
+      return generate(prompt, false, opts);
     },
+    /** Checks left today (shared by the course and My practice, in this browser). */
+    left: () => Math.max(0, budget.left()),
   };
 }
