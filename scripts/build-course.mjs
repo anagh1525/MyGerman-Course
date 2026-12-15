@@ -48,7 +48,7 @@ mkdirSync(GEN_DIR, { recursive: true });
 writeFileSync(join(GEN_DIR, 'course-map.json'), JSON.stringify(map, null, 1));
 
 // The page. The bridge loads the full course from the API for approved accounts, or this demo.
-const html = parts.page.replace('<!--SCRIPT_SLOT-->', `<script>window.__dkDemoSrc = '/course-assets/${demoName}';</script>`);
+const html = applyTheme(parts.page.replace('<!--SCRIPT_SLOT-->', `<script>window.__dkDemoSrc = '/course-assets/${demoName}';</script>`));
 writeFileSync(OUT, html);
 
 const full = fullPayload(parts);
@@ -59,4 +59,33 @@ console.log(`[build-course] course.html ${(html.length / 1024).toFixed(0)} KB ·
 
 function strip(s) {
   return s.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+}
+
+// The site's design system (src/styles/course-theme.css) goes after the course's own styles, so it
+// restyles the course by cascade without changing the course file; the course's font link is
+// swapped for the site's fonts. Appearance only: if a later export changes these markers, the
+// build warns and the course keeps its original look.
+function applyTheme(page) {
+  const FONTS_OLD = /<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2\?family=Atkinson[^"]*">/;
+  const FONTS_NEW = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800'
+    + '&family=Archivo+Narrow:wght@500..700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400'
+    + '&family=IBM+Plex+Sans+Condensed:wght@500&display=swap">';
+  if (FONTS_OLD.test(page)) page = page.replace(FONTS_OLD, () => FONTS_NEW);
+  else console.warn('[build-course] theme: course font link not found; fonts not swapped');
+  page = page.replace('<meta name="theme-color" content="#2340B8">',
+    '<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)">');
+  // After the course's last stylesheet (it sits at the top of <body>), inlined, so it wins the cascade.
+  const bar = page.indexOf('<div class="dk-loading"');
+  const at = bar < 0 ? -1 : page.lastIndexOf('</style>', bar);
+  if (at < 0) { console.warn('[build-course] theme: course styles not found; course keeps its own look'); return page; }
+  const css = themeCss().replace(/<\/style/gi, '<\\/style');
+  return page.slice(0, at + 8) + `\n<style id="dk-theme">\n${css}</style>` + page.slice(at + 8);
+}
+
+/** course-theme.css with its @imports inlined (tokens.css ← system.css ← course-theme.css). */
+function themeCss(file = 'course-theme.css', seen = new Set()) {
+  if (seen.has(file)) return '';
+  seen.add(file);
+  const css = readFileSync(join(root, 'src', 'styles', file), 'utf8');
+  return css.replace(/@import\s+"\.\/([\w.-]+)";\s*/g, (_, f) => themeCss(f, seen));
 }
