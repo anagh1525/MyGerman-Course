@@ -4,7 +4,7 @@ Everyone can see the course overview and try the free sample lessons. The full c
 
 | Who | What they get |
 | --- | --- |
-| Visitor, not signed in | `/overview.html` (course map, structure, method) and the sample lessons (Week 1, Lessons 1–3) at `/course.html`, saved in their browser only |
+| Visitor, not signed in | `/overview` (course map, structure, method) and the sample lessons (Week 1, Lessons 1–3) at `/course`, saved in their browser only |
 | Signed in, **not approved** (`approved: false`, the default) | Same demo, plus a "waiting for approval" message on the dashboard and in the course |
 | Signed in, **approved** (`approved: true`) | The full course, with progress saved to the account and synced across devices |
 | **Disabled** (`disabled: true`) | Demo only, with an "access turned off" message. Their saved progress is kept |

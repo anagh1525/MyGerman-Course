@@ -149,6 +149,7 @@ async function signUp(p, email, password, name) {
   const etag = apiFull.headers.get('etag');
   ok(apiFull.status === 200 && apiFull.headers.get('cache-control') === 'private, no-cache', 'API sends the full course to an approved account, never publicly cached');
   ok((await fetch(BASE + '/api/course-app', { headers: { Authorization: 'Bearer ' + a.idToken, 'If-None-Match': etag } })).status === 304, 'API answers 304 for a current cached copy (after the access check)');
+  await new Promise((r) => setTimeout(r, 1100)); // tokens issued in the same second can be identical
   const freshA = (await signInRest(A, 'longpassword1')).idToken; // a new token: the clip API remembers the pending answer for 5 minutes
   const lockedApi = await clip(LOCKED.id, freshA);
   ok(lockedApi.status === 200 && /^private/.test(lockedApi.headers.get('cache-control')), 'approved account gets locked-lesson clips, privately cached');
@@ -166,6 +167,17 @@ async function signUp(p, email, password, name) {
   ok((await p.textContent(`${sec} [data-h="p2check"]`)).includes('Correct'), 'Part 2 quick check marks the right answer');
   await p.click(`${sec} .sheet[data-part="2"] [data-goto="3"]`);
   for (const v of ['plan', 'grammar', 'progress', 'how', 'lesson']) { await p.click(`.tab[data-view="${v}"]`); ok(await p.isVisible('#view-' + v), 'tab ' + v + ' opens'); }
+  // Clean addresses: each tab has its own address, and old #hash links still open the right tab.
+  await p.click('.tab[data-view="grammar"]');
+  ok(new URL(p.url()).pathname === '/course/grammar', 'tab address is /course/grammar: ' + p.url());
+  await p.click('.tab[data-view="lesson"]');
+  ok(new URL(p.url()).pathname === '/course' && !new URL(p.url()).hash, 'lesson tab address is /course: ' + p.url());
+  await p.goto(BASE + '/course/progress'); await ready(p);
+  ok(await p.isVisible('#view-progress') && !(await p.isVisible('#view-lesson')), '/course/progress opens the Progress tab');
+  await p.goto(BASE + '/course.html#plan'); await ready(p);
+  ok(await p.isVisible('#view-plan') && new URL(p.url()).pathname === '/course/plan', 'old link course.html#plan opens the plan at /course/plan: ' + p.url());
+  ok(await p.evaluate(() => !!document.querySelector('.lesson:not([hidden]) .rail li')), 'the open lesson is drawn');
+  await p.goto(BASE + '/course'); await ready(p);
   await p.waitForTimeout(7000);
   ok((await p.textContent('#dkSync')) === 'Synced', 'sync status: ' + await p.textContent('#dkSync'));
   const uid = a.localId;
@@ -176,7 +188,7 @@ async function signUp(p, email, password, name) {
   await p.goto(BASE + '/dashboard.html'); await p.waitForSelector('#dash:not([hidden])', { timeout: 15000 }); await p.waitForTimeout(800);
   const dash = await p.textContent('#dash');
   ok(/Resume lesson|Open the course/.test(dash) && /Course map/.test(dash) && !/waiting for approval/.test(dash), 'approved dashboard shows Resume and the course map, no pending notice');
-  await p.click('.resume a.btn'); await p.waitForURL(/course\.html/); await ready(p); await p.waitForTimeout(2500);
+  await p.click('.resume a.btn'); await p.waitForURL(/\/course(\/|\?|$)/); await ready(p); await p.waitForTimeout(2500);
   const where = await p.evaluate(() => ({ active: document.querySelector('.lesson:not([hidden])')?.dataset.lesson, part: document.querySelector('.lesson:not([hidden]) .sheet:not([hidden])')?.dataset.part }));
   ok(where.active === 'A1-W1-L1' && where.part === '3', 'Resume opens lesson 1 at part 3: ' + JSON.stringify(where));
   await p.goto(BASE + '/course.html?lesson=A1-W5-L21#lesson'); await ready(p); await p.waitForTimeout(2500);
@@ -261,7 +273,7 @@ async function signUp(p, email, password, name) {
   ok(bool(await fsDoc(`users/${c.localId}`), 'approved') === true, 'delete keeps approved: true');
   writeFileSync(join(tmp, 'import.json'), JSON.stringify({ state: data.state }));
   await p.setInputFiles('[data-file]', join(tmp, 'import.json'));
-  await p.waitForURL(/course\.html/, { timeout: 15000 }); await ready(p); await p.waitForTimeout(2500);
+  await p.waitForURL(/\/course(\/|\?|$)/, { timeout: 15000 }); await ready(p); await p.waitForTimeout(2500);
   ok(await p.evaluate(() => !!window.__dk.S('A1-W1-L1').completedAt), 'import restores completed lesson 1');
   ok(await p.evaluate(() => window.__dk.unlocked(window.__dk.byId('A1-W1-L2'))), 'lesson 2 unlocked after import');
   await p.waitForTimeout(6000);

@@ -1,6 +1,6 @@
 // Public course overview: roadmap, structure and method, generated from the course itself at build
 // time (src/generated/course-map.json, see scripts/build-course.mjs). Titles and topics only: no
-// exercises, answers or lesson content. The sample lessons are playable at /course.html.
+// exercises, answers or lesson content. The sample lessons are playable at /course.
 import map from '../generated/course-map.json';
 import { esc } from '../lib/dom.js';
 
@@ -11,7 +11,7 @@ const weeks = [...new Set(lessons.map((l) => l.week))].sort((a, b) => a - b);
 const core = lessons.filter((l) => l.kind === 'lesson');
 const plan = Object.fromEntries(map.weeks.map((w) => [w.week, w]));
 const sampleRange = `Lessons ${lessons.find((l) => samples.has(l.id)).num}–${[...lessons].reverse().find((l) => samples.has(l.id)).num}`;
-const signup = '/?signup=1&next=' + encodeURIComponent('/dashboard.html');
+const signup = '/?signup=1&next=' + encodeURIComponent('/dashboard');
 const kindLabel = { revision: 'Revision', exam: 'Exam', review: 'Review day', lesson: '' };
 
 $('main').innerHTML = `
@@ -20,7 +20,7 @@ $('main').innerHTML = `
   <h1>German for everyday life and work in Germany, one 30-minute lesson a day.</h1>
   <p class="lede">${core.length} lessons over ${weeks.length} weeks, each week closed by a revision and an exam. A full grammar track, audio for every German word, and practice that is rebuilt from your own mistakes.</p>
   <div class="row" style="margin-top:18px">
-    <a class="btn primary" href="/course.html#lesson">Try ${sampleRange} free</a>
+    <a class="btn primary" href="/course">Try ${sampleRange} free</a>
     <a class="btn" href="${signup}">Create an account</a>
   </div>
   <p class="small muted" style="margin-top:10px">The free lessons need no account. New accounts start with demo access; the full course opens once the course owner approves the account.</p>
@@ -66,7 +66,7 @@ $('main').innerHTML = `
     <ul>${ls.map((l) => `<li><span class="t">${l.kind === 'lesson'
       ? `<b>Lesson ${l.num}</b> · ${esc(l.title)}${l.grammar ? `<small>Grammar Lab: ${esc(l.grammar)}</small>` : ''}`
       : `<b>${esc(l.label)}</b><small>${esc(l.title && l.title !== l.label ? l.title : kindLabel[l.kind])}</small>`}</span>
-      ${samples.has(l.id) ? `<a class="chip free" href="/course.html?lesson=${encodeURIComponent(l.id)}#lesson">Free sample</a>` : '<span class="chip" title="Opens with full access">Full course</span>'}</li>`).join('')}</ul>
+      ${samples.has(l.id) ? `<a class="chip free" href="/course?lesson=${encodeURIComponent(l.id)}">Free sample</a>` : '<span class="chip" title="Opens with full access">Full course</span>'}</li>`).join('')}</ul>
     <p class="small muted" style="margin:8px 0 0">${n ? `${n} lessons` : ''}${ls.some((l) => l.kind === 'revision') ? ', a revision' : ''}${ls.some((l) => l.kind === 'exam') ? ' and an exam' : ''}</p>
   </div></details>`;
 }).join('')}</div>
@@ -76,7 +76,7 @@ $('main').innerHTML = `
 
 <h2 style="margin-top:34px">Access</h2>
 <div class="ov-grid">
-  <div class="card"><h3>Free demo</h3><p>${sampleRange} of Week 1, complete with audio, role-plays and the mini-test. No account needed; with an account the demo is also available while you wait for approval.</p><a class="btn" href="/course.html#lesson">Start Lesson 1</a></div>
+  <div class="card"><h3>Free demo</h3><p>${sampleRange} of Week 1, complete with audio, role-plays and the mini-test. No account needed; with an account the demo is also available while you wait for approval.</p><a class="btn" href="/course">Start Lesson 1</a></div>
   <div class="card"><h3>Full course</h3><p>All ${core.length} lessons, weekly revisions and exams, review days and the mock exam, with progress saved to your account. Accounts are approved by hand by the course owner.</p><a class="btn primary" href="${signup}">Create an account</a></div>
 </div>
 <p class="small muted" style="margin:30px 0 40px">Deutschkurs · course content © the course owner. Personal use only.</p>`;

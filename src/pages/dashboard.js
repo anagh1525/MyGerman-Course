@@ -10,13 +10,13 @@ import { accessOf, ensureUserDoc, hasConsent, recordConsent } from '../firebase/
 import { ACCESS_NOTICE_HTML, CONSENT_LABEL } from '../lib/consent.js';
 
 const $ = (id) => document.getElementById(id);
-const courseLink = (id) => `/course.html?lesson=${encodeURIComponent(id)}#lesson`;
+const courseLink = (id) => `/course?lesson=${encodeURIComponent(id)}`;
 const scoreCls = (v) => (v >= 80 ? 'ok' : v >= 60 ? 'mid' : 'low');
 
 async function main() {
   if (!firebaseReady) { location.replace('/'); return; }
   const user = await currentUser();
-  if (!user) { location.replace('/?next=' + encodeURIComponent('/dashboard.html')); return; }
+  if (!user) { location.replace('/?next=' + encodeURIComponent('/dashboard')); return; }
   claimLocalCourseState(user.uid);
   $('who').textContent = user.displayName || user.email || 'My dashboard';
   $('signOutBtn').onclick = signOut;
@@ -52,12 +52,12 @@ function accessCard(access) {
     return `<section class="access disabled" aria-labelledby="accessH"><h2 id="accessH">Full access is turned off for this account</h2>
       <p>The course owner has turned off full access. Your saved progress is kept in your account, and you can still use the free sample lessons (Week 1, Lessons 1–3).</p>
       <p class="small muted">If you think this is a mistake, contact the course owner.</p>
-      <div class="row"><a class="btn" href="/course.html#lesson">Open the sample lessons</a><a class="btn" href="/overview.html">Course map</a></div></section>`;
+      <div class="row"><a class="btn" href="/course">Open the sample lessons</a><a class="btn" href="/overview">Course map</a></div></section>`;
   }
   return `<section class="access pending" aria-labelledby="accessH"><p class="eyebrow">Demo access</p><h2 id="accessH">Your account is waiting for approval</h2>
     <p>Until the course owner approves your account, you can use the free sample lessons: <b>Week 1, Lessons 1–3</b>. Approval is done by hand and is not automatic.</p>
     <p class="small muted">You don’t need to do anything else. Once you’re approved, this page and the course switch to the full course by themselves.</p>
-    <div class="row"><a class="btn primary" href="/course.html#lesson">Try the sample lessons</a><a class="btn" href="/overview.html">See the full course map</a></div></section>`;
+    <div class="row"><a class="btn primary" href="/course">Try the sample lessons</a><a class="btn" href="/overview">See the full course map</a></div></section>`;
 }
 
 function consentGate(user, s) {
@@ -93,7 +93,7 @@ function render(user, store, s) {
       <p class="eyebrow">Willkommen${first ? ', ' + esc(first) : ''}!</p>
       <h1>Ready for your first lesson?</h1>
       <p class="lede">Lesson 1 takes about 30 minutes: greetings, your name and saying goodbye. Your dashboard fills in as you go.</p>
-      <div class="row" style="margin-top:18px"><a class="btn primary" href="/course.html#lesson">Start Lesson 1</a><a class="btn" href="/course.html#plan">See the course plan</a></div>
+      <div class="row" style="margin-top:18px"><a class="btn primary" href="/course">Start Lesson 1</a><a class="btn" href="/course/plan">See the course plan</a></div>
       ${s && s.needsRefresh ? '<p class="small muted" style="margin-top:14px">Imported progress is waiting. Open the course once to update this page.</p>' : ''}
       <div class="cols" style="margin-top:28px"><div></div><div class="stack">${accountCard(user, s)}</div></div>`;
     wire(host, user, store);
@@ -108,7 +108,7 @@ function render(user, store, s) {
   const tests = lessons.filter((l) => l.score != null).sort((a, b) => (a.testAt || 0) - (b.testAt || 0)).slice(-8);
 
   host.innerHTML = `${verifyMsg}${accessHtml}
-  ${s.needsRefresh ? '<div class="msg info" style="margin-bottom:12px">Your imported progress is saved. <a href="/course.html#lesson">Open the course</a> once to refresh these numbers.</div>' : ''}
+  ${s.needsRefresh ? '<div class="msg info" style="margin-bottom:12px">Your imported progress is saved. <a href="/course">Open the course</a> once to refresh these numbers.</div>' : ''}
   <p class="eyebrow">${streak.studiedToday ? 'Gut gemacht heute!' : 'Willkommen zurück'}${first ? ', ' + esc(first) : ''}</p>
   <h1>Your German, A1</h1>
   <div class="hero">
@@ -117,7 +117,7 @@ function render(user, store, s) {
       <h2 id="resumeH">${cur ? `${esc(cur.label)} · ${esc(cur.title)}` : 'Lesson 1'}</h2>
       <div class="meta">${cur ? `Week ${cur.week} · ${cur.done ? 'complete' : `Part ${cur.part} of ${cur.parts}`}` : ''}</div>
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Lesson progress"><span style="width:${pct}%"></span></div>
-      <a class="btn" href="${cur ? courseLink(cur.id) : '/course.html#lesson'}">${cur && cur.done ? 'Open the course' : 'Resume lesson'} →</a>
+      <a class="btn" href="${cur ? courseLink(cur.id) : '/course'}">${cur && cur.done ? 'Open the course' : 'Resume lesson'} →</a>
     </section>
     <section class="card streak" aria-labelledby="streakH">
       <div>
@@ -153,7 +153,7 @@ function render(user, store, s) {
       <section class="card" aria-labelledby="scoresH">
         <h2 id="scoresH">Recent test scores</h2>
         ${tests.length ? `<div class="scores">${tests.map((t) => `<div class="srow"><span class="lbl" title="${esc(t.title)}">${esc(t.label)}</span><span class="bar"><span class="${scoreCls(t.score)}" style="width:${t.score}%"></span></span><span class="val">${t.score}</span></div>`).join('')}</div>
-          <p class="small muted" style="margin:12px 0 0">First attempt of each test, out of 100. <a href="/course.html#progress">Skills and mistake log</a></p>` : '<p class="muted">No tests yet. Each lesson ends with a short mini-test.</p>'}
+          <p class="small muted" style="margin:12px 0 0">First attempt of each test, out of 100. <a href="/course/progress">Skills and mistake log</a></p>` : '<p class="muted">No tests yet. Each lesson ends with a short mini-test.</p>'}
       </section>
       ${accountCard(user, s)}
     </div>
@@ -204,7 +204,7 @@ function wire(host, user, store) {
       await store.replaceAll(state);
       clearLocalCourseState(); claimLocalCourseState(user.uid);
       toast('Progress imported. Opening the course to refresh your dashboard…');
-      setTimeout(() => { location.href = '/course.html#lesson'; }, 1200);
+      setTimeout(() => { location.href = '/course'; }, 1200);
     } catch (e) { toast('Import failed: ' + (e.code || e.message)); }
   };
 

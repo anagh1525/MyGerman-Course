@@ -15,9 +15,9 @@ Your A1 German course ("Anagh's Deutschkurs") as a personal website:
 | Page | What it is |
 | --- | --- |
 | `/` | Sign-in and sign-up (with the access notice) |
-| `/overview.html` | Public course overview: roadmap, structure, method, free lessons |
-| `/dashboard.html` | Your dashboard (shows "waiting for approval" until you approve the account) |
-| `/course.html` | The course: full for approved accounts, the free sample lessons for everyone else |
+| `/overview` | Public course overview: roadmap, structure, method, free lessons |
+| `/dashboard` | Your dashboard (shows "waiting for approval" until you approve the account) |
+| `/course` | The course: full for approved accounts, the free sample lessons for everyone else. Its tabs are `/course/plan`, `/course/grammar`, `/course/progress` and `/course/how`; `?lesson=A1-W2-L7` opens a lesson |
 | `/api/course-app` | Serverless function: sends the full course to approved accounts only |
 
 ## Quick start

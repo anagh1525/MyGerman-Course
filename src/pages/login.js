@@ -11,7 +11,7 @@ let mode = 'in';
 // Only same-site paths are allowed as a return target.
 function nextUrl() {
   const n = new URLSearchParams(location.search).get('next') || '';
-  return /^\/(?!\/)[\w\-./?=&#%]*$/.test(n) ? n : '/dashboard.html';
+  return /^\/(?!\/)[\w\-./?=&#%]*$/.test(n) ? n : '/dashboard';
 }
 
 function say(text, kind = 'bad') {
@@ -58,7 +58,7 @@ async function init() {
   if (!firebaseReady) {
     $('authLoading').hidden = true; $('authBox').hidden = false;
     $('configMsg').hidden = false;
-    $('configMsg').innerHTML = `Firebase isn’t configured yet (missing ${missingConfig.join(', ')}). Follow docs/SETUP.md, or <a href="/course.html">open the course without an account</a>.`;
+    $('configMsg').innerHTML = `Firebase isn’t configured yet (missing ${missingConfig.join(', ')}). Follow docs/SETUP.md, or <a href="/course">open the course without an account</a>.`;
     busy(true);
     return;
   }
