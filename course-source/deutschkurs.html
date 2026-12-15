@@ -16270,6 +16270,8 @@ function renderWeekMistakes(R){
         ${m.why ? `<p class="small" style="margin:0 0 6px">${esc(m.why)}</p>` : ''}
         ${f ? `<p style="margin:0"><b>Correct:</b> <span class="de">${esc(m.correct)}</span> <span class="chip ok">Fixed</span></p>`
           : `<div class="row"><input type="text" spellcheck="false" autocomplete="off" autocapitalize="off" lang="de" placeholder="Type the correct version" data-mm-in><button class="btn" type="button" data-mm-check>Check</button><button class="btn link" type="button" data-mm-show>Show answer</button></div><div data-mm-fb></div>`}
+        <div class="row" style="margin-top:6px;gap:4px 14px"><button class="btn link" type="button" data-mm-explain style="padding:0">Explain more</button>${SPEECH ? `<button class="btn link" type="button" data-mm-say style="padding:0">Say it out loud</button>` : ''}</div>
+        <div data-mm-say-fb></div><div data-mm-x>${st.checks.mexpl && st.checks.mexpl[m.k] ? mmExplainHTML(st.checks.mexpl[m.k]) : ''}</div>
       </div>`; }).join('')}</div>`;
   decorate(host);
   $$('[data-mm]', host).forEach(el => {
@@ -16286,6 +16288,67 @@ function renderWeekMistakes(R){
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
     $('[data-mm-show]', el).onclick = () => { fb.innerHTML = `<p style="margin:6px 0 0"><b>Correct:</b> <span class="de">${esc(m.correct)}</span>. Now type it yourself.</p>`; decorate(fb); inp.focus(); };
   });
+  $$('[data-mm]', host).forEach(el => {
+    const m = list[Number(el.dataset.mm)];
+    const ex = $('[data-mm-explain]', el), say = $('[data-mm-say]', el);
+    if (ex) ex.onclick = () => mmExplain(R, m, el, ex);
+    if (say) say.onclick = () => mmSay(R, m, el, say);
+  });
+}
+// "Explain more": the AI tutor explains the rule behind one mistake in simple English. It only shows
+// text; nothing in the course or the mistake log changes. The answer is kept, so it is asked once.
+function mmExplainHTML(x){
+  return `<div class="fb" style="margin-top:8px"><div class="fb-h"><span class="by">explained by ${esc(x.by || 'AI tutor')}</span></div><p>${esc(x.explain)}</p>${(x.examples || []).length ? `<p style="margin-top:6px"><b>More examples:</b></p>${x.examples.map(e => `<p class="de-plain" lang="de">${esc(e)}</p>`).join('')}` : ''}</div>`;
+}
+async function mmExplain(R, m, el, btn){
+  const st = S(R.id), box = $('[data-mm-x]', el);
+  if (st.checks.mexpl && st.checks.mexpl[m.k]) { box.innerHTML = mmExplainHTML(st.checks.mexpl[m.k]); decorate(box); return; }
+  if (!AI.ready) { box.innerHTML = `<div class="fb" style="margin-top:8px"><p>${esc(TAG_WHY[m.tag] || m.why || 'Compare your answer with the correct one, word by word.')}</p><p class="small muted">The AI tutor isn’t available right now, so this is the course’s own rule.</p></div>`; return; }
+  btn.disabled = true; const t = btn.textContent; btn.textContent = 'Explaining…';
+  try {
+    const r = await AI.fn.json(`You are a warm, patient German teacher. Your student is an adult beginner (A1, ${LBL(R)}). Explain in simple English.
+Taught so far (use only this level): ${String(R.taught || '').slice(-1500)}
+Task: ${m.prompt || '(not recorded)'}
+Student wrote: """${m.yours}"""
+Correct: "${m.correct}"
+Short reason already given: ${m.why || TAG_WHY[m.tag] || ''}
+Topic: ${TAG_LABEL[m.tag] || m.tag}
+
+Explain the rule behind this mistake in 2–4 short sentences, so the student won't repeat it. Then give 2 more short, correct example sentences in German that use the same rule and only words from the course so far.
+Reply with only JSON: {"explain":"…","examples":["…","…"]}`, {modelTier:'quick'});
+    const x = {explain:String((r && r.explain) || '').slice(0, 800), examples:(r && Array.isArray(r.examples) ? r.examples : []).slice(0, 3).map(e => String(e).slice(0, 160)).filter(Boolean), by:'AI tutor'};
+    if (!x.explain) throw Object.assign(new Error('empty'), {code:'bad_reply'});
+    st.checks.mexpl = Object.assign({}, st.checks.mexpl, {[m.k]:x}); save();
+    box.innerHTML = mmExplainHTML(x); decorate(box);
+  } catch (e) {
+    AI.fail(e);
+    box.innerHTML = `<div class="fb" style="margin-top:8px"><p>${esc(TAG_WHY[m.tag] || m.why || '')}</p><p class="small muted">The AI tutor couldn’t answer right now. Try again later.</p></div>`;
+  } finally { btn.disabled = false; btn.textContent = t; }
+}
+// "Say it out loud": the browser's own speech recognition (free, no AI quota) hears the sentence and
+// compares it with the saved correct answer, the same way as typing. Hidden where the browser has none.
+const SPEECH = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+function mmSay(R, m, el, btn){
+  const out = $('[data-mm-say-fb]', el);
+  let rec;
+  try { rec = new SPEECH(); } catch (e) { out.innerHTML = '<p class="small muted" style="margin:6px 0 0">Speaking practice isn’t available in this browser.</p>'; return; }
+  rec.lang = 'de-DE'; rec.interimResults = false; rec.maxAlternatives = 5;
+  const t = btn.textContent; btn.disabled = true; btn.textContent = 'Listening… speak now';
+  let heard = false;
+  rec.onresult = ev => {
+    heard = true;
+    const alts = Array.from(ev.results[0] || []).map(a => a.transcript);
+    const ok = alts.some(a => N(a) === N(m.correct));
+    if (ok) {
+      out.innerHTML = `<p style="margin:6px 0 0"><span class="chip ok">Well said</span> I heard: <span class="de-plain">${esc(alts[0])}</span></p>`;
+      const st = S(R.id);
+      if (!(st.checks.mfix || {})[m.k]) { st.checks.mfix = Object.assign({}, st.checks.mfix, {[m.k]:{t:Date.now(), tag:m.tag, by:'speech'}}); save(); setTimeout(() => renderWeekMistakes(R), 1200); }
+    } else out.innerHTML = `<p style="margin:6px 0 0">I heard: <span class="de-plain">${esc(alts[0] || '…')}</span>. Listen to the correct version and try again: <span class="de">${esc(m.correct)}</span></p>`;
+    decorate(out);
+  };
+  rec.onerror = ev => { heard = true; out.innerHTML = `<p class="small muted" style="margin:6px 0 0">${ev.error === 'not-allowed' || ev.error === 'service-not-allowed' ? 'Allow the microphone for this page to practise speaking.' : ev.error === 'no-speech' ? 'I didn’t hear anything. Try again.' : 'Speaking practice isn’t available right now.'}</p>`; };
+  rec.onend = () => { btn.disabled = false; btn.textContent = t; if (!heard) out.innerHTML = '<p class="small muted" style="margin:6px 0 0">I didn’t hear anything. Try again.</p>'; };
+  try { rec.start(); } catch (e) { btn.disabled = false; btn.textContent = t; }
 }
 function tagEvents(){
   const ev = [];

@@ -98,6 +98,7 @@ Then follow:
 | `npm run preview` | Serves the production build locally |
 | `npm run emulators` | Local Firebase (auth + Firestore) for testing, needs Java |
 | `npm run test:rules` | Runs the security-rules tests against the emulator |
+| `npm run test:revision` | Tests mistake practice in the weekly revision, fixed warm-ups and homework mistakes (needs Playwright) |
 | `npm run audit:course` | Checks every exercise, answer and lesson page of the course (needs Playwright, see the file) |
 | `npm run audio:harvest` | Lists every German phrase the course speaks into `course-audio/phrases.json` (then make clips, see docs/AUDIO.md) |
 | `npm run audio:status` | Shows phrases that have no clip yet |
