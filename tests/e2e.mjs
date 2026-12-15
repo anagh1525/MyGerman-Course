@@ -43,6 +43,14 @@ async function signUpRest(email, password) {
   return r.json();
 }
 const bool = (d, k) => d && d.fields && d.fields[k] ? d.fields[k].booleanValue : undefined;
+// Overview: which buttons the visitor sees ('guest' | 'pending' | 'disabled' | 'full').
+const overviewAs = async (pg) => {
+  await pg.goto(BASE + '/overview'); await pg.waitForFunction(() => document.documentElement.dataset.who, null, { timeout: 15000 });
+  return pg.evaluate(() => ({ who: document.documentElement.dataset.who,
+    signup: [...document.querySelectorAll('a.btn')].some((a) => a.offsetParent && /Create an account/.test(a.textContent)),
+    cont: [...document.querySelectorAll('a.btn')].some((a) => a.offsetParent && /Continue learning/.test(a.textContent)),
+    freeChips: [...document.querySelectorAll('.chip.free')].filter((a) => a.offsetParent).length }));
+};
 const ready = (pg) => pg.waitForFunction(() => window.__dk && !document.documentElement.classList.contains('dk-pending'), null, { timeout: 25000 });
 const accessOnPage = (pg) => pg.evaluate(() => document.documentElement.dataset.dkAccess);
 const lessonCount = (pg) => pg.evaluate(() => window.__dk.LESSONS.length);
@@ -83,6 +91,7 @@ async function signUp(p, email, password, name) {
   await p.goto(BASE + '/overview.html'); await p.waitForSelector('.ov-week');
   ok((await p.$$('.ov-week')).length === 19, 'overview shows all 19 weeks');
   ok((await p.$$('.chip.free')).length === 3, 'overview marks 3 free sample lessons');
+  { const o = await overviewAs(p); ok(o.who === 'guest' && o.signup && !o.cont && o.freeChips === 3, 'guest overview offers sign-up and the free lessons: ' + JSON.stringify(o)); }
   ok(/Lesson 86/.test(await p.textContent('#weeks')), 'overview lists the whole roadmap (Lesson 86)');
 
   await p.goto(BASE + '/course.html#lesson'); await ready(p);
@@ -130,6 +139,9 @@ async function signUp(p, email, password, name) {
   await p.goto(BASE + '/course.html#lesson'); await ready(p);
   ok(await accessOnPage(p) === 'pending' && await lessonCount(p) === 3, 'pending account gets the demo only');
   ok(/waiting for approval/.test(await p.textContent('#dkBanner')), 'course shows the pending banner');
+  ok(await p.evaluate(() => { const t = document.getElementById('view-how').textContent; return /AI tutor/.test(t) && !/Claude|in chat/.test(t); }), 'How it works tab is the website version (no Claude, no chat)');
+  { const o = await overviewAs(p); ok(o.who === 'pending' && !o.signup && !o.cont, 'pending overview has no sign-up button: ' + JSON.stringify(o)); }
+  await p.goto(BASE + '/course'); await ready(p);
   const apiPending = await fetch(BASE + '/api/course-app', { headers: { Authorization: 'Bearer ' + a.idToken } });
   ok(apiPending.status === 403 && (await apiPending.json()).access === 'pending', 'API refuses the full course to a pending account');
   const self = await fetch(`${FS}/users/${a.localId}?updateMask.fieldPaths=approved`, { method: 'PATCH', headers: { Authorization: 'Bearer ' + a.idToken, 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: { approved: { booleanValue: true } } }) });
@@ -144,6 +156,8 @@ async function signUp(p, email, password, name) {
   await adminSet(`users/${a.localId}`, { approved: true });
   await p.waitForFunction(() => document.documentElement.dataset.dkAccess === 'full', null, { timeout: 25000 }); await ready(p);
   ok(await lessonCount(p) === 126, 'after approval the open page reloads into the full course: ' + await lessonCount(p));
+  { const o = await overviewAs(p); ok(o.who === 'full' && !o.signup && o.cont && o.freeChips === 0, 'approved overview offers Continue learning, no sign-up or demo: ' + JSON.stringify(o)); }
+  await p.goto(BASE + '/course'); await ready(p);
   ok(await p.evaluate(() => !!document.querySelector('.lesson[data-lesson="A1-W2-E"]')), 'full course has the Week 1–2 lesson sections back');
   const apiFull = await fetch(BASE + '/api/course-app', { headers: { Authorization: 'Bearer ' + a.idToken } });
   const etag = apiFull.headers.get('etag');
