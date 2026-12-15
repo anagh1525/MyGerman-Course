@@ -1,0 +1,49 @@
+# Running and maintaining the site without Claude
+
+The website does not use Claude, Claude Artifacts or the Anthropic API in any way. Claude helped write it, and can help again with changes, but nothing on the live site calls it. Cancelling a Claude subscription or deleting the original Claude project and artifacts changes nothing for learners.
+
+## What runs where
+
+| Part | Where it lives | Account needed |
+| --- | --- | --- |
+| All code, the whole course (`course-source/deutschkurs.html`), audio clips (`course-audio/`), rules, tests and these docs | GitHub: this repository | GitHub |
+| Hosting, build, the two serverless functions (`/api/course-app`, `/api/course-audio`) | Vercel (builds from GitHub on every push to `main`) | Vercel |
+| Sign-in, user accounts, approval flags, saved progress | Firebase project `mygerman-course` (Authentication + Cloud Firestore) | Google |
+| AI tutor (optional) | Google Gemini through Firebase AI Logic | Google |
+| Fonts | Google Fonts | none |
+
+The course engine (lessons, exercises, randomised exams, scoring, mistake log, revisions, streaks) is plain JavaScript in the course file and runs in the learner's browser. Audio is pre-made MP3 clips served from Vercel, with the browser's own voice as fallback.
+
+## The one optional external API: the AI tutor (Gemini)
+
+Free answers, role-plays and homework can be graded by Gemini. Everything works without it: when the tutor is off, busy, over its daily cap or unreachable, the course's built-in checker grades the answer, and "Explain more" shows the course's own rule.
+
+- **Turn it off completely:** in Vercel → Settings → Environment Variables, set `VITE_AI_TUTOR=off`, then redeploy. No AI calls are made from then on.
+- **Cost:** while the Firebase project is linked to a billing account (Blaze plan), Google bills Gemini Developer API usage at its pay-as-you-go prices; the free tier applies only to projects without billing. Usage is small (at most 150 checks per learner per day, short prompts, "lite" models), but set a budget alert in Google Cloud → Billing → Budgets & alerts. Without billing (Spark plan) the free tier applies and nothing can be charged.
+
+## Deploying
+
+Push to `main` on GitHub; Vercel builds and publishes in about a minute. Nothing else is needed. To build or test on your own computer: `npm install`, `npm run build` (see README.md for the test commands).
+
+## Managing users
+
+Approve, disable and revoke accounts in the Firebase Console: see [ACCESS.md](ACCESS.md).
+
+## Backups
+
+- **Code, course and audio:** the GitHub repository is the full copy. Keep a local clone (`git clone`, then `git pull` now and then) as a second copy.
+- **A learner's progress:** Dashboard → Account and data → **Download my data** saves a JSON file; **Import progress…** restores it (it replaces that account's progress).
+- **All Firestore data at once (optional):** Firestore can export the whole database to a Cloud Storage bucket (Firebase Console → Firestore → Import/Export, or `gcloud firestore export gs://BUCKET`). This needs the Blaze plan.
+- **Settings to note down:** the four `VITE_FIREBASE_*` values (also in Firebase Console → Project settings → Your apps), and `VITE_RECAPTCHA_SITE_KEY` if set (Google Cloud → Security → reCAPTCHA).
+
+## Recovery
+
+- **Vercel project lost:** create a new Vercel project from the GitHub repository and add the environment variables ([DEPLOYMENT.md](DEPLOYMENT.md), steps 3 to 4). If the address changes, add it to Firebase → Authentication → Settings → Authorised domains (and to the reCAPTCHA key's domains).
+- **Rules changed by mistake:** publish `firestore.rules` from this repository again ([SETUP.md](SETUP.md), step 3).
+- **Bad deployment:** in Vercel → Deployments, pick the last good one and choose *Promote to Production* (or *Instant Rollback*).
+
+## Changing or adding course content
+
+`course-source/deutschkurs.html` is the course. You can edit it directly with any text editor, or replace it with a new version made anywhere (including with Claude, if you like). Then follow ARCHITECTURE.md, "Updating the course": run `npm run audit:course`, make audio clips for new phrases ([AUDIO.md](AUDIO.md)), build, commit and push. Progress is keyed by lesson ids such as `A1-W2-L7`, so keep the ids of existing lessons unchanged.
+
+Making new audio clips uses the free Piper voice `de_DE-thorsten-medium`, which `scripts/audio/generate.py` downloads from Hugging Face. Phrases without a clip use the browser voice until then.

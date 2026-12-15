@@ -7,7 +7,7 @@
   "rewrites": [
     {
       "source": "/course/:view(plan|grammar|progress|how)",
-      "destination": "/course.html"
+      "destination": "/course"
     },
     {
       "source": "/__/auth/:path*",

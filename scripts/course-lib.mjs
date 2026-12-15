@@ -180,6 +180,18 @@ const LABELS = [
   ['checked by ${esc(r.by || \'built-in check\')}', 'checked by ${esc(r.by === \'Claude\' ? \'AI tutor\' : (r.by || \'built-in check\'))}'],
   ["'Claude is checking…'", "'The AI tutor is checking…'", 2],
   ["f.by === 'Claude' ? 'checked by Claude' : ", "f.by === 'Claude' ? 'checked by AI tutor' : "],
+  // Past the last published lesson, the original asks the learner to "tell me in chat", meaning
+  // the Claude chat that writes new weeks. Learners on the website have no such chat, so these
+  // say the next part isn't on the website yet. New content is added to the website as usual.
+  ['Tell me in chat <b>"Start A2"</b> and I’ll build A2 Week 1 around your final-exam result and your mistake log.',
+    'A2 isn’t on the website yet. Your final-exam result and your mistake log stay saved in your account for it.'],
+  ['(ask me in chat: "Start Week ${wkOf(l) + 1}")', '(not on the website yet)'],
+  ["'A2 (ask me in chat: \"Start A2\")'", "'A2 (not on the website yet)'"],
+  ['title="Ask in chat when you finish the last lesson">${ASK(last).label} · ask me in chat</button>',
+    'title="Not on the website yet">${ASK(last).label} · coming later</button>'],
+  ["Tell me in chat <b>\"${ASK(ls).cmd}\"</b> and I'll add it here, built around your scores and mistakes.",
+    "It isn't on the website yet. Your scores and mistakes stay saved for it."],
+  ['`${ASK(cur).label}: ask me in chat "${ASK(cur).cmd}".`', '`${ASK(cur).label} (not on the website yet).`'],
 ];
 
 // Natural voice (src/lib/course-audio.js): the course's one speech function first asks

@@ -34,6 +34,7 @@ Then follow:
 2. [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): GitHub and Vercel, step by step.
 3. [docs/ACCESS.md](docs/ACCESS.md): approving, disabling and revoking users in the Firebase Console.
 4. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how it's built, data model, updating the course later.
+5. [docs/MAINTENANCE.md](docs/MAINTENANCE.md): running, backups, recovery and costs, without Claude.
 
 ## Project structure
 
@@ -47,7 +48,7 @@ Then follow:
 │   ├── course-audio.js        Vercel function: natural-voice clips (sample lessons public, rest approved only)
 │   └── _lib/access.js         Verifies the Firebase ID token, reads approved / disabled
 ├── course-source/
-│   └── deutschkurs.html       The course, exactly as exported from Claude (do not edit by hand)
+│   └── deutschkurs.html       The course (edit it here; see docs/ARCHITECTURE.md)
 ├── course-audio/              Natural German voice: clips/ (MP3), phrases.json, public-ids.json (docs/AUDIO.md)
 ├── scripts/
 │   ├── build-course.mjs       Builds course.html, the demo and the course map from it
@@ -107,4 +108,5 @@ Then follow:
 ## What changes compared with the Claude artifact
 
 - Free-text answers are checked by **Google Gemini** (the "AI tutor") instead of Claude. Turn it on once in the Firebase console (docs/SETUP.md, step 5). When it's off, busy or over the daily cap, the course's **built-in rules** check answers, and every exercise still works.
-- Lines in the course that say "ask me in chat" still refer to your Claude chat, where new weeks of the course are written.
+- Lines in the course that said "ask me in chat" (only shown after the last published lesson) say instead that the next part isn't on the website yet.
+- Nothing on the site uses Claude. See [docs/MAINTENANCE.md](docs/MAINTENANCE.md) for running, backing up and changing it on your own.

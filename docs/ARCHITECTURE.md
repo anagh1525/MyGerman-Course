@@ -90,9 +90,9 @@ users/{uid}/lessons/{lessonId}    {json, updatedAt}           one per lesson: pa
 
 ## Updating the course
 
-When the course gets new weeks in your Claude chat:
+`course-source/deutschkurs.html` is the course. Change it directly in a text editor, or save a new version over it (for example one written with Claude, which is optional). Then:
 
-1. Export the artifact's HTML (or ask Claude for the file) and save it over `course-source/deutschkurs.html`.
+1. Keep existing lesson ids (such as `A1-W2-L7`) unchanged, so saved progress carries over.
 2. If you want different free sample lessons, change `DEMO_LESSON_IDS` in `scripts/course-lib.mjs` (they must be the first lessons, in order).
 3. `npm run audit:course`: checks every exercise's model answer against the course's own checker, every multiple-choice question, builder and matching task, and renders every part of every lesson (see `tests/course-audit.mjs`).
 4. Natural voice: `npm run audio:harvest`, then `scripts/audio/generate.py` for the new phrases (see [AUDIO.md](AUDIO.md)). Phrases without a clip play with the browser voice until then.
@@ -102,4 +102,4 @@ Progress is keyed by lesson ids such as `A1-W2-L7`, so existing progress carries
 
 ## Moving your existing progress from Claude
 
-Your progress in the Claude artifact lives in Claude's storage, which the website can't read directly. Ask Claude in your project chat for a progress export file, then use **Dashboard → Account and data → Import progress…**. The dashboard's **Download my data** produces the same format, which you can also use as a backup.
+Progress made in the original Claude artifact (before the website) lived in Claude's storage. It was exported on 2026-12-15 to `claude-artifact-progress-2026-12-14.json` (kept outside this public repository). If you need it, use **Dashboard → Account and data → Import progress…** (this replaces the account's current progress). The dashboard's **Download my data** produces the same format, which you can also use as a backup. See [MAINTENANCE.md](MAINTENANCE.md) for running the site without Claude.
