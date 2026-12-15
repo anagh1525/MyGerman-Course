@@ -35,6 +35,15 @@ const HEAD_INJECT = `<head>
 <meta name="theme-color" content="#2340B8">
 <style>
 html.dk-pending body{visibility:hidden}
+/* Loading screen: shown while the course, your access and your progress load (the rest of the
+   page stays hidden until the course can respond to clicks). */
+.dk-loading{display:none}
+html.dk-pending .dk-loading{visibility:visible;display:flex;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:600 16px/1.4 var(--body,system-ui,sans-serif);color:var(--ink,#172033);text-align:center;padding:24px}
+.dk-loading .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line,#DCE2EE);border-top-color:var(--blue,#2340B8);animation:dkspin .8s linear infinite}
+.dk-loading .slow{font-weight:400;font-size:14px;color:var(--muted,#566079);max-width:420px}
+.dk-loading .slow a{color:var(--blue-ink,#1C3396);font-weight:600}
+@keyframes dkspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.dk-loading .spin{animation-duration:2.4s}}
 .dk-acct{background:var(--blue-soft,#E8EDFC);border-bottom:1px solid var(--line,#DCE2EE);font:600 13.5px/1.2 var(--body,system-ui,sans-serif);color:var(--ink,#172033)}
 .dk-acct .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:7px}
 .dk-acct a,.dk-acct button{color:var(--blue-ink,#1C3396);text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:4px 2px}
@@ -63,16 +72,51 @@ html.dk-pending body{visibility:hidden}
   var ready = new Promise(function (r) { resolve = r; });
   window.__dkResolveBridge = resolve;
   window.claude = { use: function (name) { return ready.then(function (b) { return b.use(name); }); } };
-  setTimeout(function () { root.classList.remove('dk-pending'); }, 15000);
+  // Slow connection: say so on the loading screen, and show the page anyway after 30 s.
+  setTimeout(function () { var s = document.getElementById('dkLoadingSlow'); if (s) s.hidden = false; }, 10000);
+  setTimeout(function () { root.classList.remove('dk-pending'); }, 30000);
 })();
+/* Clean addresses: /course is the lesson; /course/plan, /course/grammar, /course/progress and
+   /course/how are the other tabs. Old links (/course.html#progress) still work and are tidied up. */
+window.__dkViews = ['lesson', 'plan', 'grammar', 'progress', 'how'];
+window.__dkInitialView = function () {
+  var p = location.pathname.split('/'), h = (location.hash || '').slice(1);
+  if (p[1] === 'course' && window.__dkViews.indexOf(p[2]) > 0) return p[2];
+  return window.__dkViews.indexOf(h) >= 0 ? h : 'lesson';
+};
+window.__dkViewUrl = function (v) {
+  return '/course' + (v && v !== 'lesson' ? '/' + v : '') + location.search;
+};
 </script>
 <script type="module" src="/src/pages/course-bridge.js"></script>`;
 
-const BAR = `<div class="dk-acct" id="dkAcct"><div class="in gut"><a href="/dashboard.html" id="dkHome">&larr; My dashboard</a><a href="/overview.html">Course overview</a><span class="sync" id="dkSync"></span><span class="who" id="dkWho"></span><button type="button" id="dkSignOut">Sign out</button></div></div>
+const BAR = `<div class="dk-loading" id="dkLoading" role="status" aria-live="polite"><div class="spin" aria-hidden="true"></div><div id="dkLoadingText">Loading your course…</div><div class="slow" id="dkLoadingSlow" hidden>This is taking longer than usual (slow connection?). It will open by itself, or you can <a href="">reload</a>.</div></div>
+<div class="dk-acct" id="dkAcct"><div class="in gut"><a href="/dashboard" id="dkHome">&larr; My dashboard</a><a href="/overview">Course overview</a><span class="sync" id="dkSync"></span><span class="who" id="dkWho"></span><button type="button" id="dkSignOut">Sign out</button></div></div>
 <div class="dk-banner" id="dkBanner" hidden><div class="in gut" id="dkBannerText"></div></div>
 <header class="band">`;
 
 const BOOT = 'Store.connect();\nAI.init();\n})();';
+
+// Speed and addresses. Required: the course still works without them, but loads slower and keeps
+// the old #hash addresses, so the build stops if one can't be applied.
+//   - Lessons are drawn when they are opened, not all 125 at start-up and after every sync (that
+//     took 0.4 s on a fast computer and 2–3 s on a slow one, and the page ignored clicks meanwhile).
+//     Each lesson's prepare() still runs for all lessons, because the mistake statistics read it.
+//   - Tabs live at /course/plan etc. instead of #plan (see __dkViewUrl in HEAD_INJECT).
+const SCRIPT_PATCHES = [
+  ['function renderLesson(ls){\n  if (ls.prepare) { ls.prepare();',
+    'function renderLesson(ls){\n  if (ls.root && ls.root.hidden) { if (ls.prepare) ls.prepare(); ls.__dkStale = true; return; }\n  ls.__dkStale = false;\n  if (ls.prepare) { ls.prepare();',
+    'lesson renderer'],
+  ["  $$('.lesson').forEach(s => s.hidden = s.dataset.lesson !== ls.id);\n",
+    "  $$('.lesson').forEach(s => s.hidden = s.dataset.lesson !== ls.id);\n  if (ls.__dkStale) renderLesson(ls);\n",
+    'lesson opener'],
+  ["  try { history.replaceState(null, '', '#' + v); } catch (e) {}",
+    "  try { history.replaceState(null, '', window.__dkViewUrl ? window.__dkViewUrl(v) : '#' + v); } catch (e) {}",
+    'tab address'],
+  ["\nshowView((location.hash || '#lesson').slice(1));\n",
+    "\nshowView(window.__dkInitialView ? window.__dkInitialView() : (location.hash || '#lesson').slice(1));\n",
+    'first tab'],
+];
 const HOOK = `window.__dk = { LESSONS, PARTS, S, byId, wkOf, LBL, officialOf, unlocked, startedL, pickLesson, openLesson, showView, summaryText,
   getState: () => state, setState: (s) => { state = migrate(s); Store.saveLocal(); renderAll(); } };
 ${BOOT}`;
@@ -139,6 +183,14 @@ export function splitCourse(html, sampleIds = DEMO_LESSON_IDS) {
   html = replaceOnce(html, '<header class="band">', BAR, 'course header');
   html = replaceOnce(html, BOOT, HOOK, 'course boot', { last: true });
   html = applyAudioHooks(html, warnings);
+  for (const [from, to, label] of SCRIPT_PATCHES) {
+    const n = html.split(from).length - 1;
+    if (n !== 1) {
+      throw new MarkerError(`[course] Could not find the ${label} (found ${n}×) in course-source/deutschkurs.html.\n`
+        + '  The course export may have changed shape. See docs/ARCHITECTURE.md, "Updating the course".');
+    }
+    html = html.replace(from, () => to);
+  }
   for (const [from, to, times = 1] of LABELS) {
     const n = html.split(from).length - 1;
     if (n !== times) { warnings.push(`label not updated (found ${n}×, expected ${times}×): ${from.slice(0, 70)}`); continue; }

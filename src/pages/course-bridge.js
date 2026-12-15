@@ -17,7 +17,7 @@ import { currentUser, onUser, signOut } from '../firebase/auth.js';
 import { createProgressStore } from '../firebase/progress.js';
 import { ensureUserDoc, fetchFullCourse, watchAccess } from '../firebase/access.js';
 import { buildSummary } from '../lib/summary.js';
-import { claimLocalCourseState } from '../lib/local.js';
+import { claimLocalCourseState, LS_STATE } from '../lib/local.js';
 import { aiTutorEnabled, createTutor } from '../firebase/ai-tutor.js';
 import { initCourseAudio } from '../lib/course-audio.js';
 
@@ -58,12 +58,27 @@ function applyDeepLink(dk) {
   history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
 }
 
+const loading = (text) => { const el = $('dkLoadingText'); if (el) el.textContent = text; };
+
+/**
+ * Puts the account's saved progress in the course's local copy before the course starts, when it
+ * is newer. The course then draws everything once with the right progress, instead of drawing the
+ * old local copy first and redrawing it all when the account's copy arrives.
+ */
+function seedLocalCopy(state) {
+  if (!state) return;
+  try {
+    const local = JSON.parse(localStorage.getItem(LS_STATE) || 'null');
+    if ((state.updatedAt || 0) > ((local && local.updatedAt) || 0)) localStorage.setItem(LS_STATE, JSON.stringify(state));
+  } catch { /* storage full or blocked: the course merges the account copy itself */ }
+}
+
 const SAMPLE_TEXT = 'the free sample lessons (Week 1, Lessons 1–3)';
 const DEMO_BANNERS = {
   guest: () => `<b>Demo:</b> you are trying ${SAMPLE_TEXT}. Your answers are saved in this browser only. `
-    + `<a href="/?next=${encodeURIComponent('/dashboard.html')}">Create an account or sign in</a> · <a href="/overview.html">See the full course map</a>`,
+    + `<a href="/?next=${encodeURIComponent('/dashboard')}">Create an account or sign in</a> · <a href="/overview">See the full course map</a>`,
   pending: () => `<b>Your account is waiting for approval.</b> Until the course owner approves it, you have demo access: ${SAMPLE_TEXT}. `
-    + 'This page switches to the full course by itself once you are approved. <a href="/overview.html">See the full course map</a>',
+    + 'This page switches to the full course by itself once you are approved. <a href="/overview">See the full course map</a>',
   disabled: () => '<b>Full access for this account is turned off.</b> You can still use the sample lessons. Your saved progress is kept in your account. '
     + 'Contact the course owner if you think this is a mistake.',
   error: () => '<b>We couldn’t check your access right now</b> (no connection, or the server is busy), so the sample lessons are shown. '
@@ -81,7 +96,7 @@ async function startDemo(kind, user) {
     $('dkSignOut').hidden = true;
     const home = $('dkHome');
     home.textContent = 'Sign in';
-    home.href = '/?next=' + encodeURIComponent('/dashboard.html');
+    home.href = '/?next=' + encodeURIComponent('/dashboard');
   }
   resolveBridge(browserOnly);
   try {
@@ -107,9 +122,16 @@ async function main() {
   let leaving = false;
   $('dkSignOut').addEventListener('click', async () => { leaving = true; await flushNow().catch(() => {}); signOut(); });
 
-  // New accounts get users/{uid} with approved: false. Never blocks the page for long.
-  await Promise.race([ensureUserDoc(user).catch((e) => console.warn('[deutschkurs] user doc', e)), new Promise((r) => setTimeout(r, 4000))]);
-  const result = await fetchFullCourse(user);
+  // Everything the page needs is fetched at the same time rather than one after another:
+  //   - users/{uid} for new accounts (approved: false), never waited on for long;
+  //   - the full course from the API (which checks access);
+  //   - the account's saved progress (only used if the course turns out to be the full one).
+  loading('Loading your course and your progress…');
+  const userDoc = Promise.race([ensureUserDoc(user).catch((e) => console.warn('[deutschkurs] user doc', e)), new Promise((r) => setTimeout(r, 4000))]);
+  const store = createProgressStore(user.uid);
+  const progress = store.load();
+  progress.catch(() => {}); // handled where it is used
+  const [result] = await Promise.all([fetchFullCourse(user), userDoc]);
 
   // Live access changes: approval → full course; revocation → demo. Also if the account is
   // signed out or disabled in Firebase Authentication (its token can no longer be refreshed).
@@ -122,22 +144,22 @@ async function main() {
   };
   watchAccess(user.uid, (access) => {
     if (mode === 'full' && access !== 'full') reloadInto(access);
-    if (mode === 'demo' && access === 'full') reloadInto(access);
+    // Not after a server or network error: the account is approved, so that would reload forever.
+    if (mode === 'demo' && access === 'full' && result.access !== 'error') reloadInto(access);
   });
   onUser((u) => { if (!u && !leaving) { leaving = true; location.replace('/?next=' + encodeURIComponent(here())); } });
 
   if (mode === 'demo') { flushNow = () => Promise.resolve(); await startDemo(result.access, user); return; }
-  await startFull(user, result.code);
+  await startFull(user, result.code, store, progress);
 }
 
 // Replaced by the full course's write queue once it runs.
 let flushNow = () => Promise.resolve();
 
-async function startFull(user, code) {
+async function startFull(user, code, store, progress) {
   document.documentElement.dataset.dkAccess = 'full';
   // Natural voice: every clip, fetched with the account's ID token (checked by /api/course-audio).
   initCourseAudio({ getToken: () => user.getIdToken() });
-  const store = createProgressStore(user.uid);
   let knownDays = [];
   let lastSummaryJson = null;
 
@@ -235,10 +257,14 @@ async function startFull(user, code) {
   }
 
   // ---------- the storage API the course expects ----------
+  // The first read is the one started in main(), alongside the course download.
+  let firstLoad = progress;
   const progressDoc = {
     async get() {
       try {
-        const { state, summary } = await store.load();
+        const loaded = firstLoad || store.load();
+        firstLoad = null;
+        const { state, summary } = await loaded;
         knownDays = (summary && summary.activeDays) || [];
         lastSummaryJson = summary ? summaryKey(summary) : null;
         // The course finishes merging synchronously after this resolves; then we take over.
@@ -266,6 +292,8 @@ async function startFull(user, code) {
     },
   });
 
+  // Start the course with the account's progress already in place (one drawing instead of two).
+  await progress.then(({ state }) => seedLocalCopy(state), () => {});
   await runScript({ code });
 
   // Show the page once the course has loaded your account's progress (or after a short wait).

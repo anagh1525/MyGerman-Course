@@ -11,6 +11,11 @@ The course artifact already had a storage layer: in Claude it saves progress to 
 3. One line at the end of the course script that exposes read-only helpers (`window.__dk`: lesson list, scores, `openLesson`, ...) so the dashboard summary uses the course's own scoring rules, and "Resume" can open a specific lesson.
 4. A few label changes, so the checker is called "AI tutor" instead of Claude.
 5. Colour fallbacks for older browsers without CSS `color-mix()` (Safari before 16.2).
+6. A loading screen (spinner and "Loading your course…") while the course, the access check and your progress load.
+7. Speed: a lesson is drawn when it is opened, not all 125 at start-up and again after every sync (that made the page ignore clicks for 0.4–3 s). Each lesson's `prepare()` still runs for every lesson, because the mistake statistics read its result.
+8. Clean addresses: the tabs live at `/course`, `/course/plan`, `/course/grammar`, `/course/progress` and `/course/how` instead of `#lesson`, `#plan`, ... Old links (`/course.html#progress`) still open the right tab and are tidied up in the address bar. On Vercel, `cleanUrls` in `vercel.json` redirects every `.html` address to its clean form; `vite.config.js` does the same for `npm run dev` and `npm run preview`.
+
+On load, `course-bridge.js` asks for the user document, the full course and the saved progress at the same time, and puts the account's progress in the course's local copy before the course starts when it is newer, so the course draws once.
 
 It then splits the result three ways (`scripts/course-lib.mjs`, `scripts/course-demo.mjs`):
 
@@ -34,8 +39,8 @@ Inside Claude, the course calls `window.claude.use('sample')` and uses the retur
 ## Flow
 
 ```
-Overview (/overview.html, public) ──► Course (/course.html) ── not signed in ──► demo (Lessons 1–3, this browser only)
-Sign in (/)  ──►  Dashboard (/dashboard.html)  ──Resume──►  Course (/course.html?lesson=ID)
+Overview (/overview, public) ──► Course (/course) ── not signed in ──► demo (Lessons 1–3, this browser only)
+Sign in (/)  ──►  Dashboard (/dashboard)  ──Resume──►  Course (/course?lesson=ID)
                      ▲  live onSnapshot(users/{uid})            │ GET /api/course-app with the ID token
                      │                                          ├─ 200 approved ─► full course, saves → Firestore
                      │                                          └─ 403 pending / disabled ─► demo
@@ -47,7 +52,7 @@ Sign in (/)  ──►  Dashboard (/dashboard.html)  ──Resume──►  Cour
 3. **Saving**: the course calls `set()` after every change (already debounced by the course). The bridge coalesces these to at most one batch every 4 s, writes only changed lessons, and adds the dashboard summary in the same atomic batch. On tab close it flushes; Firestore's offline cache keeps unsent writes in IndexedDB and sends them next time.
 4. **Cross-device**: the bridge listens to `users/{uid}/state/core`. When another device saves newer progress, it reloads and re-renders the course in place.
 5. **Access changes**: the bridge also listens to `users/{uid}`. If `approved` turns false or `disabled` turns true, it flushes pending saves and reloads into the demo; if the account is approved, it reloads into the full course.
-6. **Resume**: `/course.html?lesson=A1-W2-L7` opens that lesson at the part you were on, if it's unlocked. Locked lessons are ignored.
+6. **Resume**: `/course?lesson=A1-W2-L7` opens that lesson at the part you were on, if it's unlocked. Locked lessons are ignored.
 7. **Shared computers**: the course's local copy is tagged with the signed-in user id. Signing out deletes it; a different user signing in starts clean.
 
 ## Data model (Cloud Firestore)

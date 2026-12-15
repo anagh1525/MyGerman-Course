@@ -3,17 +3,10 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/overview",
-      "destination": "/overview.html"
-    },
-    {
-      "source": "/dashboard",
-      "destination": "/dashboard.html"
-    },
-    {
-      "source": "/course",
+      "source": "/course/:view(plan|grammar|progress|how)",
       "destination": "/course.html"
     },
     {
