@@ -124,9 +124,55 @@ ${BOOT}`;
 // On the website the free answers are checked by Gemini (src/firebase/ai-tutor.js), not by
 // Claude, so the few labels that name the checker say "AI tutor" instead. Cosmetic: if a later
 // export words them differently, the build only warns.
+// The "How it works" tab, rewritten for learners on the website. The original explains how the
+// course runs inside Claude (device voices, Claude checking answers, "tell me in chat"), which
+// isn't true here. Cosmetic: if a later export changes the tab, the build only warns.
+const HOW_START = '<section class="view" id="view-how" hidden>';
+const HOW_TAB = `${HOW_START}
+  <p class="eyebrow">How it works</p>
+  <h1>How the course works</h1>
+  <p class="lede" style="max-width:720px">One short lesson a day. Each lesson takes about 30 minutes and opens after you finish the one before it.</p>
+  <div class="cols2" style="margin-top:18px">
+    <div class="card"><h3>Your daily lesson</h3>
+      <ul class="tidy">
+        <li><b>Warm-up:</b> a quick look back at earlier words and your homework</li>
+        <li><b>New topic:</b> one new idea, explained in simple English</li>
+        <li><b>Words and sounds:</b> new words with audio and flashcards</li>
+        <li><b>Grammar Lab:</b> one grammar point with short exercises</li>
+        <li><b>Role-play:</b> a real situation, like a café or an office</li>
+        <li><b>Mini-test:</b> 10 questions, scored out of 100</li>
+        <li><b>Homework:</b> a few sentences to write later that day</li>
+      </ul></div>
+    <div class="card"><h3>Your week</h3>
+      <ul class="tidy">
+        <li><b>Days 1–5:</b> a new lesson each day</li>
+        <li><b>Day 6:</b> a revision of the week</li>
+        <li><b>Day 7:</b> a short exam on the week, scored out of 100</li>
+      </ul>
+      <p>Missed a day? No problem. Just carry on where you stopped.</p></div>
+    <div class="card"><h3>Listen and speak</h3>
+      <p>Tap any speaker button to hear the German. Use <b>¾×</b> or <b>½×</b> at the top to slow it down.</p>
+      <p>Best habit: listen, say it out loud twice, then type it.</p></div>
+    <div class="card"><h3>Your answers</h3>
+      <p>Most answers are checked straight away. Written answers are checked by an AI tutor.</p>
+      <p>Words you get wrong come back in later lessons, so you practise what you find hard.</p></div>
+    <div class="card"><h3>Typing German letters</h3>
+      <p>Can’t type ä, ö, ü or ß? Type <b>ae</b>, <b>oe</b>, <b>ue</b> and <b>ss</b> instead. They are always accepted.</p>
+      <p class="small muted">On a phone or Mac, press and hold a, o or u to pick ä, ö or ü.</p></div>
+    <div class="card"><h3>Your progress</h3>
+      <p>Everything saves to your account by itself, so you can continue on your phone, tablet or laptop.</p>
+      <p>See your scores and streak in <b>Progress</b>, or on <a href="/dashboard">your dashboard</a>.</p></div>
+  </div>
+</section>`;
+
+/** Swaps in the website's "How it works" tab. */
+function replaceHowTab(html, warnings) {
+  const i = html.indexOf(HOW_START), j = i < 0 ? -1 : html.indexOf('</section>', i);
+  if (i < 0 || j < 0) { warnings.push('"How it works" tab not found: the original text is shown'); return html; }
+  return html.slice(0, i) + HOW_TAB + html.slice(j + '</section>'.length);
+}
+
 const LABELS = [
-  ['Free-text answers are checked by Claude when you allow it (it asks the first time and uses your Claude usage). Otherwise, built-in rules check them.',
-    'Free-text answers are checked by the AI tutor (Google Gemini). If it is unavailable or busy, built-in rules check them.'],
   [", because Claude checks the writing and speaking answers'", ", because the AI tutor checks the writing and speaking answers'"],
   ["toast('Claude is busy right now, so the built-in check was used.')", "toast('The AI tutor is busy or has reached today\\'s limit, so the built-in check was used.')"],
   ["'Your free answers are checked by Claude. It asks your permission the first time.'", "'Your free answers are checked by the AI tutor (Google Gemini).'"],
@@ -191,6 +237,7 @@ export function splitCourse(html, sampleIds = DEMO_LESSON_IDS) {
     }
     html = html.replace(from, () => to);
   }
+  html = replaceHowTab(html, warnings);
   for (const [from, to, times = 1] of LABELS) {
     const n = html.split(from).length - 1;
     if (n !== times) { warnings.push(`label not updated (found ${n}×, expected ${times}×): ${from.slice(0, 70)}`); continue; }
