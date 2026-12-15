@@ -127,31 +127,3 @@ test('"delete all my progress" can clear the summary but keeps the access fields
   const snap = await getDoc(doc(db, 'users/alice'));
   assert.deepEqual(snap.data(), { approved: true });
 });
-
-test('My practice: only approved accounts save sets; owners read and delete their own', async () => {
-  const set = (kind = 'test') => ({ json: '{"items":[]}', kind, updatedAt: Date.now(), schema: 1 });
-  const db = as('alice');
-  // No user document, or approved: false → no new sets.
-  await assertFails(setDoc(doc(db, 'users/alice/practice/abc-1'), set()));
-  await admin((a) => setDoc(doc(a, 'users/alice'), { approved: false }));
-  await assertFails(setDoc(doc(db, 'users/alice/practice/abc-1'), set()));
-  // Approved: saves, reads, lists, updates.
-  await admin((a) => setDoc(doc(a, 'users/alice'), { approved: true }));
-  await assertSucceeds(setDoc(doc(db, 'users/alice/practice/abc-1'), set()));
-  await assertSucceeds(setDoc(doc(db, 'users/alice/practice/abc-1'), set('test')));
-  await assertSucceeds(getDocs(collection(db, 'users/alice/practice')));
-  // Shape checks.
-  await assertFails(setDoc(doc(db, 'users/alice/practice/abc-2'), set('exam')));
-  await assertFails(setDoc(doc(db, 'users/alice/practice/abc-2'), { ...set(), extra: true }));
-  await assertFails(setDoc(doc(db, 'users/alice/practice/abc-2'), { ...set(), json: 'x'.repeat(200001) }));
-  await assertFails(setDoc(doc(db, 'users/alice/practice/ABC_2'), set()));
-  // Nobody else can read or write them.
-  await assertFails(getDoc(doc(as('bob'), 'users/alice/practice/abc-1')));
-  await assertFails(setDoc(doc(as('bob'), 'users/alice/practice/abc-3'), set()));
-  await assertFails(getDoc(doc(anon(), 'users/alice/practice/abc-1')));
-  // Access turned off: no new sets, but the learner can still read and delete theirs.
-  await admin((a) => setDoc(doc(a, 'users/alice'), { approved: true, disabled: true }));
-  await assertFails(setDoc(doc(db, 'users/alice/practice/abc-4'), set('drill')));
-  await assertSucceeds(getDoc(doc(db, 'users/alice/practice/abc-1')));
-  await assertSucceeds(deleteDoc(doc(db, 'users/alice/practice/abc-1')));
-});

@@ -18,7 +18,7 @@ const BASE = process.env.BASE || 'http://localhost:4173';
 const FS = 'http://127.0.0.1:8080/v1/projects/demo-deutschkurs/databases/(default)/documents';
 const AUTH = 'http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1';
 const RUN = Date.now().toString(36);
-const A = `a-${RUN}@example.com`, B = `b-${RUN}@example.com`, C = `c-${RUN}@example.com`, D = `d-${RUN}@example.com`, OLD = `old-${RUN}@example.com`;
+const A = `a-${RUN}@example.com`, B = `b-${RUN}@example.com`, C = `c-${RUN}@example.com`, OLD = `old-${RUN}@example.com`;
 const log = (...a) => console.log(...a);
 const fails = [];
 const ok = (cond, msg) => { log((cond ? 'PASS ' : 'FAIL ') + msg); if (!cond) fails.push(msg); };
@@ -293,76 +293,6 @@ async function signUp(p, email, password, name) {
   await p.waitForTimeout(6000);
   await p.goto(BASE + '/dashboard.html'); await p.waitForSelector('#dash:not([hidden])'); await p.waitForTimeout(1500);
   ok(!(await p.textContent('#dash')).includes('Ready for your first lesson'), 'dashboard refreshed after import');
-  }
-
-  // ---------- My practice: personal sets from the mistake log ----------
-  { const ctx4 = await b.newContext(); const p = await ctx4.newPage(); watch(p, 'p4');
-  p.on('dialog', (d) => d.accept());
-  // A stand-in AI tutor (emulator builds only): writes a small test and marks free answers.
-  await p.addInitScript(() => {
-    window.__dkPrompts = [];
-    window.__dkFakeAI = async (prompt) => {
-      window.__dkPrompts.push(prompt);
-      if (/Write 10 NEW practice questions/.test(prompt)) return { title: 'Verb in position 2', items: [
-        { type: 'choice', tag: 'word-order', q: 'Heute ___ ich Deutsch.', options: ['lerne', 'ich lerne', 'lernen'], answer: 0, explain: 'The verb comes second.' },
-        { type: 'gap', tag: 'word-order', q: 'Morgen ___ ich nach Berlin. (fahren)', accept: ['fahre'], explain: 'Verb second.' },
-        { type: 'fix', tag: 'word-order', q: 'Heute ich arbeite.', accept: ['Heute arbeite ich.'], explain: 'Verb second.' },
-        { type: 'translate', tag: 'word-order', q: 'Today I am learning German.', accept: ['Heute lerne ich Deutsch.'], explain: 'Verb second.' },
-        { type: 'choice', tag: 'sein', q: 'Wir ___ aus Indien.', options: ['sind', 'seid', 'bin'], answer: 0, explain: 'wir sind' },
-        { type: 'choice', tag: 'sein', q: 'This one is broken', options: ['a', 'b'], answer: 7 },
-      ] };
-      if (/Grade the answer out of 10/.test(prompt)) return { verdict: 'almost', score: 6, feedback: 'Nearly: put the verb second.', corrected: 'Heute lerne ich Deutsch.', mistakes: [{ what: 'Verb third', why: 'Verb second', tag: 'word-order' }] };
-      return { items: [] };
-    };
-  });
-  await signUp(p, D, 'longpassword4', 'Practice Learner');
-  await p.goto(BASE + '/practice'); await p.waitForSelector('#app:not([hidden])');
-  ok(/comes with full access/.test(await p.textContent('#app')), 'practice: pending accounts see the access notice');
-  const d = await signInRest(D, 'longpassword4');
-  await adminSet(`users/${d.localId}`, { approved: true });
-  const now = Date.now();
-  const mistakes = [
-    { at: now - 3600e3, lesson: 'A1-W2-L7', where: 'Lesson 7 · Mini-test', prompt: 'Today I learn German.', yours: 'Heute ich lerne Deutsch.', correct: 'Heute lerne ich Deutsch.', what: 'Verb third', why: 'Verb second', tag: 'word-order' },
-    { at: now - 7200e3, lesson: 'A1-W2-L7', where: 'Lesson 7 · Role-play', prompt: 'Then I go home.', yours: 'Dann ich gehe nach Hause.', correct: 'Dann gehe ich nach Hause.', what: 'Verb third', why: 'Verb second', tag: 'word-order' },
-    { at: now - 30 * 864e5, lesson: 'A1-W1-L4', where: 'Lesson 4', prompt: 'We are from India.', yours: 'Wir seid aus Indien.', correct: 'Wir sind aus Indien.', what: 'sein', why: 'wir sind', tag: 'sein' },
-  ];
-  await adminSet(`users/${d.localId}/state/core`, { json: JSON.stringify({ mistakes, updatedAt: now }), updatedAt: now });
-  await p.goto(BASE + '/practice'); await p.waitForSelector('.pr-spot');
-  const spotsText = await p.$$eval('.pr-spot b', (els) => els.map((e) => e.textContent));
-  ok(/Word order/.test(spotsText[0]) && /sein/.test(spotsText[1]), 'practice: weak spots ranked from the mistake log: ' + spotsText.join(' | '));
-  ok(/Heute ich lerne Deutsch/.test(await p.textContent('.pr-spot')), 'practice: weak spot shows the learner\'s own mistake');
-  await p.click('[data-make="test"]');
-  await p.waitForSelector('.pr-item', { timeout: 15000 });
-  const prompt = await p.evaluate(() => window.__dkPrompts[0]);
-  ok(/Heute ich lerne Deutsch/.test(prompt) && /Lesson 7/.test(prompt) && !/Lesson 8:/.test(prompt), 'practice: the prompt uses the mistakes and stops at the lessons studied');
-  ok((await p.$$('.pr-item')).length === 5, 'practice: broken questions are dropped (5 of 6 kept)');
-  const items = await p.$$('.pr-item');
-  await (await items[0].$('input[value="0"]')).check(); await (await items[0].$('[data-check]')).click();
-  await p.waitForSelector('[data-item="q1"] .fb.good');
-  await p.fill('[data-item="q2"] input', 'fahrt'); await p.click('[data-item="q2"] [data-check]');
-  await p.waitForSelector('[data-item="q2"] .fb.bad');
-  ok(/fahre/.test(await p.textContent('[data-item="q2"] .fb')), 'practice: a wrong gap shows the right answer');
-  ok(await p.inputValue('[data-item="q3"] input') === 'Heute ich arbeite.', 'practice: fix-the-sentence starts with the wrong sentence');
-  await p.fill('[data-item="q3"] input', 'Heute arbeite ich'); await p.click('[data-item="q3"] [data-check]');
-  await p.waitForSelector('[data-item="q3"] .fb.good');
-  await p.fill('[data-item="q4"] input', 'Heute ich lerne Deutsch'); await p.click('[data-item="q4"] [data-check]');
-  await p.waitForSelector('[data-item="q4"] .fb.mid');
-  ok(/checked by AI tutor/.test(await p.textContent('[data-item="q4"] .fb')), 'practice: an unlisted sentence is marked by the AI tutor');
-  await (await (await p.$('[data-item="q5"]')).$('input[value="1"]')).check(); await p.click('[data-item="q5"] [data-check]');
-  await p.waitForSelector('[data-item="q5"] [data-flag]'); await p.click('[data-item="q5"] [data-flag]');
-  await p.waitForSelector('.pr-result');
-  ok(/Result: 65/.test(await p.textContent('.pr-result')), 'practice: score counts answered questions, not flagged ones: ' + (await p.textContent('.pr-result h2')));
-  await p.waitForTimeout(1500);
-  await p.reload(); await p.waitForSelector('.pr-result');
-  ok(await p.$eval('[data-item="q2"] input', (e) => e.disabled && e.value === 'fahrt'), 'practice: answers are saved to the account');
-  await p.click('[data-back]'); await p.waitForSelector('.pr-hist li');
-  ok(/Verb in position 2/.test(await p.textContent('.pr-hist')) && /65/.test(await p.textContent('.pr-hist')), 'practice: the set is listed with its score');
-  ok(/9 of 10 new sets left today/.test(await p.textContent('[data-left]')), 'practice: daily set limit counts down');
-  await p.goto(BASE + '/dashboard'); await p.waitForSelector('#dash:not([hidden])');
-  ok(!!(await p.$('nav a[href="/practice"]')), 'dashboard links to My practice');
-  await p.click('[data-delete]'); await p.waitForTimeout(2500);
-  const left = await fetch(`${FS}/users/${d.localId}/practice`, { headers: { Authorization: 'Bearer owner' } }).then((r) => r.json());
-  ok(!left.documents || !left.documents.length, 'delete all my progress also deletes practice sets');
   }
 
   // ---------- the demo works as a course ----------

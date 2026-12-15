@@ -12,12 +12,6 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == uid;
     }
 
-    // Full access, as the server decides it: approved by the owner and not turned off.
-    function hasFullAccess(uid) {
-      let u = get(/databases/$(database)/documents/users/$(uid)).data;
-      return u.get('approved', false) == true && u.get('disabled', false) != true;
-    }
-
     // A JSON shard of the course state (core state or one lesson).
     function validShard(maxChars) {
       let d = request.resource.data;
@@ -73,20 +67,6 @@ service cloud.firestore {
       match /state/{docId} {
         allow get, delete: if isOwner(uid) && docId == 'core';
         allow create, update: if isOwner(uid) && docId == 'core' && validShard(600000);
-      }
-
-      // My practice: personal practice sets written by the AI tutor from this learner's mistakes.
-      // Only approved accounts can save sets (they cost AI quota); everyone can read and delete
-      // their own, so nothing is lost if access is turned off.
-      match /practice/{setId} {
-        allow read, delete: if isOwner(uid);
-        allow create, update: if isOwner(uid) && hasFullAccess(uid)
-          && setId.matches('^[a-z0-9-]{1,40}$')
-          && request.resource.data.keys().hasOnly(['json', 'kind', 'updatedAt', 'schema'])
-          && request.resource.data.json is string && request.resource.data.json.size() <= 200000
-          && request.resource.data.kind in ['test', 'drill', 'homework']
-          && request.resource.data.updatedAt is int && request.resource.data.updatedAt > 0
-          && (!('schema' in request.resource.data) || request.resource.data.schema is int);
       }
 
       match /lessons/{lessonId} {

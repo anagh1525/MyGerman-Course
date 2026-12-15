@@ -12,7 +12,6 @@
     "emulators": "npx -y firebase-tools@latest emulators:start --only auth,firestore --project demo-deutschkurs",
     "test:rules": "npx -y firebase-tools@latest emulators:exec --only firestore --project demo-deutschkurs \"node --test tests/firestore.rules.test.js\"",
     "audit:course": "node tests/course-audit.mjs",
-    "test:practice": "node --test tests/practice.test.mjs",
     "test:e2e": "node tests/e2e.mjs",
     "audio:harvest": "node scripts/audio/harvest.mjs",
     "audio:status": "node scripts/audio/harvest.mjs --check"

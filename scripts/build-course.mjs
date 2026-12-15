@@ -5,8 +5,7 @@
 //                                             lessons' sections, with the website's account bar and bridge;
 //   public/course-assets/demo-app.<hash>.js   the demo: the course engine with the sample lessons only;
 //   src/generated/course-map.json             the public course map for /overview.html (titles,
-//                                             grammar topics, parts; no exercises or answers);
-//   src/generated/mistake-tags.json           the course's mistake types and their rules (for My practice).
+//                                             grammar topics, parts; no exercises or answers).
 //
 // The full course (every lesson, revision and exam) is NOT written to any public file. The API
 // (api/course-app.js) builds it from the same source with scripts/course-lib.mjs and sends it only
@@ -18,7 +17,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { COURSE_SOURCE_URL, DEMO_LESSON_IDS, splitCourse, fullPayload, sha } from './course-lib.mjs';
-import { buildDemoScript, extractCourseMap, extractMistakeTags } from './course-demo.mjs';
+import { buildDemoScript, extractCourseMap } from './course-demo.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'course.html');
@@ -47,7 +46,6 @@ const plan = [...parts.page.matchAll(/<tr data-wk="(\d+)"><td>.*?<\/td><td>(.*?)
 const map = { generatedFrom: sha(parts.script), sampleLessons: DEMO_LESSON_IDS, weeks: plan, lessons: extractCourseMap(parts.script) };
 mkdirSync(GEN_DIR, { recursive: true });
 writeFileSync(join(GEN_DIR, 'course-map.json'), JSON.stringify(map, null, 1));
-writeFileSync(join(GEN_DIR, 'mistake-tags.json'), JSON.stringify(extractMistakeTags(parts.script), null, 1));
 
 // The page. The bridge loads the full course from the API for approved accounts, or this demo.
 const html = parts.page.replace('<!--SCRIPT_SLOT-->', `<script>window.__dkDemoSrc = '/course-assets/${demoName}';</script>`);

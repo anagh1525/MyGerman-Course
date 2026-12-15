@@ -10,7 +10,6 @@ Your A1 German course ("Anagh's Deutschkurs") as a personal website:
 - **Secure rules**: each learner can read and write only their own data (tested, see `tests/`).
 - **Demo and full access**: visitors and new accounts get a public course overview and the first three lessons; you approve accounts for the full course in the Firebase Console. The full course is served only by a server-side check, never as a public file. See [docs/ACCESS.md](docs/ACCESS.md).
 - **AI tutor**: free answers, role-plays and homework are graded by Google Gemini (Firebase AI Logic, free tier). Its mistake tags feed the course's mistake log, so warm-ups, revisions and review days adapt to you, as in Claude.
-- **My practice** (`/practice`): Gemini writes personal tests, quick drills and homework from each learner's own mistakes, within the lessons they've studied, saved to their account. The course stays the same for everyone. See docs/ARCHITECTURE.md.
 - **Free tier only**: Firebase Spark plan and Vercel Hobby (one serverless function). Runtime dependencies: `firebase` (browser) and `jose` (token check in the function); `vite` builds it.
 
 | Page | What it is |
@@ -99,11 +98,10 @@ Then follow:
 | `npm run preview` | Serves the production build locally |
 | `npm run emulators` | Local Firebase (auth + Firestore) for testing, needs Java |
 | `npm run test:rules` | Runs the security-rules tests against the emulator |
-| `npm run test:practice` | Tests My practice's logic (weak spots, prompts, checking answers) |
 | `npm run audit:course` | Checks every exercise, answer and lesson page of the course (needs Playwright, see the file) |
 | `npm run audio:harvest` | Lists every German phrase the course speaks into `course-audio/phrases.json` (then make clips, see docs/AUDIO.md) |
 | `npm run audio:status` | Shows phrases that have no clip yet |
-| `npm run test:e2e` | Clicks through the whole site against the emulators: demo, registration and consent, approval, revocation, saving, dashboard, resume, sync, import, My practice (needs Playwright, see the file) |
+| `npm run test:e2e` | Clicks through the whole site against the emulators: demo, registration and consent, approval, revocation, saving, dashboard, resume, sync, import (needs Playwright, see the file) |
 
 ## What changes compared with the Claude artifact
 

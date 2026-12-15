@@ -155,20 +155,10 @@ function render(user, store, s) {
         ${tests.length ? `<div class="scores">${tests.map((t) => `<div class="srow"><span class="lbl" title="${esc(t.title)}">${esc(t.label)}</span><span class="bar"><span class="${scoreCls(t.score)}" style="width:${t.score}%"></span></span><span class="val">${t.score}</span></div>`).join('')}</div>
           <p class="small muted" style="margin:12px 0 0">First attempt of each test, out of 100. <a href="/course/progress">Skills and mistake log</a></p>` : '<p class="muted">No tests yet. Each lesson ends with a short mini-test.</p>'}
       </section>
-      ${access === 'full' ? practiceCard(st) : ''}
       ${accountCard(user, s)}
     </div>
   </div>`;
   wire(host, user, store);
-}
-
-function practiceCard(stats) {
-  const n = (stats && stats.mistakes) || 0;
-  return `<section class="card" aria-labelledby="practiceH">
-    <h2 id="practiceH">My practice</h2>
-    <p class="small">${n ? `Your mistake log has ${n} ${n === 1 ? 'entry' : 'entries'}. Your AI tutor turns them into personal tests, drills and homework.` : 'Your AI tutor writes personal tests, drills and homework from the mistakes you make in the course.'}</p>
-    <a class="btn" href="/practice">Open my practice</a>
-  </section>`;
 }
 
 function accountCard(user, s) {
@@ -219,7 +209,7 @@ function wire(host, user, store) {
   };
 
   q('[data-delete]').onclick = async () => {
-    if (!confirm('Delete every score, homework answer, mistake, practice set and streak day from your account, on all devices? This can’t be undone.')) return;
+    if (!confirm('Delete every score, homework answer, mistake and streak day from your account, on all devices? This can’t be undone.')) return;
     try {
       await store.deleteAll();
       clearLocalCourseState(); claimLocalCourseState(user.uid);

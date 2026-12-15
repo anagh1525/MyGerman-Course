@@ -36,17 +36,6 @@ Inside Claude, the course calls `window.claude.use('sample')` and uses the retur
 - Failures map to the error codes the course already handles: AI Logic not enabled → tutor off for the visit; busy or over the cap → built-in check for that answer, with a short notice.
 - Optional App Check (`VITE_RECAPTCHA_SITE_KEY`) proves requests come from the site. See SETUP.md.
 
-## My practice (personal practice from your mistakes)
-
-`/practice` (`practice.html`, `src/pages/practice.js`, logic in `src/lib/practice.js`) turns each learner's mistakes into new practice. The shared course is never changed: every set is saved to that learner's account only.
-
-- **Weak spots**: read from the course's mistake log (`state.mistakes` in `users/{uid}/state/core`, or the browser's newer local copy) plus wrong answers in earlier practice sets. Ranked by how often and how recently each mistake type happened. Vocabulary and untagged mistakes count too (the course's own reviews skip them). Three right practice answers in a row after the last mistake mark a topic as improving.
-- **Sets**: a *mistake test* (10 questions: choice, gap, fix-the-sentence, translation), a *quick drill* (6 questions on one weak spot) or *homework* (3 writing tasks). Gemini writes them with the learner's real mistakes as examples, limited to the lessons studied so far (titles and grammar topics from the course map), and avoiding questions from recent sets. Broken questions are dropped before the set is shown.
-- **Marking**: choices, gaps and answers matching a listed answer are marked locally (no AI call). Other sentences and homework are marked by the AI tutor with the same JSON as the course's checker; if it is unavailable, the learner compares with the model answer. A question that looks wrong can be marked and then doesn't count.
-- **Limits**: approved accounts only (Firestore rules); `VITE_PRACTICE_DAILY_LIMIT` new sets a day (default 10); every AI call counts towards the shared `VITE_AI_DAILY_LIMIT`.
-- The mistake types and their rules come from the course (`TAG_LABEL`, `TAG_WHY`, already in the public demo engine) via `src/generated/mistake-tags.json`.
-- Tests: `npm run test:practice` (logic), the "My practice" section of `npm run test:e2e` (with a stand-in AI tutor that only emulator builds accept), rules in `npm run test:rules`.
-
 ## Flow
 
 ```
@@ -83,7 +72,6 @@ users/{uid}                       access + dashboard summary (~15 KB)
 
 users/{uid}/state/core            {json, updatedAt, schema}   course state without lessons (mistake log, active lesson)
 users/{uid}/lessons/{lessonId}    {json, updatedAt}           one per lesson: parts, flashcards, tests, homework, role-play
-users/{uid}/practice/{setId}      {json, kind, updatedAt}     My practice: one set (questions, answers, score). Saved by approved accounts only
 ```
 
 - Course state is stored as JSON strings because it contains nested arrays, which Firestore fields can't hold, and so the course can evolve without schema migrations.
