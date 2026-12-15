@@ -113,6 +113,7 @@ function render(user, store, s) {
   <h1>Your German, A1</h1>
   <div class="hero">
     <section class="resume" aria-labelledby="resumeH">
+      ${bigNumber(cur)}
       <p class="eyebrow">${cur && cur.done ? 'Last lesson finished' : 'Continue where you left off'}</p>
       <h2 id="resumeH">${cur ? `${esc(cur.label)} · ${esc(cur.title)}` : 'Lesson 1'}</h2>
       <div class="meta">${cur ? `Week ${cur.week} · ${cur.done ? 'complete' : `Part ${cur.part} of ${cur.parts}`}` : ''}</div>
@@ -219,3 +220,10 @@ function wire(host, user, store) {
 }
 
 main();
+
+/** Decorative outline numeral behind the Resume card: the lesson (or week) number, e.g. "07". */
+function bigNumber(cur) {
+  const m = cur && /\d+/.exec(cur.label || '');
+  const n = m ? m[0] : cur ? String(cur.week) : '1';
+  return `<span class="resume-num" aria-hidden="true">${esc(n.padStart(2, '0'))}</span>`;
+}

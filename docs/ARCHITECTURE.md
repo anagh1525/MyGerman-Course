@@ -14,6 +14,7 @@ The course artifact already had a storage layer: in Claude it saves progress to 
 6. A loading screen (spinner and "Loading your course…") while the course, the access check and your progress load.
 7. Speed: a lesson is drawn when it is opened, not all 125 at start-up and again after every sync (that made the page ignore clicks for 0.4–3 s). Each lesson's `prepare()` still runs for every lesson, because the mistake statistics read its result.
 8. Clean addresses: the tabs live at `/course`, `/course/plan`, `/course/grammar`, `/course/progress` and `/course/how` instead of `#lesson`, `#plan`, ... Old links (`/course.html#progress`) still open the right tab and are tidied up in the address bar. On Vercel, `cleanUrls` in `vercel.json` redirects every `.html` address to its clean form; `vite.config.js` does the same for `npm run dev` and `npm run preview`.
+9. The site's design system: `src/styles/course-theme.css` (with `system.css` and `tokens.css`) is inlined right after the course's own styles, so it restyles the course by cascade; the course's Google Fonts link is swapped for the site's fonts. Appearance only. If a later export moves these markers, the build warns and the course keeps its original look.
 
 On load, `course-bridge.js` asks for the user document, the full course and the saved progress at the same time, and puts the account's progress in the course's local copy before the course starts when it is newer, so the course draws once.
 
@@ -26,6 +27,17 @@ It then splits the result three ways (`scripts/course-lib.mjs`, `scripts/course-
 The build also writes `src/generated/course-map.json` (titles, grammar topics, parts) for the public overview page.
 
 The sign-in page loads only Firebase Auth (44 KB compressed). Firestore is in `src/firebase/db.js`, which only the dashboard and the course import.
+
+## Design system
+
+All pages share one set of tokens and building blocks:
+
+- `src/styles/tokens.css`: colours (light and dark), fonts, radii, shadows, motion timings. The course uses the same variable names, so a value changed here changes the whole site.
+- `src/styles/system.css`: base type, the top band and navigation, buttons, chips, cards, form fields, focus rings, reduced motion, skip link.
+- `src/styles/app.css`: layouts of the sign-in page, overview and dashboard.
+- `src/styles/course-theme.css`: the course's lessons, exercises, flashcards, role-plays, tests and progress views.
+
+Type: Archivo (condensed widths for headlines and numbers), Archivo Narrow (labels), IBM Plex Sans (body), IBM Plex Sans Condensed (pronunciation). All text colours meet WCAG AA (4.5:1) on their backgrounds in both themes; form-field borders are 3:1.
 
 ## The AI tutor (adaptive practice)
 

@@ -1,0 +1,57 @@
+/* Deutschkurs design system: tokens shared by every page (sign-in, overview, dashboard, course).
+ *
+ * Idea: a German "Kursbuch" — warm paper, Königsblau ink, teacher-red corrections, and a squared
+ * grid you only notice up close. Type is Archivo (a grotesk with condensed widths for headlines
+ * and numbers) over IBM Plex Sans (plain zeros, distinct I/l/1 and clear umlauts at small sizes).
+ *
+ * The course (course-source/deutschkurs.html) reads the same variable names, so changing a value
+ * here restyles the whole site. The selectors for dark mode mirror the course's own, so the
+ * course's light/dark switch keeps working.
+ */
+:root{
+  /* surfaces */
+  --paper:#F4F1EA; --sheet:#FFFDF9; --sunk:#EDE9E0; --grid:rgba(31,52,140,.045);
+  /* text and lines */
+  --ink:#16181D; --muted:#585C66; --line:#E2DDD1; --line-strong:#C4BDAE; --field:#8C8577;
+  /* brand + signals (all text colours ≥ 4.5:1 on --sheet and --paper) */
+  --blue:#1E3EC0; --blue-ink:#1A3399; --blue-soft:#E7EBFA; --on-blue:#FFFFFF;
+  --red:#B42F27; --red-soft:#FBE9E6; --green:#126B45; --green-soft:#E1F1E7; --amber:#8A5100; --amber-soft:#FCEFD5;
+  --gold:#E8B100;
+  /* the one solid brand panel (dashboard Resume card) */
+  --hero:#1E3EC0; --on-hero:#FFFFFF;
+  /* depth */
+  --shadow-sm:0 1px 0 rgba(22,24,29,.04),0 1px 2px rgba(22,24,29,.05);
+  --shadow:0 1px 0 rgba(22,24,29,.03),0 1px 3px rgba(22,24,29,.05),0 14px 32px -18px rgba(22,28,60,.22);
+  --shadow-lg:0 2px 4px rgba(22,24,29,.05),0 24px 48px -20px rgba(22,28,60,.32);
+  /* type */
+  --display:"Archivo Narrow","Archivo","Arial Narrow",system-ui,sans-serif;
+  --headline:"Archivo","Archivo Narrow","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sound:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  /* shape + motion */
+  --r-sm:8px; --r-md:12px; --r-lg:18px;
+  --ease:cubic-bezier(.2,.7,.2,1); --t-fast:140ms; --t:220ms;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E1014; --sheet:#16191F; --sunk:#23272F; --grid:rgba(150,170,255,.035);
+  --ink:#ECEAE4; --muted:#A3A6AE; --line:#272B33; --line-strong:#3A3F4A; --field:#646A76;
+  --blue:#93A8FF; --blue-ink:#B8C5FF; --blue-soft:#1B2340; --on-blue:#0E1014;
+  --red:#FF8F84; --red-soft:#3A1E21; --green:#6AD69B; --green-soft:#13291F; --amber:#F2B65C; --amber-soft:#33281A;
+  --gold:#F5C842; --hero:#1C2C78; --on-hero:#F1EFE9;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 16px 36px -18px rgba(0,0,0,.6);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.4),0 28px 56px -20px rgba(0,0,0,.7);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0E1014; --sheet:#16191F; --sunk:#23272F; --grid:rgba(150,170,255,.035);
+  --ink:#ECEAE4; --muted:#A3A6AE; --line:#272B33; --line-strong:#3A3F4A; --field:#646A76;
+  --blue:#93A8FF; --blue-ink:#B8C5FF; --blue-soft:#1B2340; --on-blue:#0E1014;
+  --red:#FF8F84; --red-soft:#3A1E21; --green:#6AD69B; --green-soft:#13291F; --amber:#F2B65C; --amber-soft:#33281A;
+  --gold:#F5C842; --hero:#1C2C78; --on-hero:#F1EFE9;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 16px 36px -18px rgba(0,0,0,.6);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.4),0 28px 56px -20px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
