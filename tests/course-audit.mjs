@@ -31,7 +31,7 @@ html = html.slice(0, at) + 'window.__A={LESSONS,byId,ev:(s)=>eval(s)};' + html.s
 const file = join(mkdtempSync(join(tmpdir(), 'dk-audit-')), 'course.html');
 writeFileSync(file, html);
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 const errors = [];
 page.on('pageerror', (e) => errors.push('Script error: ' + e));

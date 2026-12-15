@@ -1,0 +1,1781 @@
+{
+ "checked": 950,
+ "flagged": 183,
+ "note": "Sample check (2026-12-15): all 211 sample-lesson clips, 600 random lesson clips and the 162 clips changed by pronunciation fixes. Run scripts/audio/check.py for all clips.",
+ "clips": [
+  {
+   "id": "14d4a074b22e57",
+   "text": "(m/w/d)",
+   "heard": "mwd",
+   "match": 0.0,
+   "where": [
+    "A1-W3-L12"
+   ]
+  },
+  {
+   "id": "13b0e2cd91f76c",
+   "text": "Ä",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "01b6f13031bd36",
+   "text": "Ah",
+   "heard": "a a n a g h",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "16ab88e343f461",
+   "text": "Ah – Enn – Ah – Geh – Hah",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W1-E",
+    "A1-W1-L3",
+    "A1-W1-R"
+   ]
+  },
+  {
+   "id": "0b70e2c1a0bf5e",
+   "text": "Beh",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "0145fef856d9c1",
+   "text": "Büro.",
+   "heard": "uro",
+   "match": 0.0,
+   "where": [
+    "A1-W4-L18"
+   ]
+  },
+  {
+   "id": "0482fa04179b16",
+   "text": "Danke (schön)!",
+   "heard": "dankeschön dankeschön",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L2"
+   ]
+  },
+  {
+   "id": "08acd85eedfb45",
+   "text": "Danke schön!",
+   "heard": "dankeschön dankeschön",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L2",
+    "A1-W1-L3",
+    "A1-W1-L5"
+   ]
+  },
+  {
+   "id": "05ff40735b3ede",
+   "text": "darf",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W14-L67",
+    "A1-W14-R",
+    "A1-W15-L75"
+   ]
+  },
+  {
+   "id": "1e7fccfac652c2",
+   "text": "Deh",
+   "heard": "day die nitz",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "00363d4f0698dc",
+   "text": "Deniz",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W10-R",
+    "A1-W18-R3",
+    "A1-W18-R5"
+   ]
+  },
+  {
+   "id": "17941d5c3d4e54",
+   "text": "drücken",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W12-L59",
+    "A1-W12-R",
+    "A1-W18-R3"
+   ]
+  },
+  {
+   "id": "138c83531a8900",
+   "text": "Eff",
+   "heard": "e e",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "04a4ac544f9432",
+   "text": "Eh",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "A1-W1-L4",
+    "bank"
+   ]
+  },
+  {
+   "id": "1acf0595250504",
+   "text": "einem",
+   "heard": "einen",
+   "match": 0.0,
+   "where": [
+    "A1-W13-L65",
+    "A1-W13-R",
+    "A1-W14-R"
+   ]
+  },
+  {
+   "id": "03c9b7f225b5f3",
+   "text": "Ell",
+   "heard": "n n e n a n englisch n",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "04bd35d89da816",
+   "text": "Ell. Eh. Enn. Ah.",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "A1-W18-R1",
+    "A1-W18-R5"
+   ]
+  },
+  {
+   "id": "083ecab2c59a32",
+   "text": "Emm",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "0e239acc0322fe",
+   "text": "English",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W18-R1",
+    "A1-W18-R5",
+    "A1-W2-R"
+   ]
+  },
+  {
+   "id": "115ff403949791",
+   "text": "Enn",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "00cafa676c029d",
+   "text": "er",
+   "heard": "r r",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "A1-W1-L4",
+    "A1-W1-R"
+   ]
+  },
+  {
+   "id": "12fe89da82d303",
+   "text": "er hat",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W6-L26"
+   ]
+  },
+  {
+   "id": "1ab3a52ff61f8a",
+   "text": "Err",
+   "heard": "er",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "15a669441172b3",
+   "text": "es",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L2",
+    "A1-W1-R",
+    "A1-W10-R"
+   ]
+  },
+  {
+   "id": "11ac88d6b69fda",
+   "text": "Ess",
+   "heard": "es",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "17694804f69064",
+   "text": "Eszett",
+   "heard": "esset",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "1b59c546b84f1a",
+   "text": "Fau",
+   "heard": "fahr",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "0b67dd0383a2f3",
+   "text": "Fish",
+   "heard": "fäh",
+   "match": 0.0,
+   "where": [
+    "A1-W18-R2",
+    "A1-W18-R5",
+    "A1-W7-E"
+   ]
+  },
+  {
+   "id": "024f5bdaa8a14e",
+   "text": "Freut",
+   "heard": "freu",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L1"
+   ]
+  },
+  {
+   "id": "09b04bf01800a7",
+   "text": "Geh",
+   "heard": "d",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "066c53f357ca83",
+   "text": "geht",
+   "heard": "d d zer",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L2"
+   ]
+  },
+  {
+   "id": "0b339ab9306eb0",
+   "text": "Goodbye!",
+   "heard": "kopier",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L1",
+    "A1-W18-R1",
+    "A1-W18-R5"
+   ]
+  },
+  {
+   "id": "01d644ce880986",
+   "text": "Hah",
+   "heard": "ha",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "000a17235bc30e",
+   "text": "ich",
+   "heard": "bin bin",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L1",
+    "A1-W12-L56",
+    "A1-W12-L57"
+   ]
+  },
+  {
+   "id": "16209f10ec9eba",
+   "text": "Ich",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L1",
+    "A1-W4-L18",
+    "A1-W8-L38"
+   ]
+  },
+  {
+   "id": "17dcde90301abd",
+   "text": "Ih",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "A1-W1-L4",
+    "A1-W18-R1"
+   ]
+  },
+  {
+   "id": "04854a14213d6a",
+   "text": "Iks",
+   "heard": "ex n",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "0be204b4593839",
+   "text": "Im",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W17-L82",
+    "A1-W17-R",
+    "A1-W18-R1"
+   ]
+  },
+  {
+   "id": "045571723d4c53",
+   "text": "jonas-klein@beispiel.de",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W18-R1",
+    "A1-W18-R5",
+    "A1-W2-R"
+   ]
+  },
+  {
+   "id": "1da702cad57b4d",
+   "text": "Jott",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "149e243e1c697d",
+   "text": "Kah",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "A1-W1-L4",
+    "bank"
+   ]
+  },
+  {
+   "id": "0f9444222cbe12",
+   "text": "Kah – Ah – Üpsilon – Ah",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "A1-W18-R1",
+    "A1-W18-R5"
+   ]
+  },
+  {
+   "id": "0958b9c7e6791c",
+   "text": "Kah. Ah. Üpsilon. Ah.",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "A1-W18-R1",
+    "A1-W18-R5"
+   ]
+  },
+  {
+   "id": "06e497fb02d1bc",
+   "text": "Kaya",
+   "heard": "kaja",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "A1-W18-R1",
+    "A1-W18-R5"
+   ]
+  },
+  {
+   "id": "0777a1bbf93f2e",
+   "text": "kommt",
+   "heard": "komm",
+   "match": 0.0,
+   "where": [
+    "A1-W1-E",
+    "A1-W1-L4",
+    "A1-W1-R"
+   ]
+  },
+  {
+   "id": "1824826b017b86",
+   "text": "Kuh",
+   "heard": "tu let",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "0124c4f8f7951b",
+   "text": "lädt",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W10-E",
+    "A1-W10-L50",
+    "A1-W10-R"
+   ]
+  },
+  {
+   "id": "083de7cd3ff412",
+   "text": "mag",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W10-R",
+    "A1-W11-R",
+    "A1-W12-R"
+   ]
+  },
+  {
+   "id": "09f156f6b2b528",
+   "text": "Nothing",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W14-L70",
+    "A1-W14-R",
+    "A1-W16-L77"
+   ]
+  },
+  {
+   "id": "019ed363b127c9",
+   "text": "null fünf eins eins",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W10-R",
+    "A1-W11-R",
+    "A1-W12-R"
+   ]
+  },
+  {
+   "id": "1b15e39477ca46",
+   "text": "Ö",
+   "heard": "öh",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "05996498f30e17",
+   "text": "Peh",
+   "heard": "okay",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "07aef26ea3b985",
+   "text": "So-so.",
+   "heard": "soro",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L2",
+    "A1-W18-R1",
+    "A1-W18-R5"
+   ]
+  },
+  {
+   "id": "19ef6daeff33f5",
+   "text": "süß",
+   "heard": "so hiess",
+   "match": 0.0,
+   "where": [
+    "A1-W18-R2",
+    "A1-W18-R5",
+    "A1-W7-L35"
+   ]
+  },
+  {
+   "id": "0d03b19218ee98",
+   "text": "Teh",
+   "heard": "t",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "05bbbd402aaf8f",
+   "text": "Ü",
+   "heard": "ö",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "1ded0b0b176205",
+   "text": "Uh",
+   "heard": "u",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "0c99509ca694ad",
+   "text": "Üpsilon",
+   "heard": "y",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "0de2db7538f235",
+   "text": "wandern",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W14-L66",
+    "A1-W14-L70",
+    "A1-W14-R"
+   ]
+  },
+  {
+   "id": "1fcab82eb5efe3",
+   "text": "Warmmiete",
+   "heard": "warmiete",
+   "match": 0.0,
+   "where": [
+    "A1-W13-L61",
+    "A1-W13-R",
+    "A1-W18-R4"
+   ]
+  },
+  {
+   "id": "07d463f2e7096e",
+   "text": "Weh",
+   "heard": "w",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "115914b6659a2a",
+   "text": "Wie",
+   "heard": "w",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L1",
+    "A1-W1-L2",
+    "A1-W1-L3"
+   ]
+  },
+  {
+   "id": "05f5bd38926419",
+   "text": "Zeh",
+   "heard": "c z",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "13d522f9321d40",
+   "text": "Zett",
+   "heard": "",
+   "match": 0.0,
+   "where": [
+    "A1-W1-L3",
+    "bank"
+   ]
+  },
+  {
+   "id": "0bae18116661af",
+   "text": "Danke schön! Tschüss!",
+   "heard": "tschüss",
+   "match": 0.33,
+   "where": [
+    "A1-W1-L2"
+   ]
+  },
+  {
+   "id": "1b7ce6c5ccc027",
+   "text": "drei Euro achtzig",
+   "heard": "drei achtzig euro drei neunzig",
+   "match": 0.33,
+   "where": [
+    "A1-W4-L17",
+    "gen"
+   ]
+  },
+  {
+   "id": "19127f741fc52f",
+   "text": "geht. sehr. Ihnen.",
+   "heard": "ihnen",
+   "match": 0.33,
+   "where": [
+    "A1-W1-L2"
+   ]
+  },
+  {
+   "id": "1a1e047fe6844c",
+   "text": "Not so good.",
+   "heard": "no so gut noting fünfhundertelf",
+   "match": 0.33,
+   "where": [
+    "A1-W1-L2",
+    "A1-W18-R1",
+    "A1-W18-R5"
+   ]
+  },
+  {
+   "id": "1dfc9715f35f77",
+   "text": "Hi Jonas! Meine Nummer ist null eins sieben sechs drei acht vier zwei null neun. Wohnst du in Hannover?",
+   "heard": "hi jonas meine nummer ist einhundertsechsundsiebzig illionen dreihundertvierundachtzigtausendzweihundertneun wohnst du in hannover",
+   "match": 0.47,
+   "where": [
+    "A1-W18-R1",
+    "A1-W18-R5",
+    "A1-W2-L8"
+   ]
+  },
+  {
+   "id": "09fed32dd9c5a9",
+   "text": "Chinese · Chinesin",
+   "heard": "chinesin",
+   "match": 0.5,
+   "where": [
+    "A1-W3-L11"
+   ]
+  },
+  {
+   "id": "0671176ad63726",
+   "text": "Danke schön, Herr Kaya!",
+   "heard": "herr kaya",
+   "match": 0.5,
+   "where": [
+    "A1-W1-L2"
+   ]
+  },
+  {
+   "id": "15a6a135917f66",
+   "text": "Danke schön, Herr Neumann!",
+   "heard": "dankeschön herr neumann",
+   "match": 0.5,
+   "where": [
+    "A1-W1-L3"
+   ]
+  },
+  {
+   "id": "0affb614bf1ced",
+   "text": "die Muttersprache",
+   "heard": "die muttersprach",
+   "match": 0.5,
+   "where": [
+    "A1-W18-R1",
+    "A1-W18-R5",
+    "A1-W2-L9"
+   ]
+  },
+  {
+   "id": "076aca74eade4a",
+   "text": "die Packung.",
+   "heard": "die parkung",
+   "match": 0.5,
+   "where": [
+    "A1-W7-L33"
+   ]
+  },
+  {
+   "id": "0bd782249407f5",
+   "text": "Die Postleitzahl ist drei null eins fünf neun.",
+   "heard": "die postleitzahl ist drei igtausendeinhundertneunundfünfzig",
+   "match": 0.5,
+   "where": [
+    "A1-W2-L10"
+   ]
+  },
+  {
+   "id": "19d7fb10733915",
+   "text": "Dreihundertneunzig Euro?",
+   "heard": "euro",
+   "match": 0.5,
+   "where": [
+    "A1-W4-L17"
+   ]
+  },
+  {
+   "id": "0d86d8af0d1ec1",
+   "text": "du isst",
+   "heard": "du ist",
+   "match": 0.5,
+   "where": [
+    "A1-W7-L33"
+   ]
+  },
+  {
+   "id": "054dc3e896838a",
+   "text": "Er heißt Deniz Kaya.",
+   "heard": "er heisst denizkaya",
+   "match": 0.5,
+   "where": [
+    "A1-W1-L3"
+   ]
+  },
+  {
+   "id": "0cb558f7dc6807",
+   "text": "für + person",
+   "heard": "für plus person",
+   "match": 0.5,
+   "where": [
+    "A1-W8-L40"
+   ]
+  },
+  {
+   "id": "1ad1b1b24da181",
+   "text": "Guten Tag, Frau Schulz! Ich heiße Anagh. Ah – Enn – Ah – Geh – Hah.",
+   "heard": "guten tag frau schulz ich heisse anak a n a g a",
+   "match": 0.5,
+   "where": [
+    "A1-W1-L3",
+    "A1-W18-R1",
+    "A1-W18-R5"
+   ]
+  },
+  {
+   "id": "111e01895c45f1",
+   "text": "Herr Kaya",
+   "heard": "herr kaja",
+   "match": 0.5,
+   "where": [
+    "A1-W1-L1",
+    "A1-W1-R"
+   ]
+  },
+  {
+   "id": "03771fd1c2aa9c",
+   "text": "kein + noun",
+   "heard": "kein plus nun",
+   "match": 0.5,
+   "where": [
+    "A1-W8-L40"
+   ]
+  },
+  {
+   "id": "10fc2e90177a90",
+   "text": "keine Drucker",
+   "heard": "keine drucke",
+   "match": 0.5,
+   "where": [
+    "A1-W5-L24"
+   ]
+  },
+  {
+   "id": "160377a2729d6f",
+   "text": "Like \"ay\".",
+   "heard": "like a",
+   "match": 0.5,
+   "where": [
+    "A1-W1-L3",
+    "A1-W18-R1",
+    "A1-W18-R5"
+   ]
+  },
+  {
+   "id": "0e7462bdccabc2",
+   "text": "Like \"eye\".",
+   "heard": "like eier",
+   "match": 0.5,
+   "where": [
+    "A1-W1-L1",
+    "A1-W18-R1",
+    "A1-W18-R5"
+   ]
+  },
+  {
+   "id": "0594455b6cb051",
+   "text": "machen. spreche.",
+   "heard": "machen sprecher",
+   "match": 0.5,
+   "where": [
+    "A1-W1-L4"
+   ]
+  },
+  {
+   "id": "1e296b61297573",
+   "text": "mit Eszett",
+   "heard": "mit sz",
+   "match": 0.5,
+   "where": [
+    "A1-W1-L3",
+    "A1-W18-R1",
+    "A1-W18-R5"
+   ]
+  },
+  {
+   "id": "17a616b43c135c",
+   "text": "Nimm! · Gib! · Iss! · Lies! · Hilf! · Vergiss!",
+   "heard": "nenn dieb is lies hilf vergiss",
+   "match": 0.5,
+   "where": [
+    "A1-W14-L68"
+   ]
+  },
+  {
+   "id": "089ecb367a0347",
+   "text": "Vorname. Fau.",
+   "heard": "vorname v wann denn",
+   "match": 0.5,
+   "where": [
+    "A1-W1-L3"
+   ]
+  },
+  {
+   "id": "0fe033805f91ce",
+   "text": "das Meeting.",
+   "heard": "das metin",
+   "match": 0.5,
+   "where": [
+    "A1-W15-L75"
+   ]
+  },
+  {
+   "id": "13a9067d34c4fa",
+   "text": "Herr → geehrter",
+   "heard": "herr geehrte",
+   "match": 0.5,
+   "where": [
+    "A1-W16-L78"
+   ]
+  },
+  {
+   "id": "1d91ffa6890c94",
+   "text": "Tschüss mit Doppel-S.",
+   "heard": "tschüss mit doppeless",
+   "match": 0.5,
+   "where": [
+    "A1-W1-L3"
+   ]
+  },
+  {
+   "id": "04787f6b15a4ff",
+   "text": "Wie komme ich zum Rathaus? Wie komme ich zur Post?",
+   "heard": "wie komme ich zur post",
+   "match": 0.5,
+   "where": [
+    "A1-W11-L52"
+   ]
+  },
+  {
+   "id": "03157694460b57",
+   "text": "zum Rathaus",
+   "heard": "zum rathauch",
+   "match": 0.5,
+   "where": [
+    "A1-W11-L52"
+   ]
+  },
+  {
+   "id": "16c43de1784c56",
+   "text": "Genau, vier Euro. Danke schön!",
+   "heard": "genau vier euro dankeschön",
+   "match": 0.6,
+   "where": [
+    "A1-W2-L7"
+   ]
+  },
+  {
+   "id": "1402ce48a6b11c",
+   "text": "Kann Tom das Meeting machen?",
+   "heard": "kann ton das methin machen",
+   "match": 0.6,
+   "where": [
+    "A1-W15-L75"
+   ]
+  },
+  {
+   "id": "1774878e930731",
+   "text": "Danke schön, Herr Neumann! Auf Wiedersehen!",
+   "heard": "dankeschön herr neumann auf wiedersehen",
+   "match": 0.67,
+   "where": [
+    "A1-W1-L3"
+   ]
+  },
+  {
+   "id": "00c3c431a9efc8",
+   "text": "die Krankmeldung · Besserung.",
+   "heard": "die krankenmeldung besserung",
+   "match": 0.67,
+   "where": [
+    "A1-W15-L73"
+   ]
+  },
+  {
+   "id": "1ad918642108d0",
+   "text": "heißen mit Eszett.",
+   "heard": "heissen mit sz",
+   "match": 0.67,
+   "where": [
+    "A1-W1-L3"
+   ]
+  },
+  {
+   "id": "06f638d2087a90",
+   "text": "Ich bin Anagh.",
+   "heard": "ich bin anak",
+   "match": 0.67,
+   "where": [
+    "A1-W1-L1",
+    "A1-W1-L5"
+   ]
+  },
+  {
+   "id": "1964bbe23adddc",
+   "text": "Ich heiße Anagh",
+   "heard": "ich heisse anak",
+   "match": 0.67,
+   "where": [
+    "A1-W1-L2"
+   ]
+  },
+  {
+   "id": "18e09ef8b80c42",
+   "text": "Ich heiße Anagh.",
+   "heard": "ich heisse anak",
+   "match": 0.67,
+   "where": [
+    "A1-W1-L1",
+    "A1-W1-L2",
+    "A1-W18-R1"
+   ]
+  },
+  {
+   "id": "013a2855818aed",
+   "text": "Mit Karte, bitte.",
+   "heard": "mit kater bitte",
+   "match": 0.67,
+   "where": [
+    "A1-W4-L17",
+    "A1-W7-L31"
+   ]
+  },
+  {
+   "id": "15592d973b7f4b",
+   "text": "Zwei Brezeln, bitte.",
+   "heard": "zwei britzen bitte",
+   "match": 0.67,
+   "where": [
+    "A1-W8-L37"
+   ]
+  },
+  {
+   "id": "1672a00a288115",
+   "text": "das Buch → es",
+   "heard": "das buch ist",
+   "match": 0.67,
+   "where": [
+    "A1-W5-L22"
+   ]
+  },
+  {
+   "id": "085b7ca21f5732",
+   "text": "Kann Tom das Meeting machen? · Können wir das Meeting verschieben?",
+   "heard": "kann ton das methin machen können wir das methin verschieben",
+   "match": 0.7,
+   "where": [
+    "A1-W15-L75"
+   ]
+  },
+  {
+   "id": "00a1b79f06b6de",
+   "text": "Auf Wiedersehen, Frau Becker!",
+   "heard": "auf wiedersehen frau becke",
+   "match": 0.75,
+   "where": [
+    "A1-W1-L1",
+    "A1-W1-L2"
+   ]
+  },
+  {
+   "id": "0e53d04b1935a1",
+   "text": "Das macht sechs Euro vierzig. – Mit Karte, bitte.",
+   "heard": "das macht sechs vierzig euro mit karte bitte",
+   "match": 0.75,
+   "where": [
+    "A1-W18-R1",
+    "A1-W18-R5",
+    "A1-W4-L17"
+   ]
+  },
+  {
+   "id": "1734f0147896d1",
+   "text": "Hallo, ich bin Anagh.",
+   "heard": "hallo ich bin anak",
+   "match": 0.75,
+   "where": [
+    "A1-W1-L1"
+   ]
+  },
+  {
+   "id": "0dda3ee2c64c8d",
+   "text": "Herr Kaya / Frau Weber",
+   "heard": "herr kaja frau weber",
+   "match": 0.75,
+   "where": [
+    "A1-W1-L1"
+   ]
+  },
+  {
+   "id": "1f24016e98fb9e",
+   "text": "Ich schicke ihn heute.",
+   "heard": "ich schicke ihnen heute",
+   "match": 0.75,
+   "where": [
+    "A1-W13-L64"
+   ]
+  },
+  {
+   "id": "0655c7deab8771",
+   "text": "Mein Name ist Anagh.",
+   "heard": "mein name ist anak",
+   "match": 0.75,
+   "where": [
+    "A1-W1-L2"
+   ]
+  },
+  {
+   "id": "1117c1fe34be8d",
+   "text": "Mein Vorname ist Anagh.",
+   "heard": "mein vorname ist anak",
+   "match": 0.75,
+   "where": [
+    "A1-W1-L3"
+   ]
+  },
+  {
+   "id": "15ac73b9c77c50",
+   "text": "Ruhe ab 22 Uhr",
+   "heard": "ruhe ab zwei und zwanzig uhr",
+   "match": 0.75,
+   "where": [
+    "A1-W12-L59"
+   ]
+  },
+  {
+   "id": "0e41660be6eef5",
+   "text": "zwo = zwei · Auf Wiederhören!",
+   "heard": "zwei gleich zwei auf wiederhören",
+   "match": 0.75,
+   "where": [
+    "A1-W16-L80"
+   ]
+  },
+  {
+   "id": "110371155dfaed",
+   "text": "die Apotheke. das Rathaus.",
+   "heard": "die apotheke das radhaus",
+   "match": 0.75,
+   "where": [
+    "A1-W11-L51"
+   ]
+  },
+  {
+   "id": "0bf56bb3bb6b57",
+   "text": "Hi! Ich bin Anagh.",
+   "heard": "hi ich bin anak",
+   "match": 0.75,
+   "where": [
+    "A1-W2-L6"
+   ]
+  },
+  {
+   "id": "0ebb8af9cbb369",
+   "text": "Mein Lieblingsessen ist Curry.",
+   "heard": "mein lieblingsessen ist koi",
+   "match": 0.75,
+   "where": [
+    "A1-W7-L35"
+   ]
+  },
+  {
+   "id": "16c40ee3003cbf",
+   "text": "Mein Lieblingsessen ist Curry. Ich esse gern scharf.",
+   "heard": "mein lieblingsessen ist koi ich esse gern schaf",
+   "match": 0.75,
+   "where": [
+    "A1-W7-L35"
+   ]
+  },
+  {
+   "id": "0be6ceaae30a5a",
+   "text": "Ich möchte ein Mineralwasser und Mia möchte einen Tee.",
+   "heard": "ich möchte ein mineralwasser und mir möchte ein tee",
+   "match": 0.78,
+   "where": [
+    "A1-W8-R"
+   ]
+  },
+  {
+   "id": "039329f5d94bb4",
+   "text": "Wie ist Ihr Familienname? · Ich bin am in geboren.",
+   "heard": "wie ist ihr familienarme ich bin am ende geboren",
+   "match": 0.78,
+   "where": [
+    "A1-W16-R"
+   ]
+  },
+  {
+   "id": "02ebf0ce50fd6b",
+   "text": "Anagh? Wie schreibt man das?",
+   "heard": "anak wie schreibt man das",
+   "match": 0.8,
+   "where": [
+    "A1-W1-L3"
+   ]
+  },
+  {
+   "id": "0b9b9909ddad96",
+   "text": "Die Kaltmiete ist 620 Euro.",
+   "heard": "die kaltmitte ist sechshundertzwanzig euro",
+   "match": 0.8,
+   "where": [
+    "A1-W13-L61"
+   ]
+  },
+  {
+   "id": "0d497d69973b07",
+   "text": "Guten Morgen! Ich heiße Anagh.",
+   "heard": "guten morgen ich heisse anak",
+   "match": 0.8,
+   "where": [
+    "A1-W1-E",
+    "A1-W1-L1",
+    "bank"
+   ]
+  },
+  {
+   "id": "1786daa7e86e60",
+   "text": "Guten Tag, ich heiße Anagh.",
+   "heard": "guten tag ich heisse anerk",
+   "match": 0.8,
+   "where": [
+    "A1-W1-L1"
+   ]
+  },
+  {
+   "id": "11b5882737e203",
+   "text": "Ich heiße Anagh. Und Sie?",
+   "heard": "ich heisse anak und sie",
+   "match": 0.8,
+   "where": [
+    "A1-W1-L2"
+   ]
+  },
+  {
+   "id": "1f6f61d3782716",
+   "text": "ich heiße, du heißt, er/sie/es heißt, wir heißen, ihr heißt, sie/Sie heißen",
+   "heard": "ich heisse du heisst es ist heisst wir heissen ihr heisst sie sie heissen",
+   "match": 0.8,
+   "where": [
+    "A1-W1-L3"
+   ]
+  },
+  {
+   "id": "0d8024e5f45224",
+   "text": "Ich schicke ihm die Datei.",
+   "heard": "ich schicke ihnen die datei",
+   "match": 0.8,
+   "where": [
+    "A1-W16-R"
+   ]
+  },
+  {
+   "id": "17be16bc74443f",
+   "text": "null zwölf · dreizehn neunzehn · zwanzig",
+   "heard": "zwölf dreizehn neunzehn zwanzig",
+   "match": 0.8,
+   "where": [
+    "A1-W2-R"
+   ]
+  },
+  {
+   "id": "0de52f8e49b270",
+   "text": "Wir heißen Lena und Anagh.",
+   "heard": "wir heissen lena und annak",
+   "match": 0.8,
+   "where": [
+    "A1-W1-L3"
+   ]
+  },
+  {
+   "id": "1df42e73e4bd06",
+   "text": "Ana und Tom → ihr Auto",
+   "heard": "anna und tom ihr auto",
+   "match": 0.8,
+   "where": [
+    "A1-W6-L28"
+   ]
+  },
+  {
+   "id": "12cf7dca94168f",
+   "text": "Das Bürgeramt ist im Rathaus.",
+   "heard": "das bürgerrand ist im rathaus",
+   "match": 0.8,
+   "where": [
+    "A1-W16-L77"
+   ]
+  },
+  {
+   "id": "1e3d095ec3f1ea",
+   "text": "Das Curry ist sehr scharf.",
+   "heard": "das koi ist sehr scharf",
+   "match": 0.8,
+   "where": [
+    "A1-W7-L35"
+   ]
+  },
+  {
+   "id": "1705d72b133239",
+   "text": "Das Curry ohne Zwiebeln, bitte.",
+   "heard": "das koi ohne zwiebeln bitte",
+   "match": 0.8,
+   "where": [
+    "A1-W8-L40"
+   ]
+  },
+  {
+   "id": "1051ba8eec6412",
+   "text": "Hi! Wie ist deine Handynummer?",
+   "heard": "hi wie ist dein handynummer",
+   "match": 0.8,
+   "where": [
+    "A1-W2-L8"
+   ]
+  },
+  {
+   "id": "14085b09224b7a",
+   "text": "Können wir das Meeting verschieben?",
+   "heard": "können wir das methin verschieben",
+   "match": 0.8,
+   "where": [
+    "A1-W15-L75"
+   ]
+  },
+  {
+   "id": "08a8ab7e5ee4f8",
+   "text": "mit Doppel-S / mit Eszett",
+   "heard": "mit doppel s mit s z",
+   "match": 0.8,
+   "where": [
+    "A1-W1-L3"
+   ]
+  },
+  {
+   "id": "1ebdc9f7625f2d",
+   "text": "Nein, das Curry ist vegetarisch.",
+   "heard": "nein das koi ist vegetarisch",
+   "match": 0.8,
+   "where": [
+    "A1-W8-L40"
+   ]
+  },
+  {
+   "id": "05ed656fdbe84c",
+   "text": "Hi! Wie geht’s? Wo wohnst du jetzt? Was studierst du?",
+   "heard": "hi wie geht's wo wohnst du jetzt was studierst du",
+   "match": 0.82,
+   "where": [
+    "A1-W2-L6"
+   ]
+  },
+  {
+   "id": "119d08f05560e4",
+   "text": "Ana und Tom kommen aus Spanien.",
+   "heard": "anna und tom kommen aus spanien",
+   "match": 0.83,
+   "where": [
+    "A1-W3-L14",
+    "A1-W3-R"
+   ]
+  },
+  {
+   "id": "15b70742ec911b",
+   "text": "Guten Tag! Mein Vorname ist Anagh.",
+   "heard": "guten tag mein vorname ist anak",
+   "match": 0.83,
+   "where": [
+    "A1-W1-L3"
+   ]
+  },
+  {
+   "id": "17d7d4b1b323fd",
+   "text": "haben / sein (position 2) + participle (end)",
+   "heard": "haben sein position zwei plus parti gebler end",
+   "match": 0.83,
+   "where": [
+    "A1-W17-L85"
+   ]
+  },
+  {
+   "id": "0228d314949b3f",
+   "text": "Hallo, ich bin Anagh. Freut mich!",
+   "heard": "hallo ich bin anak freut mich",
+   "match": 0.83,
+   "where": [
+    "A1-W1-L1"
+   ]
+  },
+  {
+   "id": "01f4c67baf5b30",
+   "text": "ich spreche, du sprichst, er spricht, wir sprechen, ihr sprecht, sie sprechen",
+   "heard": "ich spreche du sprichst er spricht wir sprechen wir sprechen sie sprechen",
+   "match": 0.83,
+   "where": [
+    "A1-W2-L9"
+   ]
+  },
+  {
+   "id": "18a521825fc3c1",
+   "text": "Ich wohne seit 2025 in Hannover.",
+   "heard": "ich wohne seit zweitausendfünfundzwanzig und zwanzig in hannover",
+   "match": 0.83,
+   "where": [
+    "A1-W9-L44"
+   ]
+  },
+  {
+   "id": "1ecb9e5dc10d2b",
+   "text": "Wie heißt du? Ich heiße Anagh.",
+   "heard": "wie heisst du ich heisse anak",
+   "match": 0.83,
+   "where": [
+    "A1-W1-L3"
+   ]
+  },
+  {
+   "id": "1c3635faa2f71a",
+   "text": "Hey! Was hast du morgen vor?",
+   "heard": "he was hast du morgen vor",
+   "match": 0.83,
+   "where": [
+    "A1-W10-R"
+   ]
+  },
+  {
+   "id": "0ae73868d2c9c8",
+   "text": "Hey! Was machst du am Wochenende?",
+   "heard": "he was machst du am wochenende",
+   "match": 0.83,
+   "where": [
+    "A1-W14-L70"
+   ]
+  },
+  {
+   "id": "0543838954423d",
+   "text": "Na ja. Manchmal gewinnen wir, manchmal verlieren wir. Komm doch mal zum Training!",
+   "heard": "naja manchmal gewinnen wir manchmal verlieren wir komm doch mal zum training",
+   "match": 0.85,
+   "where": [
+    "A1-W14-L70"
+   ]
+  },
+  {
+   "id": "18fc739e234e32",
+   "text": "Sehr geehrter Herr Braun, die Heizung funktioniert seit zwei Tagen nicht. Können Sie bitte einen Handwerker schicken? Mit freundlichen Grüßen",
+   "heard": "braun die heizung funktioniert seit zwei tagen nicht können sie bitte einen handwerker schicken mit freundlichen grüssen",
+   "match": 0.85,
+   "where": [
+    "A1-W13-E",
+    "A1-W13-L65",
+    "A1-W13-R"
+   ]
+  },
+  {
+   "id": "190194e66c6286",
+   "text": "die Apotheke · das Medikament · rezeptfrei · das Pflaster",
+   "heard": "die apotheke das medikament rezept frei das pflaster",
+   "match": 0.86,
+   "where": [
+    "A1-W15-L74"
+   ]
+  },
+  {
+   "id": "02312e3be048bb",
+   "text": "Hm. Und wie hoch ist die Kaution?",
+   "heard": "und wie hoch ist die kaution",
+   "match": 0.86,
+   "where": [
+    "A1-W13-L61"
+   ]
+  },
+  {
+   "id": "14098004dbcc67",
+   "text": "Ich heiße Ana und komme aus Spanien.",
+   "heard": "ich heisse anna und komme aus spanien",
+   "match": 0.86,
+   "where": [
+    "A1-W3-L15"
+   ]
+  },
+  {
+   "id": "0e20f92b7607df",
+   "text": "Okay. Und Sara? Sie ist nie da!",
+   "heard": "okay und sarah sie ist nie da",
+   "match": 0.86,
+   "where": [
+    "A1-W10-R"
+   ]
+  },
+  {
+   "id": "0324b3d7eb0657",
+   "text": "Und du? Wohnst du auch in Kleefeld?",
+   "heard": "und du wohnst du auch in kleerfeld",
+   "match": 0.86,
+   "where": [
+    "A1-W2-R"
+   ]
+  },
+  {
+   "id": "1c1572caa4e35b",
+   "text": "Hey! Was machst du am Wochenende gern?",
+   "heard": "he was machst du am wochenende gern",
+   "match": 0.86,
+   "where": [
+    "A1-W4-L19"
+   ]
+  },
+  {
+   "id": "15206717cc86c1",
+   "text": "Hey! Was willst du am Samstag machen?",
+   "heard": "he was willst du am samstag machen",
+   "match": 0.86,
+   "where": [
+    "A1-W12-R"
+   ]
+  },
+  {
+   "id": "1e09660504c670",
+   "text": "Hey! Wer ist das auf dem Foto?",
+   "heard": "he wer ist das auf dem foto",
+   "match": 0.86,
+   "where": [
+    "A1-W5-L21"
+   ]
+  },
+  {
+   "id": "007d26655c8b4e",
+   "text": "Hi! Was hast du am Samstag vor?",
+   "heard": "hi was hast du an samstag vor",
+   "match": 0.86,
+   "where": [
+    "A1-W10-L48"
+   ]
+  },
+  {
+   "id": "1350e5065f0580",
+   "text": "Ich bin Recruiterin. Hier ist meine Karte.",
+   "heard": "ich bin rekruterin hier ist meine karte",
+   "match": 0.86,
+   "where": [
+    "A1-W3-L12"
+   ]
+  },
+  {
+   "id": "087e14c8d7d3b6",
+   "text": "Hm, okay. Und dieses hier? Ein Zimmer in einer WG, 18 Quadratmeter, 380 Euro warm.",
+   "heard": "ähm okay und dieses hier ein zimmer in einer wg achtzehn quadratmeter dreihundertachtzig euro waren ähm",
+   "match": 0.87,
+   "where": [
+    "A1-W13-L61"
+   ]
+  },
+  {
+   "id": "0e51e3795fe177",
+   "text": "Hi Lena! Wie geht’s? Welche Sprachen sprichst du? Ich lerne seit zwei Wochen Deutsch.",
+   "heard": "hi lena wie geht's welche sprachen sprichst du ich lerne seit zwei wochen deutsch",
+   "match": 0.87,
+   "where": [
+    "A1-W2-E",
+    "bank"
+   ]
+  },
+  {
+   "id": "141909ecdc71a8",
+   "text": "Lena → ihr Bruder · Ana und Tom → ihr Auto",
+   "heard": "lena ihr bruder anna und tom ihr auto",
+   "match": 0.88,
+   "where": [
+    "A1-W6-R"
+   ]
+  },
+  {
+   "id": "0d81f11c8fab9b",
+   "text": "Das tut mir leid. Ich schicke morgen einen Handwerker.",
+   "heard": "das tut mir leid ich schicke morgen ein handwerker",
+   "match": 0.89,
+   "where": [
+    "A1-W13-L65"
+   ]
+  },
+  {
+   "id": "018d592867c250",
+   "text": "Guten Abend, Frau Schmidt! Ich heiße Anagh. Freut mich.",
+   "heard": "guten abend frau schmidt ich heisse anak freut mich",
+   "match": 0.89,
+   "where": [
+    "A1-W1-L1",
+    "A1-W18-R1",
+    "A1-W18-R5"
+   ]
+  },
+  {
+   "id": "021f97cf7b7687",
+   "text": "Dann nehme ich das Curry, aber ohne Zwiebeln, bitte.",
+   "heard": "dann nehme ich das koi aber ohne zwiebeln bitte",
+   "match": 0.89,
+   "where": [
+    "A1-W8-L40"
+   ]
+  },
+  {
+   "id": "0025c6397fa882",
+   "text": "Lecker! Ich mag Curry auch, aber nicht so scharf.",
+   "heard": "lecker ich mag curry auch aber nicht zu scharf",
+   "match": 0.89,
+   "where": [
+    "A1-W7-L35"
+   ]
+  },
+  {
+   "id": "0801f1cf8a9742",
+   "text": "Vom 3. bis zum 5. Mai, also für zwei Nächte.",
+   "heard": "von drei bis zum fünf mai also für zwei nächte",
+   "match": 0.9,
+   "where": [
+    "A1-W17-L83"
+   ]
+  },
+  {
+   "id": "17e04a17740db2",
+   "text": "Ich heiße Anagh. Ich komme aus Indien. Ich wohne in Hannover.",
+   "heard": "ich heisse anak ich komme aus indien ich wohne in hannover",
+   "match": 0.91,
+   "where": [
+    "A1-W18-R1"
+   ]
+  },
+  {
+   "id": "0e0353d6e6cfcd",
+   "text": "Vielleicht einen Salat? Und Tom kommt leider nicht, er muss arbeiten.",
+   "heard": "vielleicht ein salat und tom kommt leider nicht er muss arbeiten",
+   "match": 0.91,
+   "where": [
+    "A1-W14-L69"
+   ]
+  },
+  {
+   "id": "0dca51f0112829",
+   "text": "Hi! Wir sind Ana und Tom. Wir arbeiten zusammen im Backend.",
+   "heard": "hi wir sind anna und tom wir arbeiten zusammen im backend",
+   "match": 0.91,
+   "where": [
+    "A1-W3-L14"
+   ]
+  },
+  {
+   "id": "15edc41649826d",
+   "text": "Oh, Entschuldigung! Ich bringe sofort eine Gabel und ein neues Curry.",
+   "heard": "oh entschuldigung ich bringe sofort eine gabel und ein neues koi",
+   "match": 0.91,
+   "where": [
+    "A1-W8-L40"
+   ]
+  },
+  {
+   "id": "0600d2eb6000d1",
+   "text": "Ana kommt aus Spanien. Sie wohnt in Hannover. Sie spricht Spanisch und Englisch.",
+   "heard": "anna kommt aus spanien sie wohnt in hannover sie spricht spanisch und englisch",
+   "match": 0.92,
+   "where": [
+    "A1-W18-R1",
+    "A1-W18-R5",
+    "A1-W2-R"
+   ]
+  },
+  {
+   "id": "00fa4b9200880e",
+   "text": "Guten Morgen! Ich bin neu hier. Ich heiße Anagh. Woher kommen Sie?",
+   "heard": "guten morgen ich bin neu hier ich heisse anak woher kommen sie",
+   "match": 0.92,
+   "where": [
+    "A1-W1-L5"
+   ]
+  },
+  {
+   "id": "1c48889ca66687",
+   "text": "Tom ist siebenundzwanzig Jahre alt. Lena ist einunddreißig. Zusammen sind sie achtundfünfzig.",
+   "heard": "tom ist siebenundzwanzig jahre alt lena ist einunddrei ig zusammen sind sie achtundfünfzig",
+   "match": 0.92,
+   "where": [
+    "A1-W18-R1",
+    "A1-W18-R5",
+    "A1-W4-L16"
+   ]
+  },
+  {
+   "id": "1b779b3259b0ed",
+   "text": "Hey! Wir müssen für die Prüfung lernen. Hast du am Montag Zeit?",
+   "heard": "he wir müssen für die prüfung lernen hast du am montag zeit",
+   "match": 0.92,
+   "where": [
+    "A1-W9-R"
+   ]
+  },
+  {
+   "id": "02d7cfcc1e6dd1",
+   "text": "Hi! Unser Zug fährt um 10:42 Uhr. Wie spät ist es jetzt?",
+   "heard": "hi unser zug fährt um zehn zwei uhr und vierzig uhr wie spät ist es jetzt",
+   "match": 0.92,
+   "where": [
+    "A1-W18-R3"
+   ]
+  },
+  {
+   "id": "1b1732c4020f91",
+   "text": "Ana und Tom kommen aus Spanien und Österreich. Sie arbeiten zusammen. Sie sprechen beide Deutsch.",
+   "heard": "anna und tom kommen aus spanien und österreich sie arbeiten zusammen sie sprechen beide deutsch",
+   "match": 0.93,
+   "where": [
+    "A1-W18-R1",
+    "A1-W18-R5",
+    "A1-W3-L14"
+   ]
+  },
+  {
+   "id": "13c4965a981876",
+   "text": "Ich habe eine Grippe. Die Ärztin sagt, ich soll bis Freitag zu Hause bleiben.",
+   "heard": "ich habe eine krippe die ärztin sagt ich soll bis freitag zu hause bleiben",
+   "match": 0.93,
+   "where": [
+    "A1-W15-L75"
+   ]
+  },
+  {
+   "id": "197a11c7acdd9a",
+   "text": "Oh, Entschuldigung! Null – fünf – eins – eins, vier – acht – sieben, zwo – drei – neun – null. Richtig?",
+   "heard": "oh entschuldigung null fünf eins eins vier acht sieben zwei drei neun null richtig",
+   "match": 0.93,
+   "where": [
+    "A1-W16-L80"
+   ]
+  },
+  {
+   "id": "1bcdb1409d3522",
+   "text": "Herr Kaya, das ist Priya. Sie kommt aus Indien. Sie wohnt in Hannover. Sie studiert Informatik.",
+   "heard": "herr kaya das ist treya sie kommt aus indien sie wohnt in hannover sie studiert informatik",
+   "match": 0.94,
+   "where": [
+    "A1-W1-R"
+   ]
+  },
+  {
+   "id": "105d1f30ff7f79",
+   "text": "Wie ist Ihr Vorname / Familienname? Wann sind Sie geboren? – Ich bin am 12. März 2000 geboren.",
+   "heard": "wie ist ihr vorname familienarme wann sind sie geboren ich bin am zwölf märz zweitausend geboren",
+   "match": 0.94,
+   "where": [
+    "A1-W16-R"
+   ]
+  },
+  {
+   "id": "13091bea66e6f4",
+   "text": "Ich heiße Anagh und komme aus Indien. Ich spreche Englisch, aber nur ein bisschen Deutsch. Ich lerne Deutsch, denn ich wohne in Deutschland.",
+   "heard": "ich heisse anak und komme aus indien ich spreche englisch aber nur ein bisschen deutsch ich lerne deutsch denn ich wohne in deutschland",
+   "match": 0.96,
+   "where": [
+    "A1-W3-R"
+   ]
+  }
+ ]
+}

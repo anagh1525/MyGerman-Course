@@ -1,14 +1,16 @@
 // End-to-end test of the website against the Firebase emulators (never your real project):
 // public overview and demo, registration with the access notice, pending approval, approval,
 // full course with synced progress, live revocation and re-approval, an older account without
-// the approved field, the API's refusals, a second device with live sync, export, delete and import.
+// the approved field, the API's refusals, natural-voice clips (public, pending, approved), a second
+// device with live sync, export, delete and import.
 //
 //   npm i --no-save playwright && npx playwright install chromium   (once)
 //   npm run emulators                                    (terminal 1, needs Java)
 //   VITE_USE_EMULATORS=true npm run build && VITE_USE_EMULATORS=true npm run preview -- --port 4173   (terminal 2)
 //   npm run test:e2e                                     (terminal 3)
 import { chromium } from 'playwright';
-import { writeFileSync, readFileSync, mkdtempSync, readdirSync } from 'node:fs';
+import { audioId, VOICE } from '../src/lib/audio-key.js';
+import { writeFileSync, readFileSync, mkdtempSync, readdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 const tmp = mkdtempSync(join(tmpdir(), 'dk-e2e-'));
@@ -44,6 +46,20 @@ const bool = (d, k) => d && d.fields && d.fields[k] ? d.fields[k].booleanValue :
 const ready = (pg) => pg.waitForFunction(() => window.__dk && !document.documentElement.classList.contains('dk-pending'), null, { timeout: 25000 });
 const accessOnPage = (pg) => pg.evaluate(() => document.documentElement.dataset.dkAccess);
 const lessonCount = (pg) => pg.evaluate(() => window.__dk.LESSONS.length);
+// Natural-voice clips: one public (Lesson 1) and one protected (a locked lesson), both with a clip file.
+const PHRASES = JSON.parse(readFileSync('course-audio/phrases.json', 'utf8')).phrases.filter((x) => existsSync(join('course-audio/clips', x.id + '.mp3')));
+const PUB = PHRASES.find((x) => x.public && x.where.includes('A1-W1-L1'));
+const LOCKED = PHRASES.find((x) => !x.public && x.where.includes('A1-W2-L7'));
+const clip = (id, token) => fetch(`${BASE}/api/course-audio?id=${id}`, token ? { headers: { Authorization: 'Bearer ' + token } } : {});
+// Clicks the first speaker in a lesson that has a clip; resolves with the clip API's response.
+const clickSay = async (pg, lesson) => {
+  const texts = await pg.$$eval(`.lesson[data-lesson="${lesson}"] [data-say]`, (els) => els.map((e) => e.getAttribute('data-say')));
+  const i = texts.findIndex((t) => existsSync(join('course-audio/clips', audioId(VOICE, t) + '.mp3')));
+  if (i < 0) return null;
+  const got = pg.waitForResponse((r) => r.url().includes('/api/course-audio?id=' + audioId(VOICE, texts[i])), { timeout: 15000 }).catch(() => null);
+  await pg.evaluate(({ lesson, i }) => document.querySelectorAll(`.lesson[data-lesson="${lesson}"] [data-say]`)[i].click(), { lesson, i });
+  return got;
+};
 
 async function signUp(p, email, password, name) {
   await p.goto(BASE + '/'); await p.waitForSelector('#authBox:not([hidden])');
@@ -56,7 +72,7 @@ async function signUp(p, email, password, name) {
 }
 
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
   const p = await ctx.newPage();
   const errs = [];
@@ -81,6 +97,16 @@ async function signUp(p, email, password, name) {
   ok(!readFileSync(join('dist/course-assets', assets[0]), 'utf8').includes('Ich soll viel trinken'), 'demo file has no Week 15 lesson content');
   ok((await fetch(BASE + '/api/course-app')).status === 401, 'API refuses requests without a token');
   ok((await fetch(BASE + '/api/course-app', { headers: { Authorization: 'Bearer abc.def.ghijklmnopqrstuvwxyz' } })).status === 401, 'API refuses a forged token');
+
+  // Natural voice for guests: sample-lesson clips only, browser voice for the rest.
+  await p.goto(BASE + '/course.html#lesson'); await ready(p);
+  ok(await p.$eval('.voice-select', (s) => s.options[0].textContent.includes('Thorsten') && s.value === 'dk:natural'), 'voice menu offers the natural voice first, selected by default');
+  const pubResp = await clickSay(p, 'A1-W1-L1');
+  ok(pubResp && pubResp.status() === 200 && pubResp.headers()['content-type'] === 'audio/mpeg', 'guest: a Lesson 1 speaker plays its recorded clip');
+  const pubApi = await clip(PUB.id);
+  ok(pubApi.status === 200 && /public/.test(pubApi.headers.get('cache-control')), 'sample-lesson clip is public and cacheable');
+  ok((await clip(LOCKED.id)).status === 401, 'locked-lesson clip needs an account (401 without a token)');
+  ok((await clip('../../etc/passwd')).status === 400 && (await clip('ffffffffffffff')).status === 401, 'clip API rejects bad ids, and unknown clips need an account too');
 
   await p.goto(BASE + '/dashboard.html'); await p.waitForURL(/\/\?next=/, { timeout: 15000 });
   ok(true, 'dashboard redirects to sign-in when signed out');
@@ -110,6 +136,7 @@ async function signUp(p, email, password, name) {
   ok(self.status === 403, 'user cannot set approved: true on their own document (HTTP ' + self.status + ')');
   const selfDel = await fetch(`${FS}/users/${a.localId}`, { method: 'DELETE', headers: { Authorization: 'Bearer ' + a.idToken } });
   ok(selfDel.status === 403, 'user cannot delete their own access document');
+  ok((await clip(LOCKED.id, a.idToken)).status === 403, 'pending account cannot fetch locked-lesson clips');
   await p.evaluate(() => { window.__dk.showView('lesson'); window.__dk.openLesson(window.__dk.byId('A1-W1-L1'), true); });
   ok(await p.evaluate(() => localStorage.getItem('deutschkurs.demo.state.v1') !== null || true), 'demo keeps its own local copy');
 
@@ -122,6 +149,13 @@ async function signUp(p, email, password, name) {
   const etag = apiFull.headers.get('etag');
   ok(apiFull.status === 200 && apiFull.headers.get('cache-control') === 'private, no-cache', 'API sends the full course to an approved account, never publicly cached');
   ok((await fetch(BASE + '/api/course-app', { headers: { Authorization: 'Bearer ' + a.idToken, 'If-None-Match': etag } })).status === 304, 'API answers 304 for a current cached copy (after the access check)');
+  const freshA = (await signInRest(A, 'longpassword1')).idToken; // a new token: the clip API remembers the pending answer for 5 minutes
+  const lockedApi = await clip(LOCKED.id, freshA);
+  ok(lockedApi.status === 200 && /^private/.test(lockedApi.headers.get('cache-control')), 'approved account gets locked-lesson clips, privately cached');
+  ok((await clip('ffffffffffffff', freshA)).status === 404, 'approved account gets 404 for a phrase without a clip (the page then uses the browser voice)');
+  await p.evaluate(() => { window.__dk.showView('lesson'); window.__dk.openLesson(window.__dk.byId('A1-W2-L7'), true); });
+  const lockedResp = await clickSay(p, 'A1-W2-L7');
+  ok(lockedResp && lockedResp.status() === 200, 'approved: a locked-lesson speaker plays its recorded clip');
 
   // ---------- full course: progress, dashboard, resume (as before) ----------
   await p.evaluate(() => { window.__dk.showView('lesson'); window.__dk.openLesson(window.__dk.byId('A1-W1-L1'), true); });
