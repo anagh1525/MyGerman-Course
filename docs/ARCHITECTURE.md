@@ -100,6 +100,24 @@ users/{uid}/lessons/{lessonId}    {json, updatedAt}           one per lesson: pa
 - The sign-in page only redirects to same-site paths after login (`?next=` is validated).
 - No secrets exist in the code. Firebase web config is public by design; see SETUP.md for optional API-key restrictions. The function needs no service account: it uses Google's public signing keys and the user's own token.
 
+## Course levels (A1 and A2)
+
+Each level is its own untouched export with the same engine: `course-source/deutschkurs.html` (A1) and `course-source/deutschkurs-a2.html` (A2, the Claude artifact "Deutschkurs A2", its `a2-app.js` inlined as the last `<script>` before `</body>`). `COURSES` in `scripts/course-lib.mjs` lists them; the build applies the same markers, hooks, labels and theme to both.
+
+| | A1 | A2 |
+| --- | --- | --- |
+| Page | `/course` (`course.html`), tabs `/course/plan` … | `/a2` (`a2.html`), tabs `/a2/plan` … |
+| Full course | `/api/course-app` | `/api/course-app?level=a2` (same access check) |
+| Public demo | Lessons 1–3 | none: guests go to sign-in, pending accounts to the A1 demo |
+| Local copy | `deutschkurs.state.v1` | `deutschkurs.a2.state.v1` |
+| Core state | `users/{uid}/state/core` | `users/{uid}/lessons/A2-core` |
+| Lessons | `users/{uid}/lessons/A1-…` | `users/{uid}/lessons/A2-W…` |
+| Dashboard summary | fields of `users/{uid}` | `users/{uid}/lessons/A2-summary` (JSON) |
+
+A2 keeps its documents in the `lessons` collection so the security rules didn't change (the A2 core is limited to 300,000 characters there, like any lesson document). The A1 store skips every document whose id starts with `A2-`. Study days of both levels go to `users/{uid}.activeDays` (one streak). The first time an account opens A2, it starts with the newest 300 mistakes of the A1 log, so A2's revisions and focus topics know what is still open. The account bar in the course and the dashboard have an A1 / A2 switch. Export holds both levels (`a2` key), delete removes both.
+
+Updating A2: copy the artifact's `index.html` with `a2-app.js` inlined over `course-source/deutschkurs-a2.html`, run `npm run audit:a2`, `npm run build`, and `npm run test:a2` (emulators, like `test:e2e`). The build warns if A2 grows past 4 MB (Vercel functions send at most 4.5 MB).
+
 ## Updating the course
 
 `course-source/deutschkurs.html` is the course. Change it directly in a text editor, or save a new version over it (for example one written with Claude, which is optional). Then:

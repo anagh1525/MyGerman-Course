@@ -82,7 +82,7 @@ $('main').innerHTML = `
 }).join('')}</div>
 
 <h2 style="margin-top:34px">After A1</h2>
-<p>The course continues to A2 (about 22 weeks), B1 (about 28 weeks) and B2 (about 34 weeks, the usual target for professional work in Germany), with work-focused German from B1 on. A1 is complete today; later levels are being written.</p>
+<p>The course continues to A2 (about 22 weeks), B1 (about 28 weeks) and B2 (about 34 weeks, the usual target for professional work in Germany), with work-focused German from B1 on. A1 is complete. A2 is being added week by week for approved learners; B1 and B2 come later.</p>
 
 <div data-for="guest pending disabled" hidden>
 <h2 style="margin-top:34px">Access</h2>

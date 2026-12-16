@@ -30,11 +30,12 @@ function localApi(env) {
 // Clean addresses, as on Vercel (vercel.json: cleanUrls and the /course/* rewrite), so links work
 // the same in `npm run dev` and `npm run preview`.
 function cleanUrls() {
-  const pages = { '/overview': '/overview.html', '/dashboard': '/dashboard.html', '/course': '/course.html' };
+  const pages = { '/overview': '/overview.html', '/dashboard': '/dashboard.html', '/course': '/course.html', '/a2': '/a2.html' };
   const mount = (server) => {
     server.middlewares.use((req, res, next) => {
       const [path, query] = (req.url || '').split(/\?(.*)/s);
-      const to = pages[path.replace(/\/$/, '')] || (/^\/course\/(plan|grammar|progress|how)\/?$/.test(path) ? '/course.html' : null);
+      const tab = /^\/(course|a2)\/(plan|grammar|progress|how)\/?$/.exec(path);
+      const to = pages[path.replace(/\/$/, '')] || (tab ? pages['/' + tab[1]] : null);
       if (to) req.url = to + (query ? '?' + query : '');
       next();
     });
@@ -42,7 +43,7 @@ function cleanUrls() {
   return { name: 'clean-urls', configureServer: mount, configurePreviewServer: mount };
 }
 
-// Four pages: sign-in (/), course overview (public), dashboard and the course.
+// Five pages: sign-in (/), course overview (public), dashboard and the course (A1 and A2).
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
@@ -56,6 +57,7 @@ export default defineConfig(({ mode }) => {
           overview: resolve(import.meta.dirname, 'overview.html'),
           dashboard: resolve(import.meta.dirname, 'dashboard.html'),
           course: resolve(import.meta.dirname, 'course.html'),
+          a2: resolve(import.meta.dirname, 'a2.html'),
         },
       },
     },

@@ -14,10 +14,10 @@
 // reloads into the demo; if the owner approves the account, it reloads into the full course.
 import { firebaseReady, missingConfig } from '../firebase/config.js';
 import { currentUser, onUser, signOut } from '../firebase/auth.js';
-import { createProgressStore } from '../firebase/progress.js';
+import { createProgressStore, loadA1Core } from '../firebase/progress.js';
 import { ensureUserDoc, fetchFullCourse, watchAccess } from '../firebase/access.js';
 import { buildSummary } from '../lib/summary.js';
-import { claimLocalCourseState, LS_STATE } from '../lib/local.js';
+import { claimLocalCourseState, localStateKey } from '../lib/local.js';
 import { aiTutorEnabled, createTutor } from '../firebase/ai-tutor.js';
 import { initCourseAudio } from '../lib/course-audio.js';
 
@@ -26,6 +26,11 @@ const reveal = () => document.documentElement.classList.remove('dk-pending');
 const unavailable = (code) => Object.assign(new Error(code), { code });
 const resolveBridge = (bridge) => window.__dkResolveBridge && window.__dkResolveBridge(bridge);
 const here = () => location.pathname + location.search + location.hash;
+// Which course this page is: 'a1' (/course) or 'a2' (/a2). Set by the page (scripts/course-lib.mjs).
+const LEVEL = window.__dkLevel || 'a1';
+const LS_STATE = localStateKey(LEVEL);
+// Mistakes carried from A1 into a new A2 state: the newest ones, so the A2 core stays small.
+const A1_CARRY_MAX = 300;
 
 function banner(html) {
   $('dkBannerText').innerHTML = html;
@@ -87,6 +92,16 @@ const DEMO_BANNERS = {
 };
 
 async function startDemo(kind, user) {
+  // A2 has no sample lessons: guests sign in first; pending and disabled accounts get the A1 demo,
+  // which explains their access. On a server or network error, stay and offer a reload.
+  if (LEVEL !== 'a1') {
+    if (kind === 'error') {
+      banner('<b>We couldn’t check your access right now</b> (no connection, or the server is busy). <a href="">Reload</a> to try again. Your saved progress is safe in your account.');
+      resolveBridge(browserOnly); reveal(); return;
+    }
+    location.replace(kind === 'guest' ? '/?next=' + encodeURIComponent(here()) : '/course');
+    return;
+  }
   // Natural voice: sample-lesson clips only (they need no account).
   initCourseAudio();
   banner(DEMO_BANNERS[kind]());
@@ -128,10 +143,10 @@ async function main() {
   //   - the account's saved progress (only used if the course turns out to be the full one).
   loading('Loading your course and your progress…');
   const userDoc = Promise.race([ensureUserDoc(user).catch((e) => console.warn('[deutschkurs] user doc', e)), new Promise((r) => setTimeout(r, 4000))]);
-  const store = createProgressStore(user.uid);
-  const progress = store.load();
+  const store = createProgressStore(user.uid, { level: LEVEL });
+  const progress = LEVEL === 'a2' ? store.load().then((r) => withA1Mistakes(r, user.uid)) : store.load();
   progress.catch(() => {}); // handled where it is used
-  const [result] = await Promise.all([fetchFullCourse(user), userDoc]);
+  const [result] = await Promise.all([fetchFullCourse(user, LEVEL), userDoc]);
 
   // Live access changes: approval → full course; revocation → demo. Also if the account is
   // signed out or disabled in Firebase Authentication (its token can no longer be refreshed).
@@ -151,6 +166,19 @@ async function main() {
 
   if (mode === 'demo') { flushNow = () => Promise.resolve(); await startDemo(result.access, user); return; }
   await startFull(user, result.code, store, progress);
+}
+
+/**
+ * A2 starts with the A1 mistake log, so its revisions and focus topics know what still needs
+ * practice. Only when the account has no A2 progress yet and this browser has no A2 copy.
+ */
+async function withA1Mistakes(loaded, uid) {
+  if (loaded.state) return loaded;
+  try { if (localStorage.getItem(LS_STATE)) return loaded; } catch { /* storage blocked */ }
+  const a1 = await loadA1Core(uid).catch(() => null);
+  const mistakes = (a1 && Array.isArray(a1.mistakes) ? a1.mistakes : []).slice(-A1_CARRY_MAX);
+  if (!mistakes.length) return loaded;
+  return { ...loaded, state: { v: 2, lessons: {}, mistakes, active: null, updatedAt: Date.now() } };
 }
 
 // Replaced by the full course's write queue once it runs.

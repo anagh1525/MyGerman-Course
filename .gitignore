@@ -1,6 +1,7 @@
 node_modules/
 dist/
 course.html
+a2.html
 public/course-assets/
 src/generated/
 .scratch/

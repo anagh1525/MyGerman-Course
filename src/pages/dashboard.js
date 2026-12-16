@@ -2,7 +2,7 @@ import { doc, onSnapshot } from 'firebase/firestore';
 import { firebaseReady } from '../firebase/config.js';
 import { db } from '../firebase/db.js';
 import { currentUser, signOut, resendVerification } from '../firebase/auth.js';
-import { createProgressStore } from '../firebase/progress.js';
+import { createProgressStore, watchLevelSummary } from '../firebase/progress.js';
 import { computeStreak, dayKey, lastNDays } from '../lib/streak.js';
 import { claimLocalCourseState, clearLocalCourseState } from '../lib/local.js';
 import { esc, toast, download } from '../lib/dom.js';
@@ -10,7 +10,13 @@ import { accessOf, ensureUserDoc, hasConsent, recordConsent } from '../firebase/
 import { ACCESS_NOTICE_HTML, CONSENT_LABEL } from '../lib/consent.js';
 
 const $ = (id) => document.getElementById(id);
-const courseLink = (id) => `/course?lesson=${encodeURIComponent(id)}`;
+// Course levels: A1 at /course, A2 at /a2. A2's progress summary lives in its own document.
+const LEVELS = { a1: { label: 'A1', base: '/course' }, a2: { label: 'A2', base: '/a2' } };
+const LEVEL_KEY = 'dk.dashLevel';
+const baseOf = (id) => (String(id).startsWith('A2-') ? LEVELS.a2.base : LEVELS.a1.base);
+const courseLink = (id) => `${baseOf(id)}?lesson=${encodeURIComponent(id)}`;
+let chosenLevel = null; // set by the level switch (remembered in this browser)
+try { const v = new URLSearchParams(location.search).get('level') || localStorage.getItem(LEVEL_KEY); if (LEVELS[v] && Object.hasOwn(LEVELS, v)) chosenLevel = v; } catch { /* ignore */ }
 const scoreCls = (v) => (v >= 80 ? 'ok' : v >= 60 ? 'mid' : 'low');
 
 async function main() {
@@ -25,8 +31,14 @@ async function main() {
   await Promise.race([ensureUserDoc(user).catch((e) => console.warn('[deutschkurs] user doc', e)), new Promise((r) => setTimeout(r, 4000))]);
 
   // Live: the dashboard updates by itself when you study on another device.
+  let userData = null, a2 = undefined, a2Watch = null;
+  const draw = () => render(user, store, userData, a2);
+  window.__dkDashRedraw = draw;
   onSnapshot(doc(db, 'users', user.uid), (snap) => {
-    render(user, store, snap.exists() ? snap.data() : null);
+    userData = snap.exists() ? snap.data() : null;
+    // The A2 summary is only readable as the learner's own document; watch it once access is full.
+    if (!a2Watch && accessOf(userData) === 'full') a2Watch = watchLevelSummary(user.uid, 'a2', (x) => { a2 = x; draw(); });
+    draw();
   }, (e) => {
     $('loading').hidden = true;
     $('dash').hidden = false;
@@ -74,14 +86,33 @@ function consentGate(user, s) {
   };
 }
 
-function render(user, store, s) {
+/** The level shown: the learner's choice, else A2 once they have started it, else A1. */
+function levelShown(a2) {
+  if (chosenLevel) return chosenLevel;
+  return a2 && Array.isArray(a2.lessons) && a2.lessons.some((l) => l.started || l.done) ? 'a2' : 'a1';
+}
+
+function levelSwitch(level) {
+  return `<nav class="nav levels" aria-label="Course level">${Object.entries(LEVELS).map(([k, v]) =>
+    `<a href="/dashboard?level=${k}" data-level="${k}"${k === level ? ' aria-current="page"' : ''}>${v.label}</a>`).join('')}</nav>`;
+}
+
+function render(user, store, s0, a2) {
   $('loading').hidden = true;
   const host = $('dash');
   host.hidden = false;
-  const access = accessOf(s);
+  const access = accessOf(s0);
   document.documentElement.dataset.dkAccess = access;
+  // Approved learners see A1 or A2; everyone else sees A1 (A2 has no sample lessons).
+  const level = access === 'full' ? levelShown(a2) : 'a1';
+  const L = LEVELS[level];
+  $('navCourse').href = L.base;
+  $('navProgress').href = L.base + '/progress';
+  // A2 has its own lesson list, scores and current lesson; study days, profile and access are shared.
+  const s = level === 'a2' && s0 ? { ...s0, current: null, stats: {}, lessons: [], needsRefresh: false, ...(a2 || {}) } : s0;
+  const switchHtml = access === 'full' ? levelSwitch(level) : '';
   // Accounts created with "Continue with Google" on the sign-in tab haven't seen the notice yet.
-  if (access !== 'full' && !hasConsent(s)) { consentGate(user, s); return; }
+  if (access !== 'full' && !hasConsent(s0)) { consentGate(user, s0); return; }
   const accessHtml = accessCard(access);
   const name = (s && s.profile && s.profile.name) || user.displayName || '';
   const first = name.split(' ')[0];
@@ -89,11 +120,13 @@ function render(user, store, s) {
   const verifyMsg = unverified ? `<div class="msg info" style="margin-bottom:12px">Please confirm your email address. We sent you a link. <button class="btn link" type="button" data-resend>Send it again</button></div>` : '';
 
   if (!s || !Array.isArray(s.lessons) || !s.lessons.length) {
-    host.innerHTML = `${verifyMsg}${accessHtml}
+    const intro = level === 'a2'
+      ? '<h1>Ready for A2?</h1><p class="lede">A2 Lesson 1 takes about 30 minutes. A2 keeps its own lessons, scores and mistake log; it starts with the mistakes still open from A1, so its revisions know what to practise. New weeks are added as they are written.</p>'
+      : '<h1>Ready for your first lesson?</h1><p class="lede">Lesson 1 takes about 30 minutes: greetings, your name and saying goodbye. Your dashboard fills in as you go.</p>';
+    host.innerHTML = `${verifyMsg}${accessHtml}${switchHtml}
       <p class="eyebrow">Willkommen${first ? ', ' + esc(first) : ''}!</p>
-      <h1>Ready for your first lesson?</h1>
-      <p class="lede">Lesson 1 takes about 30 minutes: greetings, your name and saying goodbye. Your dashboard fills in as you go.</p>
-      <div class="row" style="margin-top:18px"><a class="btn primary" href="/course">Start Lesson 1</a><a class="btn" href="/course/plan">See the course plan</a></div>
+      ${intro}
+      <div class="row" style="margin-top:18px"><a class="btn primary" href="${L.base}">Start ${level === 'a2' ? 'A2 ' : ''}Lesson 1</a><a class="btn" href="${L.base}/plan">See the course plan</a></div>
       ${s && s.needsRefresh ? '<p class="small muted" style="margin-top:14px">Imported progress is waiting. Open the course once to update this page.</p>' : ''}
       <div class="cols" style="margin-top:28px"><div></div><div class="stack">${accountCard(user, s)}</div></div>`;
     wire(host, user, store);
@@ -107,10 +140,10 @@ function render(user, store, s) {
   const curWeek = cur ? cur.week : weeks[0];
   const tests = lessons.filter((l) => l.score != null).sort((a, b) => (a.testAt || 0) - (b.testAt || 0)).slice(-8);
 
-  host.innerHTML = `${verifyMsg}${accessHtml}
-  ${s.needsRefresh ? '<div class="msg info" style="margin-bottom:12px">Your imported progress is saved. <a href="/course">Open the course</a> once to refresh these numbers.</div>' : ''}
+  host.innerHTML = `${verifyMsg}${accessHtml}${switchHtml}
+  ${s.needsRefresh ? `<div class="msg info" style="margin-bottom:12px">Your imported progress is saved. <a href="${L.base}">Open the course</a> once to refresh these numbers.</div>` : ''}
   <p class="eyebrow">${streak.studiedToday ? 'Gut gemacht heute!' : 'Willkommen zurück'}${first ? ', ' + esc(first) : ''}</p>
-  <h1>Your German, A1</h1>
+  <h1>Your German, ${L.label}</h1>
   <div class="hero">
     <section class="resume" aria-labelledby="resumeH">
       ${bigNumber(cur)}
@@ -118,7 +151,7 @@ function render(user, store, s) {
       <h2 id="resumeH">${cur ? `${esc(cur.label)} · ${esc(cur.title)}` : 'Lesson 1'}</h2>
       <div class="meta">${cur ? `Week ${cur.week} · ${cur.done ? 'complete' : `Part ${cur.part} of ${cur.parts}`}` : ''}</div>
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Lesson progress"><span style="width:${pct}%"></span></div>
-      <a class="btn" href="${cur ? courseLink(cur.id) : '/course'}">${cur && cur.done ? 'Open the course' : 'Resume lesson'} →</a>
+      <a class="btn" href="${cur ? courseLink(cur.id) : L.base}">${cur && cur.done ? 'Open the course' : 'Resume lesson'} →</a>
     </section>
     <section class="card streak" aria-labelledby="streakH">
       <div>
@@ -154,7 +187,7 @@ function render(user, store, s) {
       <section class="card" aria-labelledby="scoresH">
         <h2 id="scoresH">Recent test scores</h2>
         ${tests.length ? `<div class="scores">${tests.map((t) => `<div class="srow"><span class="lbl" title="${esc(t.title)}">${esc(t.label)}</span><span class="bar"><span class="${scoreCls(t.score)}" style="width:${t.score}%"></span></span><span class="val">${t.score}</span></div>`).join('')}</div>
-          <p class="small muted" style="margin:12px 0 0">First attempt of each test, out of 100. <a href="/course/progress">Skills and mistake log</a></p>` : '<p class="muted">No tests yet. Each lesson ends with a short mini-test.</p>'}
+          <p class="small muted" style="margin:12px 0 0">First attempt of each test, out of 100. <a href="${L.base}/progress">Skills and mistake log</a></p>` : '<p class="muted">No tests yet. Each lesson ends with a short mini-test.</p>'}
       </section>
       ${accountCard(user, s)}
     </div>
@@ -176,6 +209,15 @@ function accountCard(user, s) {
 
 function wire(host, user, store) {
   const q = (sel) => host.querySelector(sel);
+  host.querySelectorAll('[data-level]').forEach((a) => {
+    a.onclick = (e) => {
+      e.preventDefault();
+      chosenLevel = a.dataset.level;
+      try { localStorage.setItem(LEVEL_KEY, chosenLevel); } catch { /* ignore */ }
+      history.replaceState(null, '', '/dashboard');
+      if (window.__dkDashRedraw) window.__dkDashRedraw();
+    };
+  });
   const resend = q('[data-resend]');
   if (resend) resend.onclick = async () => { try { await resendVerification(); toast('Verification email sent.'); } catch { toast('Could not send it right now. Try again later.'); } };
 
@@ -193,9 +235,9 @@ function wire(host, user, store) {
     file.value = '';
     if (!f) return;
     if (f.size > 8 * 1024 * 1024) { toast('That file is too large to be a progress export.'); return; }
-    let state;
+    let state, data;
     try {
-      const data = JSON.parse(await f.text());
+      data = JSON.parse(await f.text());
       state = data && data.state && typeof data.state === 'object' ? data.state : data;
       if (!state || typeof state !== 'object' || typeof state.lessons !== 'object' || Array.isArray(state.lessons)) throw new Error('shape');
     } catch { toast('This file is not a Deutschkurs progress export.'); return; }
@@ -203,6 +245,11 @@ function wire(host, user, store) {
     if (!confirm(`Replace your current progress with this file (${n} completed lessons)? This can’t be undone.`)) return;
     try {
       await store.replaceAll(state);
+      // Exports since A2 also hold the A2 progress.
+      const a2State = data && data.a2 && data.a2.state;
+      if (a2State && typeof a2State === 'object' && a2State.lessons && typeof a2State.lessons === 'object') {
+        await createProgressStore(user.uid, { level: 'a2' }).replaceAll(a2State);
+      }
       clearLocalCourseState(); claimLocalCourseState(user.uid);
       toast('Progress imported. Opening the course to refresh your dashboard…');
       setTimeout(() => { location.href = '/course'; }, 1200);

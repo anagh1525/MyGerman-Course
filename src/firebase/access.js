@@ -61,12 +61,12 @@ export function watchAccess(uid, cb) {
  *   { access: 'pending' | 'disabled' }      signed in, demo only
  *   { access: 'error', status }             server or network problem
  */
-export async function fetchFullCourse(user) {
+export async function fetchFullCourse(user, level = 'a1') {
   for (let attempt = 0; attempt < 2; attempt++) {
     let r;
     try {
       const token = await user.getIdToken(attempt > 0);
-      r = await fetch('/api/course-app', { headers: { Authorization: `Bearer ${token}` }, cache: 'no-cache' });
+      r = await fetch(level === 'a1' ? '/api/course-app' : `/api/course-app?level=${encodeURIComponent(level)}`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-cache' });
     } catch {
       return { access: 'error', status: 0 };
     }
