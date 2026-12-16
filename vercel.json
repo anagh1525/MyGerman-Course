@@ -6,8 +6,8 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/course/:view(plan|grammar|progress|how)",
-      "destination": "/course"
+      "source": "/a1/:view(plan|grammar|progress|how)",
+      "destination": "/a1"
     },
     {
       "source": "/a2/:view(plan|grammar|progress|how)",
@@ -72,5 +72,17 @@
       "includeFiles": "course-audio/{clips/**,public-ids.json}",
       "maxDuration": 10
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/course",
+      "destination": "/a1",
+      "permanent": true
+    },
+    {
+      "source": "/course/:view(plan|grammar|progress|how)",
+      "destination": "/a1/:view",
+      "permanent": true
+    }
+  ]
 }

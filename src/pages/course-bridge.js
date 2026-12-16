@@ -26,7 +26,7 @@ const reveal = () => document.documentElement.classList.remove('dk-pending');
 const unavailable = (code) => Object.assign(new Error(code), { code });
 const resolveBridge = (bridge) => window.__dkResolveBridge && window.__dkResolveBridge(bridge);
 const here = () => location.pathname + location.search + location.hash;
-// Which course this page is: 'a1' (/course) or 'a2' (/a2). Set by the page (scripts/course-lib.mjs).
+// Which course this page is: 'a1' (/a1) or 'a2' (/a2). Set by the page (scripts/course-lib.mjs).
 const LEVEL = window.__dkLevel || 'a1';
 const LS_STATE = localStateKey(LEVEL);
 // Mistakes carried from A1 into a new A2 state: the newest ones, so the A2 core stays small.
@@ -99,7 +99,7 @@ async function startDemo(kind, user) {
       banner('<b>We couldn’t check your access right now</b> (no connection, or the server is busy). <a href="">Reload</a> to try again. Your saved progress is safe in your account.');
       resolveBridge(browserOnly); reveal(); return;
     }
-    location.replace(kind === 'guest' ? '/?next=' + encodeURIComponent(here()) : '/course');
+    location.replace(kind === 'guest' ? '/?next=' + encodeURIComponent(here()) : '/a1');
     return;
   }
   // Natural voice: sample-lesson clips only (they need no account).

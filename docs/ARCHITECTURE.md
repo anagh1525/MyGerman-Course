@@ -4,7 +4,7 @@
 
 The course artifact already had a storage layer: in Claude it saves progress to "your account" by calling `window.claude.use('db')` and `window.claude.use('user')`, and falls back to `localStorage` when that isn't available. The website keeps the course file byte-for-byte and provides those same two calls, backed by Firebase. No lesson, exercise or style was edited.
 
-`scripts/build-course.mjs` turns `course-source/deutschkurs.html` into `course.html` by adding only:
+`scripts/build-course.mjs` turns `course-source/deutschkurs.html` into `a1.html` by adding only:
 
 1. A small inline stub in `<head>` that defines `window.claude.use(...)` and waits for sign-in.
 2. The module `src/pages/course-bridge.js` and a slim account bar (Dashboard · name · Sign out) above the course header.
@@ -13,14 +13,14 @@ The course artifact already had a storage layer: in Claude it saves progress to 
 5. Colour fallbacks for older browsers without CSS `color-mix()` (Safari before 16.2).
 6. A loading screen (spinner and "Loading your course…") while the course, the access check and your progress load.
 7. Speed: a lesson is drawn when it is opened, not all 125 at start-up and again after every sync (that made the page ignore clicks for 0.4–3 s). Each lesson's `prepare()` still runs for every lesson, because the mistake statistics read its result.
-8. Clean addresses: the tabs live at `/course`, `/course/plan`, `/course/grammar`, `/course/progress` and `/course/how` instead of `#lesson`, `#plan`, ... Old links (`/course.html#progress`) still open the right tab and are tidied up in the address bar. On Vercel, `cleanUrls` in `vercel.json` redirects every `.html` address to its clean form; `vite.config.js` does the same for `npm run dev` and `npm run preview`.
+8. Clean addresses: the tabs live at `/a1`, `/a1/plan`, `/a1/grammar`, `/a1/progress` and `/a1/how` instead of `#lesson`, `#plan`, ... Old links (`/course`, `/course/plan`, `/course.html#progress`) are redirected to `/a1` and still open the right tab and are tidied up in the address bar. On Vercel, `cleanUrls` in `vercel.json` redirects every `.html` address to its clean form; `vite.config.js` does the same for `npm run dev` and `npm run preview`.
 9. The site's design system: `src/styles/course-theme.css` (with `system.css` and `tokens.css`) is inlined right after the course's own styles, so it restyles the course by cascade; the course's Google Fonts link is swapped for the site's fonts. Appearance only. If a later export moves these markers, the build warns and the course keeps its original look.
 
 On load, `course-bridge.js` asks for the user document, the full course and the saved progress at the same time, and puts the account's progress in the course's local copy before the course starts when it is newer, so the course draws once.
 
 It then splits the result three ways (`scripts/course-lib.mjs`, `scripts/course-demo.mjs`):
 
-- **`course.html`** (public): the page around the course (header, styles, plan and how-it-works views) and the sections of the sample lessons only.
+- **`a1.html`** (public): the page around the course (header, styles, plan and how-it-works views) and the sections of the sample lessons only.
 - **`public/course-assets/demo-app.<hash>.js`** (public): the demo. The build parses the course script, cuts `LESSONS` down to the sample lessons (Week 1, Lessons 1–3) and drops every declaration nothing uses any more: the other lessons, revisions, exams, recall sets and question banks. About 0.3 MB instead of 2.4 MB. Where engine code still names a later lesson, that lesson is a locked stub with only its id and title.
 - **The full course** (not public): the whole script plus the Week 1–2 lesson sections that aren't samples. It is never written to `dist/`. `api/course-app.js` builds it from `course-source/` on the server and sends it to approved accounts (see below and [ACCESS.md](ACCESS.md)).
 
@@ -51,8 +51,8 @@ Inside Claude, the course calls `window.claude.use('sample')` and uses the retur
 ## Flow
 
 ```
-Overview (/overview, public) ──► Course (/course) ── not signed in ──► demo (Lessons 1–3, this browser only)
-Sign in (/)  ──►  Dashboard (/dashboard)  ──Resume──►  Course (/course?lesson=ID)
+Overview (/overview, public) ──► Course (/a1) ── not signed in ──► demo (Lessons 1–3, this browser only)
+Sign in (/)  ──►  Dashboard (/dashboard)  ──Resume──►  Course (/a1?lesson=ID)
                      ▲  live onSnapshot(users/{uid})            │ GET /api/course-app with the ID token
                      │                                          ├─ 200 approved ─► full course, saves → Firestore
                      │                                          └─ 403 pending / disabled ─► demo
@@ -64,7 +64,7 @@ Sign in (/)  ──►  Dashboard (/dashboard)  ──Resume──►  Course (/
 3. **Saving**: the course calls `set()` after every change (already debounced by the course). The bridge coalesces these to at most one batch every 4 s, writes only changed lessons, and adds the dashboard summary in the same atomic batch. On tab close it flushes; Firestore's offline cache keeps unsent writes in IndexedDB and sends them next time.
 4. **Cross-device**: the bridge listens to `users/{uid}/state/core`. When another device saves newer progress, it reloads and re-renders the course in place.
 5. **Access changes**: the bridge also listens to `users/{uid}`. If `approved` turns false or `disabled` turns true, it flushes pending saves and reloads into the demo; if the account is approved, it reloads into the full course.
-6. **Resume**: `/course?lesson=A1-W2-L7` opens that lesson at the part you were on, if it's unlocked. Locked lessons are ignored.
+6. **Resume**: `/a1?lesson=A1-W2-L7` opens that lesson at the part you were on, if it's unlocked. Locked lessons are ignored.
 7. **Shared computers**: the course's local copy is tagged with the signed-in user id. Signing out deletes it; a different user signing in starts clean.
 
 ## Data model (Cloud Firestore)
@@ -106,7 +106,7 @@ Each level is its own untouched export with the same engine: `course-source/deut
 
 | | A1 | A2 |
 | --- | --- | --- |
-| Page | `/course` (`course.html`), tabs `/course/plan` … | `/a2` (`a2.html`), tabs `/a2/plan` … |
+| Page | `/a1` (`a1.html`), tabs `/a1/plan` … | `/a2` (`a2.html`), tabs `/a2/plan` … |
 | Full course | `/api/course-app` | `/api/course-app?level=a2` (same access check) |
 | Public demo | Lessons 1–3 | none: guests go to sign-in, pending accounts to the A1 demo |
 | Local copy | `deutschkurs.state.v1` | `deutschkurs.a2.state.v1` |

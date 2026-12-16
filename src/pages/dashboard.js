@@ -11,7 +11,7 @@ import { ACCESS_NOTICE_HTML, CONSENT_LABEL } from '../lib/consent.js';
 
 const $ = (id) => document.getElementById(id);
 // Course levels: A1 at /course, A2 at /a2. A2's progress summary lives in its own document.
-const LEVELS = { a1: { label: 'A1', name: 'Beginner', base: '/course' }, a2: { label: 'A2', name: 'Elementary', base: '/a2' } };
+const LEVELS = { a1: { label: 'A1', name: 'Beginner', base: '/a1' }, a2: { label: 'A2', name: 'Elementary', base: '/a2' } };
 const LEVEL_KEY = 'dk.dashLevel';
 const baseOf = (id) => (String(id).startsWith('A2-') ? LEVELS.a2.base : LEVELS.a1.base);
 const courseLink = (id) => `${baseOf(id)}?lesson=${encodeURIComponent(id)}`;
@@ -64,12 +64,12 @@ function accessCard(access) {
     return `<section class="access disabled" aria-labelledby="accessH"><h2 id="accessH">Full access is turned off for this account</h2>
       <p>The course owner has turned off full access. Your saved progress is kept in your account, and you can still use the free sample lessons (Week 1, Lessons 1–3).</p>
       <p class="small muted">If you think this is a mistake, contact the course owner.</p>
-      <div class="row"><a class="btn" href="/course">Open the sample lessons</a><a class="btn" href="/overview">Course map</a></div></section>`;
+      <div class="row"><a class="btn" href="/a1">Open the sample lessons</a><a class="btn" href="/overview">Course map</a></div></section>`;
   }
   return `<section class="access pending" aria-labelledby="accessH"><p class="eyebrow">Demo access</p><h2 id="accessH">Your account is waiting for approval</h2>
     <p>Until the course owner approves your account, you can use the free sample lessons: <b>Week 1, Lessons 1–3</b>. Approval is done by hand and is not automatic.</p>
     <p class="small muted">You don’t need to do anything else. Once you’re approved, this page and the course switch to the full course by themselves.</p>
-    <div class="row"><a class="btn primary" href="/course">Try the sample lessons</a><a class="btn" href="/overview">See the full course map</a></div></section>`;
+    <div class="row"><a class="btn primary" href="/a1">Try the sample lessons</a><a class="btn" href="/overview">See the full course map</a></div></section>`;
 }
 
 function consentGate(user, s) {
@@ -254,7 +254,7 @@ function wire(host, user, store) {
       }
       clearLocalCourseState(); claimLocalCourseState(user.uid);
       toast('Progress imported. Opening the course to refresh your dashboard…');
-      setTimeout(() => { location.href = '/course'; }, 1200);
+      setTimeout(() => { location.href = '/a1'; }, 1200);
     } catch (e) { toast('Import failed: ' + (e.code || e.message)); }
   };
 

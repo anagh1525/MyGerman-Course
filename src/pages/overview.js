@@ -26,8 +26,8 @@ $('main').innerHTML = `
   <h1>German for everyday life and work in Germany, one 30-minute lesson a day.</h1>
   <p class="lede">${core.length} lessons over ${weeks.length} weeks, each week closed by a revision and an exam. A full grammar track, audio for every German word, and practice that is rebuilt from your own mistakes.</p>
   <div class="row" style="margin-top:18px">
-    <a class="btn primary" href="/course" data-for="full" hidden>Continue learning</a>
-    <a class="btn primary" href="/course" data-for="guest pending disabled" hidden>Try ${sampleRange} free</a>
+    <a class="btn primary" href="/a1" data-for="full" hidden>Continue learning</a>
+    <a class="btn primary" href="/a1" data-for="guest pending disabled" hidden>Try ${sampleRange} free</a>
     <a class="btn" href="${signup}" data-for="guest" hidden>Create an account</a>
     <a class="btn" href="/dashboard" data-for="pending disabled full" hidden>My dashboard</a>
   </div>
@@ -76,7 +76,7 @@ $('main').innerHTML = `
     <ul>${ls.map((l) => `<li><span class="t">${l.kind === 'lesson'
       ? `<b>Lesson ${l.num}</b> · ${esc(l.title)}${l.grammar ? `<small>Grammar Lab: ${esc(l.grammar)}</small>` : ''}`
       : `<b>${esc(l.label)}</b><small>${esc(l.title && l.title !== l.label ? l.title : kindLabel[l.kind])}</small>`}</span>
-      ${samples.has(l.id) ? `<a class="chip free" href="/course?lesson=${encodeURIComponent(l.id)}" data-for="guest pending disabled" hidden>Free sample</a>` : '<span class="chip" title="Opens with full access" data-for="guest pending disabled" hidden>Full course</span>'}</li>`).join('')}</ul>
+      ${samples.has(l.id) ? `<a class="chip free" href="/a1?lesson=${encodeURIComponent(l.id)}" data-for="guest pending disabled" hidden>Free sample</a>` : '<span class="chip" title="Opens with full access" data-for="guest pending disabled" hidden>Full course</span>'}</li>`).join('')}</ul>
     <p class="small muted" style="margin:8px 0 0">${n ? `${n} lessons` : ''}${ls.some((l) => l.kind === 'revision') ? ', a revision' : ''}${ls.some((l) => l.kind === 'exam') ? ' and an exam' : ''}</p>
   </div></details>`;
 }).join('')}</div>
@@ -87,7 +87,7 @@ $('main').innerHTML = `
 <div data-for="guest pending disabled" hidden>
 <h2 style="margin-top:34px">Access</h2>
 <div class="ov-grid">
-  <div class="card"><h3>Free demo</h3><p>${sampleRange} of Week 1, complete with audio, role-plays and the mini-test. No account needed; with an account the demo is also available while you wait for approval.</p><a class="btn" href="/course">Start Lesson 1</a></div>
+  <div class="card"><h3>Free demo</h3><p>${sampleRange} of Week 1, complete with audio, role-plays and the mini-test. No account needed; with an account the demo is also available while you wait for approval.</p><a class="btn" href="/a1">Start Lesson 1</a></div>
   <div class="card"><h3>Full course</h3><p>All ${core.length} lessons, weekly revisions and exams, review days and the mock exam, with progress saved to your account. Accounts are approved by hand by the course owner.</p>
     <a class="btn primary" href="${signup}" data-for="guest" hidden>Create an account</a>
     <p class="small muted" data-for="pending" hidden style="margin:0"><b>Your account is waiting for approval.</b> You don’t need to do anything else.</p></div>

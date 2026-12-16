@@ -29,7 +29,7 @@ git remote add origin https://github.com/<your-username>/deutschkurs-web.git
 git push -u origin main
 ```
 
-Check that `.env.local` is **not** on GitHub (it's in `.gitignore`). `course.html` and `dist/` aren't either; Vercel builds them.
+Check that `.env.local` is **not** on GitHub (it's in `.gitignore`). `a1.html` and `dist/` aren't either; Vercel builds them.
 
 ## 3. Import into Vercel
 

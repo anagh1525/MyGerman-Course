@@ -21,7 +21,7 @@ export const DEMO_LESSON_IDS = ['A1-W1-L1', 'A1-W1-L2', 'A1-W1-L3'];
  * so the two levels never overwrite each other's progress.
  */
 export const COURSES = {
-  a1: { level: 'a1', label: 'A1', name: 'Beginner', source: COURSE_SOURCE_URL, base: '/course', page: 'course.html', sampleIds: DEMO_LESSON_IDS },
+  a1: { level: 'a1', label: 'A1', name: 'Beginner', source: COURSE_SOURCE_URL, base: '/a1', page: 'a1.html', sampleIds: DEMO_LESSON_IDS },
   a2: { level: 'a2', label: 'A2', name: 'Elementary', source: new URL('../course-source/deutschkurs-a2.html', import.meta.url), base: '/a2', page: 'a2.html', sampleIds: [] },
 };
 export const courseOf = (level) => (Object.hasOwn(COURSES, level) ? COURSES[level] : COURSES.a1);
@@ -90,11 +90,11 @@ html.dk-pending .dk-loading{visibility:visible;display:flex;position:fixed;inset
   setTimeout(function () { var s = document.getElementById('dkLoadingSlow'); if (s) s.hidden = false; }, 10000);
   setTimeout(function () { root.classList.remove('dk-pending'); }, 30000);
 })();
-/* Course level: a1 (/course) or a2 (/a2). The bridge picks the course, its saves and its address by it. */
+/* Course level: a1 (/a1) or a2 (/a2). The bridge picks the course, its saves and its address by it. */
 window.__dkLevel = '${course.level}';
 window.__dkBase = '${course.base}';
-/* Clean addresses: /course is the lesson; /course/plan, /course/grammar, /course/progress and
-   /course/how are the other tabs. Old links (/course.html#progress) still work and are tidied up. */
+/* Clean addresses: /a1 is the lesson; /a1/plan, /a1/grammar, /a1/progress and /a1/how are the
+   other tabs (same for /a2). Old links (/course, /course/plan, /course.html#progress) are redirected. */
 window.__dkViews = ['lesson', 'plan', 'grammar', 'progress', 'how'];
 window.__dkInitialView = function () {
   var p = location.pathname.split('/'), h = (location.hash || '').slice(1);
@@ -127,7 +127,7 @@ const BOOT = 'Store.connect();\nAI.init();\n})();';
 //   - Lessons are drawn when they are opened, not all 125 at start-up and after every sync (that
 //     took 0.4 s on a fast computer and 2–3 s on a slow one, and the page ignored clicks meanwhile).
 //     Each lesson's prepare() still runs for all lessons, because the mistake statistics read it.
-//   - Tabs live at /course/plan etc. instead of #plan (see __dkViewUrl in HEAD_INJECT).
+//   - Tabs live at /a1/plan etc. instead of #plan (see __dkViewUrl in HEAD_INJECT).
 const SCRIPT_PATCHES = [
   ['function renderLesson(ls){\n  if (ls.prepare) { ls.prepare();',
     'function renderLesson(ls){\n  if (ls.root && ls.root.hidden) { if (ls.prepare) ls.prepare(); ls.__dkStale = true; return; }\n  ls.__dkStale = false;\n  if (ls.prepare) { ls.prepare();',
@@ -252,7 +252,7 @@ export function applyAudioHooks(html, warnings = []) {
 
 /**
  * Course plan: the level cards (A1, A2, B1 …) look like buttons, so the levels that are on the
- * website become links to their own course plan (/course/plan, /a2/plan). The current level stays
+ * website become links to their own course plan (/a1/plan, /a2/plan). The current level stays
  * a plain card marked "you are here"; levels that aren't on the website yet stay plain cards.
  */
 const LVL_CARD = /<div class="lvl( here)?"><b>(A1|A2|B1|B2|C1)<\/b><span>([^<]*)<\/span><\/div>/g;

@@ -58,7 +58,7 @@ async function init() {
   if (!firebaseReady) {
     $('authLoading').hidden = true; $('authBox').hidden = false;
     $('configMsg').hidden = false;
-    $('configMsg').innerHTML = `Firebase isn’t configured yet (missing ${missingConfig.join(', ')}). Follow docs/SETUP.md, or <a href="/course">open the course without an account</a>.`;
+    $('configMsg').innerHTML = `Firebase isn’t configured yet (missing ${missingConfig.join(', ')}). Follow docs/SETUP.md, or <a href="/a1">open the course without an account</a>.`;
     busy(true);
     return;
   }

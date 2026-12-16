@@ -20,7 +20,7 @@ import { COURSE_SOURCE_URL, COURSES, DEMO_LESSON_IDS, splitCourse, fullPayload, 
 import { buildDemoScript, extractCourseMap } from './course-demo.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = join(root, 'course.html');
+const OUT = join(root, 'a1.html');
 const ASSET_DIR = join(root, 'public', 'course-assets');
 const GEN_DIR = join(root, 'src', 'generated');
 
@@ -53,7 +53,7 @@ writeFileSync(OUT, html);
 
 const full = fullPayload(parts);
 const mb = (n) => (n / 1048576).toFixed(2) + ' MB';
-console.log(`[build-course] course.html ${(html.length / 1024).toFixed(0)} KB · demo ${demoName} ${mb(demo.code.length)} `
+console.log(`[build-course] a1.html ${(html.length / 1024).toFixed(0)} KB · demo ${demoName} ${mb(demo.code.length)} `
   + `(${DEMO_LESSON_IDS.length} sample lessons, ${demo.stubs.length} locked stubs) · course map ${map.lessons.length} lessons · `
   + `full course ${mb(full.length)} served by /api/course-app only`);
 

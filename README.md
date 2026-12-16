@@ -17,7 +17,7 @@ Your A1 German course ("Anagh's Deutschkurs") as a personal website:
 | `/` | Sign-in and sign-up (with the access notice) |
 | `/overview` | Public course overview: roadmap, structure, method, free lessons |
 | `/dashboard` | Your dashboard (shows "waiting for approval" until you approve the account) |
-| `/course` | The course: full for approved accounts, the free sample lessons for everyone else. Its tabs are `/course/plan`, `/course/grammar`, `/course/progress` and `/course/how`; `?lesson=A1-W2-L7` opens a lesson |
+| `/a1` | The course: full for approved accounts, the free sample lessons for everyone else. Its tabs are `/a1/plan`, `/a1/grammar`, `/a1/progress` and `/a1/how`; `?lesson=A1-W2-L7` opens a lesson |
 | `/api/course-app` | Serverless function: sends the full course to approved accounts only |
 
 ## Quick start
@@ -51,7 +51,7 @@ Then follow:
 │   └── deutschkurs.html       The course (edit it here; see docs/ARCHITECTURE.md)
 ├── course-audio/              Natural German voice: clips/ (MP3), phrases.json, public-ids.json (docs/AUDIO.md)
 ├── scripts/
-│   ├── build-course.mjs       Builds course.html, the demo and the course map from it
+│   ├── build-course.mjs       Builds a1.html, the demo and the course map from it
 │   ├── course-lib.mjs         Splits the course into page, full script and lesson sections (build + API)
 │   ├── course-demo.mjs        Cuts the course script down to the sample lessons
 │   └── audio/                 Finds every spoken phrase, makes the clips (Piper), checks them (Whisper)
@@ -95,7 +95,7 @@ Then follow:
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Local dev server |
-| `npm run build` | Builds `course.html`, then the site into `dist/` |
+| `npm run build` | Builds `a1.html`, then the site into `dist/` |
 | `npm run preview` | Serves the production build locally |
 | `npm run emulators` | Local Firebase (auth + Firestore) for testing, needs Java |
 | `npm run test:rules` | Runs the security-rules tests against the emulator |
