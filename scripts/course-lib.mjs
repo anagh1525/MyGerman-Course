@@ -14,6 +14,18 @@ export const COURSE_SOURCE_URL = new URL('../course-source/deutschkurs.html', im
 /** Public sample lessons. They must be the first lessons of the course, in order. */
 export const DEMO_LESSON_IDS = ['A1-W1-L1', 'A1-W1-L2', 'A1-W1-L3'];
 
+/**
+ * The course levels. Each is its own untouched export in course-source/ with its own page and
+ * address. A1 has the public demo; A2 is for approved accounts only (no sample lessons).
+ * A2 saves under its own local key and in its own Firestore documents (see src/firebase/progress.js),
+ * so the two levels never overwrite each other's progress.
+ */
+export const COURSES = {
+  a1: { level: 'a1', label: 'A1', source: COURSE_SOURCE_URL, base: '/course', page: 'course.html', sampleIds: DEMO_LESSON_IDS },
+  a2: { level: 'a2', label: 'A2', source: new URL('../course-source/deutschkurs-a2.html', import.meta.url), base: '/a2', page: 'a2.html', sampleIds: [] },
+};
+export const courseOf = (level) => (Object.hasOwn(COURSES, level) ? COURSES[level] : COURSES.a1);
+
 export const sha = (s, n = 10) => createHash('sha256').update(s).digest('hex').slice(0, n);
 
 class MarkerError extends Error {}
@@ -29,7 +41,7 @@ function replaceOnce(haystack, marker, replacement, label, { last = false } = {}
 }
 
 // Head: bridge stub (must run before the course script), icon, module entry.
-const HEAD_INJECT = `<head>
+const headInject = (course) => `<head>
 <!-- deutschkurs-web: injected by scripts/build-course.mjs -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#2340B8">
@@ -48,6 +60,8 @@ html.dk-pending .dk-loading{visibility:visible;display:flex;position:fixed;inset
 .dk-acct .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:7px}
 .dk-acct a,.dk-acct button{color:var(--blue-ink,#1C3396);text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:4px 2px}
 .dk-acct a:hover,.dk-acct button:hover{text-decoration:underline}
+.dk-acct .dk-levels{display:inline-flex;gap:4px}
+.dk-acct .dk-levels a[aria-current="page"]{text-decoration:underline}
 .dk-acct .who{margin-left:auto;color:var(--muted,#566079);font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}
 .dk-acct .sync{color:var(--muted,#566079);font-weight:400}
 .dk-banner{background:var(--amber-soft,#FFF1D6);color:var(--ink,#172033);border-bottom:1px solid var(--line,#DCE2EE);font:400 14px/1.4 var(--body,system-ui,sans-serif)}
@@ -76,22 +90,25 @@ html.dk-pending .dk-loading{visibility:visible;display:flex;position:fixed;inset
   setTimeout(function () { var s = document.getElementById('dkLoadingSlow'); if (s) s.hidden = false; }, 10000);
   setTimeout(function () { root.classList.remove('dk-pending'); }, 30000);
 })();
+/* Course level: a1 (/course) or a2 (/a2). The bridge picks the course, its saves and its address by it. */
+window.__dkLevel = '${course.level}';
+window.__dkBase = '${course.base}';
 /* Clean addresses: /course is the lesson; /course/plan, /course/grammar, /course/progress and
    /course/how are the other tabs. Old links (/course.html#progress) still work and are tidied up. */
 window.__dkViews = ['lesson', 'plan', 'grammar', 'progress', 'how'];
 window.__dkInitialView = function () {
   var p = location.pathname.split('/'), h = (location.hash || '').slice(1);
-  if (p[1] === 'course' && window.__dkViews.indexOf(p[2]) > 0) return p[2];
+  if ('/' + p[1] === window.__dkBase && window.__dkViews.indexOf(p[2]) > 0) return p[2];
   return window.__dkViews.indexOf(h) >= 0 ? h : 'lesson';
 };
 window.__dkViewUrl = function (v) {
-  return '/course' + (v && v !== 'lesson' ? '/' + v : '') + location.search;
+  return window.__dkBase + (v && v !== 'lesson' ? '/' + v : '') + location.search;
 };
 </script>
 <script type="module" src="/src/pages/course-bridge.js"></script>`;
 
-const BAR = `<div class="dk-loading" id="dkLoading" role="status" aria-live="polite"><div class="spin" aria-hidden="true"></div><div id="dkLoadingText">Loading your course…</div><div class="slow" id="dkLoadingSlow" hidden>This is taking longer than usual (slow connection?). It will open by itself, or you can <a href="">reload</a>.</div></div>
-<div class="dk-acct" id="dkAcct"><div class="in gut"><a href="/dashboard" id="dkHome">&larr; My dashboard</a><a href="/overview">Course overview</a><span class="sync" id="dkSync"></span><span class="who" id="dkWho"></span><button type="button" id="dkSignOut">Sign out</button></div></div>
+const bar = (course) => `<div class="dk-loading" id="dkLoading" role="status" aria-live="polite"><div class="spin" aria-hidden="true"></div><div id="dkLoadingText">Loading your course…</div><div class="slow" id="dkLoadingSlow" hidden>This is taking longer than usual (slow connection?). It will open by itself, or you can <a href="">reload</a>.</div></div>
+<div class="dk-acct" id="dkAcct"><div class="in gut"><a href="/dashboard" id="dkHome">&larr; My dashboard</a><a href="/overview">Course overview</a><span class="dk-levels" aria-label="Course level">${Object.values(COURSES).map((c) => `<a href="${c.base}"${c.level === course.level ? ' aria-current="page"' : ''}>${c.label}</a>`).join('')}</span><span class="sync" id="dkSync"></span><span class="who" id="dkWho"></span><button type="button" id="dkSignOut">Sign out</button></div></div>
 <div class="dk-banner" id="dkBanner" hidden><div class="in gut" id="dkBannerText"></div></div>
 <header class="band">`;
 
@@ -236,10 +253,11 @@ const VIEW_LESSON_END = '\n</section>\n\n<!-- ============================== PLA
  *   lockedHtml  the static lesson sections that aren't samples (they go back in for full access);
  *   warnings    label changes that didn't apply.
  */
-export function splitCourse(html, sampleIds = DEMO_LESSON_IDS) {
+export function splitCourse(html, sampleIds = DEMO_LESSON_IDS, level = 'a1') {
   const warnings = [];
-  html = replaceOnce(html, '<head>', HEAD_INJECT, '<head>');
-  html = replaceOnce(html, '<header class="band">', BAR, 'course header');
+  const course = courseOf(level);
+  html = replaceOnce(html, '<head>', headInject(course), '<head>');
+  html = replaceOnce(html, '<header class="band">', bar(course), 'course header');
   html = replaceOnce(html, BOOT, HOOK, 'course boot', { last: true });
   html = applyAudioHooks(html, warnings);
   for (const [from, to, label] of SCRIPT_PATCHES) {
@@ -292,12 +310,13 @@ export function fullPayload(parts) {
   return insert + parts.script;
 }
 
-let cached = null;
-/** Full payload for the API, built once per server instance from the course source. */
-export function loadFullPayload() {
-  if (!cached) {
-    const body = fullPayload(splitCourse(readFileSync(COURSE_SOURCE_URL, 'utf8')));
-    cached = { body, etag: `"${sha(body, 20)}"` };
+const cached = {};
+/** Full payload of one level for the API, built once per server instance from the course source. */
+export function loadFullPayload(level = 'a1') {
+  const course = courseOf(level);
+  if (!cached[course.level]) {
+    const body = fullPayload(splitCourse(readFileSync(course.source, 'utf8'), course.sampleIds, course.level));
+    cached[course.level] = { body, etag: `"${sha(body, 20)}"` };
   }
-  return cached;
+  return cached[course.level];
 }

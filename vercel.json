@@ -10,6 +10,10 @@
       "destination": "/course"
     },
     {
+      "source": "/a2/:view(plan|grammar|progress|how)",
+      "destination": "/a2"
+    },
+    {
       "source": "/__/auth/:path*",
       "destination": "https://mygerman-course.firebaseapp.com/__/auth/:path*"
     }

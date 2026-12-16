@@ -1,4 +1,5 @@
 // GET /api/course-app — the full course, for approved accounts only.
+// GET /api/course-app?level=a2 — the same for the A2 course (same access check).
 //
 // Request:  Authorization: Bearer <Firebase ID token>   (sent by src/pages/course-bridge.js)
 // 200       the full course script (every lesson, revision and exam)
@@ -9,7 +10,7 @@
 // The access check runs on every request (see _lib/access.js), so the browser cache can never
 // bypass it: the response is "private, no-cache", which makes the browser ask again each time.
 import { checkAccess, AccessError } from './_lib/access.js';
-import { loadFullPayload } from '../scripts/course-lib.mjs';
+import { COURSES, loadFullPayload } from '../scripts/course-lib.mjs';
 
 function send(res, status, body, headers = {}) {
   res.statusCode = status;
@@ -35,7 +36,9 @@ export default async function handler(req, res) {
   }
   if (!access.full) return json(res, 403, { error: 'no_full_access', access: access.disabled ? 'disabled' : 'pending' });
 
-  const { body, etag } = loadFullPayload();
+  const level = new URL(req.url || '/', 'http://x').searchParams.get('level') || 'a1';
+  if (!Object.hasOwn(COURSES, level)) return json(res, 404, { error: 'no_such_level' });
+  const { body, etag } = loadFullPayload(level);
   const headers = {
     'Content-Type': 'text/javascript; charset=utf-8',
     'Cache-Control': 'private, no-cache',

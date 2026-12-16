@@ -1,4 +1,5 @@
-// Course content audit: checks that every exercise in course-source/deutschkurs.html is
+// Course content audit: checks that every exercise in course-source/deutschkurs.html (A1) or
+// course-source/deutschkurs-a2.html (A2, `npm run audit:course -- a2`) is
 // self-consistent and that every lesson part renders. Run it after each course update:
 //
 //   npm i --no-save playwright && npx playwright install chromium   (once)
@@ -22,7 +23,10 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-let html = readFileSync(join(root, 'course-source', 'deutschkurs.html'), 'utf8');
+// `npm run audit:course` checks A1; `npm run audit:course -- a2` checks the A2 course.
+const LEVEL = process.argv[2] === 'a2' ? 'a2' : 'a1';
+let html = readFileSync(join(root, 'course-source', LEVEL === 'a2' ? 'deutschkurs-a2.html' : 'deutschkurs.html'), 'utf8');
+console.log(`Auditing the ${LEVEL.toUpperCase()} course.`);
 const BOOT = 'Store.connect();\nAI.init();\n})();';
 const at = html.lastIndexOf(BOOT);
 if (at < 0) { console.error('Course boot marker not found.'); process.exit(1); }
@@ -118,7 +122,7 @@ const data = await page.evaluate(() => {
       const sh = sec.querySelector(`.sheet[data-part="${n}"]`);
       const m = sh && sh.innerText.match(BAD);
       if (m) add(`${ls.id} part ${n}`, `text shows "${m[0].replace(/\n/g, ' ')}"`);
-      if (sh) sh.querySelectorAll('[data-h]').forEach((h) => { if (!h.innerHTML.trim() && !STATUS.includes(h.dataset.h)) add(`${ls.id} part ${n}`, `empty block ${h.dataset.h}`); });
+      if (sh) sh.querySelectorAll('[data-h]').forEach((h) => { if (!h.innerHTML.trim() && !STATUS.includes(h.dataset.h) && !(h.dataset.h === 'prevresult' && !ls.prev)) add(`${ls.id} part ${n}`, `empty block ${h.dataset.h}`); });
     }
   }
   for (const v of ['plan', 'grammar', 'progress', 'how']) {

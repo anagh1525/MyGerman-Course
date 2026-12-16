@@ -16,7 +16,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { COURSE_SOURCE_URL, DEMO_LESSON_IDS, splitCourse, fullPayload, sha } from './course-lib.mjs';
+import { COURSE_SOURCE_URL, COURSES, DEMO_LESSON_IDS, splitCourse, fullPayload, sha } from './course-lib.mjs';
 import { buildDemoScript, extractCourseMap } from './course-demo.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -56,6 +56,24 @@ const mb = (n) => (n / 1048576).toFixed(2) + ' MB';
 console.log(`[build-course] course.html ${(html.length / 1024).toFixed(0)} KB · demo ${demoName} ${mb(demo.code.length)} `
   + `(${DEMO_LESSON_IDS.length} sample lessons, ${demo.stubs.length} locked stubs) · course map ${map.lessons.length} lessons · `
   + `full course ${mb(full.length)} served by /api/course-app only`);
+
+// A2: same engine and page, its own export (course-source/deutschkurs-a2.html) and address (/a2).
+// No public demo: the whole course comes from /api/course-app?level=a2 for approved accounts.
+const A2 = COURSES.a2;
+let partsA2;
+try {
+  partsA2 = splitCourse(readFileSync(A2.source, 'utf8'), A2.sampleIds, 'a2');
+} catch (e) {
+  console.error('\n[A2] ' + e.message + '\n');
+  process.exit(1);
+}
+// The A1 "Start A2" labels don't exist in the A2 export; only report the others.
+partsA2.warnings.filter((w) => !/Start A2/.test(w)).forEach((w) => console.warn('[build-course] A2: ' + w));
+const htmlA2 = applyTheme(partsA2.page.replace('<!--SCRIPT_SLOT-->', '<script>window.__dkDemoSrc = null;</script>'));
+writeFileSync(join(root, A2.page), htmlA2);
+const fullA2 = fullPayload(partsA2);
+if (fullA2.length > 4 * 1048576) console.warn(`[build-course] A2: full course is ${mb(fullA2.length)}; Vercel functions can send at most 4.5 MB`);
+console.log(`[build-course] ${A2.page} ${(htmlA2.length / 1024).toFixed(0)} KB · A2 full course ${mb(fullA2.length)} served by /api/course-app?level=a2 only`);
 
 function strip(s) {
   return s.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
