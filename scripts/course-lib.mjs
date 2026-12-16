@@ -286,6 +286,9 @@ export function splitCourse(html, sampleIds = DEMO_LESSON_IDS, level = 'a1') {
   const warnings = [];
   const course = courseOf(level);
   html = replaceOnce(html, '<head>', headInject(course), '<head>');
+  // The course export has a bare <html>. Mark the page as English (like the other site pages) so
+  // screen readers use an English voice and browsers don't guess the language from the German examples.
+  html = html.replace(/<html(?![^>]*\blang=)/i, '<html lang="en"');
   html = replaceOnce(html, '<header class="band">', bar(course), 'course header');
   html = replaceOnce(html, BOOT, HOOK, 'course boot', { last: true });
   html = applyAudioHooks(html, warnings);
