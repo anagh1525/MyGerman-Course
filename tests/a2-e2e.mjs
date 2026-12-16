@@ -132,6 +132,10 @@ async function signIn(pg, email, password) {
   await p.waitForURL(/\/a2\/plan$/); await ready(p);
   ok(await p.evaluate(() => !document.getElementById('view-plan').hidden && /A2 · Elementary, week by week/.test(document.getElementById('view-plan').textContent)), 'A2 card in the A1 plan opens the A2 course plan');
   ok(await p.evaluate(() => !document.querySelector('#view-plan a.dk-lvl-link[href*="b1"]')), 'levels not on the website (B1–C1) are not links');
+  ok(await p.evaluate(() => !/done/i.test(document.querySelector('#view-plan a.dk-lvl-link[href="/a1/plan"]').textContent)), 'A2 plan does not call A1 "done" (it can\'t know)');
+  ok(await p.title() === 'Deutschkurs · A2', 'A2 tab title is "Deutschkurs · A2"');
+  await p.goto(BASE + '/a1/plan'); await ready(p);
+  ok(await p.title() === 'Deutschkurs · A1', 'A1 tab title is "Deutschkurs · A1"');
 
   // ---------- A1 still loads only its own progress ----------
   await p.goto(BASE + '/a1'); await ready(p);
