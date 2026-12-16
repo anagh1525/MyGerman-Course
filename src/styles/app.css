@@ -208,6 +208,11 @@ details.wk summary .wkbar span{display:block;height:100%;background:var(--green)
 @media (min-width:640px){.ov-table td:first-child{white-space:nowrap;width:auto}}
 @media (min-width:900px){.ov-wide{grid-column:span 2}}
 
-/* ---------- dashboard: course level switch (A1 / A2), same look as the site navigation */
-.nav.levels{margin:4px 0 10px -12px;justify-content:flex-start}
-.nav.levels a{font-size:16px;min-width:56px;justify-content:center}
+/* ---------- dashboard: course level switch (A1 / A2): a labelled segmented control */
+.levels-switch{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:6px 0 18px}
+.levels-switch .lab{font:500 14px/1.2 var(--body);color:var(--muted)}
+.levels-switch .opts{display:inline-flex;gap:2px;padding:3px;background:var(--sheet);border:1px solid var(--line-strong);border-radius:12px}
+.levels-switch a{display:inline-flex;align-items:baseline;gap:6px;padding:8px 14px;border-radius:9px;color:var(--ink);text-decoration:none;font:500 15px/1.2 var(--body);transition:background-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.levels-switch a b{font:700 15px/1.2 var(--body)}
+.levels-switch a:hover{background:var(--sunk)}
+.levels-switch a[aria-current="page"]{background:var(--blue);color:var(--on-blue)}

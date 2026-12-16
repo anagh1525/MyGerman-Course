@@ -11,7 +11,7 @@ import { ACCESS_NOTICE_HTML, CONSENT_LABEL } from '../lib/consent.js';
 
 const $ = (id) => document.getElementById(id);
 // Course levels: A1 at /course, A2 at /a2. A2's progress summary lives in its own document.
-const LEVELS = { a1: { label: 'A1', base: '/course' }, a2: { label: 'A2', base: '/a2' } };
+const LEVELS = { a1: { label: 'A1', name: 'Beginner', base: '/course' }, a2: { label: 'A2', name: 'Elementary', base: '/a2' } };
 const LEVEL_KEY = 'dk.dashLevel';
 const baseOf = (id) => (String(id).startsWith('A2-') ? LEVELS.a2.base : LEVELS.a1.base);
 const courseLink = (id) => `${baseOf(id)}?lesson=${encodeURIComponent(id)}`;
@@ -93,8 +93,10 @@ function levelShown(a2) {
 }
 
 function levelSwitch(level) {
-  return `<nav class="nav levels" aria-label="Course level">${Object.entries(LEVELS).map(([k, v]) =>
-    `<a href="/dashboard?level=${k}" data-level="${k}"${k === level ? ' aria-current="page"' : ''}>${v.label}</a>`).join('')}</nav>`;
+  // A labelled switch ("Course level: A1 Beginner | A2 Elementary"), so it's clear which course
+  // the dashboard is showing and that the other one is one click away.
+  return `<nav class="levels-switch" aria-labelledby="dashLevelsLab"><span class="lab" id="dashLevelsLab">Course level</span><span class="opts">${Object.entries(LEVELS).map(([k, v]) =>
+    `<a href="/dashboard?level=${k}" data-level="${k}"${k === level ? ' aria-current="page"' : ''}><b>${v.label}</b> ${v.name}</a>`).join('')}</span></nav>`;
 }
 
 function render(user, store, s0, a2) {

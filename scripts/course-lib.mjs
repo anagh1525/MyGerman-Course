@@ -21,8 +21,8 @@ export const DEMO_LESSON_IDS = ['A1-W1-L1', 'A1-W1-L2', 'A1-W1-L3'];
  * so the two levels never overwrite each other's progress.
  */
 export const COURSES = {
-  a1: { level: 'a1', label: 'A1', source: COURSE_SOURCE_URL, base: '/course', page: 'course.html', sampleIds: DEMO_LESSON_IDS },
-  a2: { level: 'a2', label: 'A2', source: new URL('../course-source/deutschkurs-a2.html', import.meta.url), base: '/a2', page: 'a2.html', sampleIds: [] },
+  a1: { level: 'a1', label: 'A1', name: 'Beginner', source: COURSE_SOURCE_URL, base: '/course', page: 'course.html', sampleIds: DEMO_LESSON_IDS },
+  a2: { level: 'a2', label: 'A2', name: 'Elementary', source: new URL('../course-source/deutschkurs-a2.html', import.meta.url), base: '/a2', page: 'a2.html', sampleIds: [] },
 };
 export const courseOf = (level) => (Object.hasOwn(COURSES, level) ? COURSES[level] : COURSES.a1);
 
@@ -107,8 +107,16 @@ window.__dkViewUrl = function (v) {
 </script>
 <script type="module" src="/src/pages/course-bridge.js"></script>`;
 
+/**
+ * The A1 / A2 switch in the account bar: a visible "Course level" label and each level's name, so
+ * it reads as "which course am I in" rather than two bare codes. The current level is marked.
+ */
+const levelSwitch = (course) => `<span class="dk-levels" role="group" aria-labelledby="dkLevelsLab"><span class="dk-levels-lab" id="dkLevelsLab">Course level</span>${Object.values(COURSES).map((c) => (c.level === course.level
+  ? `<a href="${c.base}" aria-current="page" title="You are in ${c.label} ${c.name}">${c.label}<span class="nm"> ${c.name}</span></a>`
+  : `<a href="${c.base}" title="Switch to ${c.label} ${c.name}">${c.label}<span class="nm"> ${c.name}</span></a>`)).join('')}</span>`;
+
 const bar = (course) => `<div class="dk-loading" id="dkLoading" role="status" aria-live="polite"><div class="spin" aria-hidden="true"></div><div id="dkLoadingText">Loading your course…</div><div class="slow" id="dkLoadingSlow" hidden>This is taking longer than usual (slow connection?). It will open by itself, or you can <a href="">reload</a>.</div></div>
-<div class="dk-acct" id="dkAcct"><div class="in gut"><a href="/dashboard" id="dkHome">&larr; My dashboard</a><a href="/overview">Course overview</a><span class="dk-levels" aria-label="Course level">${Object.values(COURSES).map((c) => `<a href="${c.base}"${c.level === course.level ? ' aria-current="page"' : ''}>${c.label}</a>`).join('')}</span><span class="sync" id="dkSync"></span><span class="who" id="dkWho"></span><button type="button" id="dkSignOut">Sign out</button></div></div>
+<div class="dk-acct" id="dkAcct"><div class="in gut"><a href="/dashboard" id="dkHome">&larr; My dashboard</a><a href="/overview">Course overview</a>${levelSwitch(course)}<span class="sync" id="dkSync"></span><span class="who" id="dkWho"></span><button type="button" id="dkSignOut">Sign out</button></div></div>
 <div class="dk-banner" id="dkBanner" hidden><div class="in gut" id="dkBannerText"></div></div>
 <header class="band">`;
 
@@ -242,6 +250,27 @@ export function applyAudioHooks(html, warnings = []) {
   return html;
 }
 
+/**
+ * Course plan: the level cards (A1, A2, B1 …) look like buttons, so the levels that are on the
+ * website become links to their own course plan (/course/plan, /a2/plan). The current level stays
+ * a plain card marked "you are here"; levels that aren't on the website yet stay plain cards.
+ */
+const LVL_CARD = /<div class="lvl( here)?"><b>(A1|A2|B1|B2|C1)<\/b><span>([^<]*)<\/span><\/div>/g;
+function linkLevelCards(page, course, warnings) {
+  const i = page.indexOf('<section class="view" id="view-plan"'), j = i < 0 ? -1 : page.indexOf('</section>', i);
+  if (i < 0 || j < 0) { warnings.push('course plan not found: its level cards stay plain'); return page; }
+  let n = 0;
+  const plan = page.slice(i, j).replace(LVL_CARD, (m, here, code, text) => {
+    const c = Object.values(COURSES).find((x) => x.label === code);
+    if (!c) return m;
+    n++;
+    if (c.level === course.level) return `<div class="lvl here" aria-current="page"><b>${code}</b><span>${text}</span></div>`;
+    return `<a class="lvl dk-lvl-link" href="${c.base}/plan"><b>${code}</b><span>${text}</span><span class="dk-lvl-go">See the ${code} plan &rarr;</span></a>`;
+  });
+  if (!n) warnings.push('course plan level cards not found: they stay plain');
+  return page.slice(0, i) + plan + page.slice(j);
+}
+
 const LESSON_OPEN =/<section class="lesson" data-lesson="([^"]+)" hidden>/g;
 const VIEW_LESSON_END = '\n</section>\n\n<!-- ============================== PLAN';
 
@@ -299,6 +328,7 @@ export function splitCourse(html, sampleIds = DEMO_LESSON_IDS, level = 'a1') {
     lockedHtml = page.slice(locked[0].start, end);
     page = page.slice(0, locked[0].start) + page.slice(end);
   }
+  page = linkLevelCards(page, course, warnings);
   return { page, script, lockedHtml, warnings };
 }
 
