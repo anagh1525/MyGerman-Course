@@ -67,6 +67,20 @@ try {
   console.error('\n[A2] ' + e.message + '\n');
   process.exit(1);
 }
+// The Grammar tab is the same on every level: the shared glossary and track blocks must match word for word.
+// Edit them in one level's artifact and copy the block into every other level's artifact (see docs/MAINTENANCE.md).
+{
+  const block = (src, start, end) => { const i = src.indexOf(start), j = src.indexOf(end, i); return i < 0 || j < 0 ? null : src.slice(i, j); };
+  const SHARED = [['/* ===== SHARED GRAMMAR GLOSSARY', '/* ===== END SHARED GRAMMAR GLOSSARY ===== */'], ['/* ===== SHARED GRAMMAR TRACK', '\n];\n']];
+  for (const [start, end] of SHARED) {
+    const a = block(parts.script, start, end), b = block(partsA2.script, start, end);
+    if (!a || !b || a !== b) {
+      console.error(`\n[build-course] The block starting "${start}" is ${!a || !b ? 'missing from' : 'different in'} the A1 and A2 course files. `
+        + 'The Grammar tab must be identical on every level: copy the block from the newer course into the other one.\n');
+      process.exit(1);
+    }
+  }
+}
 // The A1 "Start A2" labels don't exist in the A2 export; only report the others.
 partsA2.warnings.filter((w) => !/Start A2/.test(w)).forEach((w) => console.warn('[build-course] A2: ' + w));
 const htmlA2 = applyTheme(partsA2.page.replace('<!--SCRIPT_SLOT-->', '<script>window.__dkDemoSrc = null;</script>'));

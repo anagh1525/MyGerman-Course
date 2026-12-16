@@ -47,3 +47,12 @@ Approve, disable and revoke accounts in the Firebase Console: see [ACCESS.md](AC
 `course-source/deutschkurs.html` is the course. You can edit it directly with any text editor, or replace it with a new version made anywhere (including with Claude, if you like). Then follow ARCHITECTURE.md, "Updating the course": run `npm run audit:course`, make audio clips for new phrases ([AUDIO.md](AUDIO.md)), build, commit and push. Progress is keyed by lesson ids such as `A1-W2-L7`, so keep the ids of existing lessons unchanged.
 
 Making new audio clips uses the free Piper voice `de_DE-thorsten-medium`, which `scripts/audio/generate.py` downloads from Hugging Face. Phrases without a clip use the browser voice until then.
+
+### The Grammar tab is shared by every level
+
+The Grammar tab (glossary and course track) is the same on every course level, so learners see one reference from A1 to B2 with a level tag on each topic. In each course file it is two marked blocks of code:
+
+- `/* ===== SHARED GRAMMAR GLOSSARY … */` to `/* ===== END SHARED GRAMMAR GLOSSARY ===== */` (the glossary entries, each with `cat`, `title`, `level` and `body`);
+- `/* ===== SHARED GRAMMAR TRACK … */` (the course track; each item's `when` starts with its level, such as `A2 · Week 10`).
+
+To change grammar, edit the block in one course file and copy the whole block, unchanged, into every other level's file (A1: `course-source/deutschkurs.html`, A2: `course-source/deutschkurs-a2.html`, and the matching Claude artifacts). `npm run course` (and so every build) stops with an error if the blocks differ between levels. The topics were checked against the Goethe A2 exam documents and word list, Schritte plus Neu 1–6, Menschen A2, Netzwerk A2, the DVV and telc grammar lists and Goethe's B2 online course (December 2026).

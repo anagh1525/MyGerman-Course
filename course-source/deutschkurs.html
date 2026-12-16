@@ -2178,7 +2178,7 @@ button.dot{appearance:none;font:700 12.5px/1 var(--display);padding:0}
 <section class="view" id="view-grammar" hidden>
   <p class="eyebrow">Grammar track</p>
   <h1>Grammar, step by step</h1>
-  <p class="lede">Every lesson now has a Grammar Lab. This is the whole grammar course from A1 to B2, in the order we'll cover it: nouns and articles, pronouns, cases, verbs and tenses, prepositions, adjectives, numbers and sentence structure. Each topic is taught when you can use it in real situations, then practised again in later lessons.</p>
+  <p class="lede">Every lesson has a Grammar Lab. This page is the same on every level: the glossary and the course track cover all the grammar from A1 to B2, each topic with its level. Topics from the level you are on show your progress; the others show their level, so you can look back or read ahead.</p>
   <div class="row" style="margin-top:14px"><a class="btn" href="#glossary" data-jump="glossarySec">Grammar glossary</a><a class="btn" href="#track" data-jump="trackSec">Course track</a><a class="btn" href="#reference" data-jump="refSec">Reference tables</a></div>
   <h2 class="sec" id="glossarySec">Grammar glossary</h2>
   <p class="muted">Everything from A1 to B2 in one place: rules, tables and examples with audio. Search for a word (dative, ihm, halb, Perfekt) or pick a topic. Topics we haven't reached yet are here too, so you can read ahead.</p>
@@ -2947,15 +2947,21 @@ const L3 = {
 };
 
 /* ================= grammar track (syllabus) ================= */
+/* ===== SHARED GRAMMAR TRACK: identical in every level's course file. Items of the open level show
+   the learner's status; items of other levels show their level. Keep "when" starting with the level. ===== */
 const GTRACK = [
   {cat:'Nouns, articles and gender', items:[
     {t:'Learn every noun with der, die or das', when:'A1 · Week 1, Lesson 3 (habit starts)', lesson:'A1-W1-L3'},
     {t:'Countries with an article: aus der Türkei, aus den USA', when:'A1 · Week 3, Lesson 11', lesson:'A1-W3-L11'},
     {t:'Jobs: -in for women, no article (Ich bin Student)', when:'A1 · Week 3, Lesson 12', lesson:'A1-W3-L12'},
     {t:'Gender clues: -ung, -heit → die · -chen → das', when:'A1 · Week 5, Lesson 23', lesson:'A1-W5-L23'},
-    {t:'ein / eine and kein / keine', when:'A1 · Week 5, Lessons 22 and 24', lesson:'A1-W5-L24'}, {t:'dieser, diese, dieses · welcher?', when:'A1 · Week 16, Lesson 77', lesson:'A1-W16-L77'},
+    {t:'ein / eine and kein / keine', when:'A1 · Week 5, Lessons 22 and 24', lesson:'A1-W5-L24'},
+    {t:'dieser, diese, dieses · welcher?', when:'A1 · Week 16, Lesson 77', lesson:'A1-W16-L77'},
     {t:'Plurals: die Bücher, die Lampen, die Handys', when:'A1 · Week 6, Lesson 27', lesson:'A1-W6-L27'},
     {t:'Compound nouns: der Kühlschrank (the last word decides)', when:'A1 · Week 5, Lesson 23', lesson:'A1-W5-L23'},
+    {t:'Names with -s: Annas Bruder, Jonas’ Laptop', when:'A2 · Week 1, Lesson 4', lesson:'A2-W1-L4'},
+    {t:'Word building: die Bestellung, unbekannt', when:'A2 · Week 10'},
+    {t:'Word building: -heit, -keit, -bar, -los, compounds', when:'A2 · Week 20'},
     {t:'n-nouns: der Kollege → den Kollegen', when:'B1'}]},
   {cat:'Pronouns', items:[
     {t:'Personal pronouns: ich, du, er, sie, es, wir, ihr, sie, Sie', when:'A1 · Week 1, Lesson 3', lesson:'A1-W1-L3'},
@@ -2965,13 +2971,24 @@ const GTRACK = [
     {t:'Possessives: sein, ihr, unser, euer', when:'A1 · Week 6, Lesson 28', lesson:'A1-W6-L28'},
     {t:'er, sie, es for things (der Tisch → er)', when:'A1 · Week 5, Lesson 25', lesson:'A1-W5-L25'},
     {t:'Object pronouns: mich, dich, ihn · mir, dir, ihm', when:'A1 · Week 13, Lessons 63–64; Week 16, Lesson 79', lesson:'A1-W13-L64'},
-    {t:'Reflexive pronouns: mich, sich', when:'A2'},
-    {t:'Relative pronouns: der, die, das as "who / which"', when:'B1'}]},
+    {t:'man + modal verbs: Hier darf man nicht parken.', when:'A2 · Week 2, Lesson 9', lesson:'A2-W2-L9'},
+    {t:'einer, eins, eine, welche, keiner', when:'A2 · Week 3, Lesson 11', lesson:'A2-W3-L11'},
+    {t:'welcher? and dieser', when:'A2 · Week 4, Lesson 18', lesson:'A2-W4-L18'},
+    {t:'Was für ein …?', when:'A2 · Week 4, Lesson 19', lesson:'A2-W4-L19'},
+    {t:'Reflexive pronouns: sich treffen, sich anmelden', when:'A2 · Week 7'},
+    {t:'jemand, niemand, etwas, nichts, alles', when:'A2 · Week 9'},
+    {t:'Demonstrative pronouns: Den nehme ich.', when:'A2 · Week 20'},
+    {t:'Relative pronouns in the dative and with prepositions: mit der', when:'B1'},
+    {t:'irgendwo, irgendwann, irgendwer', when:'B1'},
+    {t:'Relative clauses with was and wo; wer = whoever', when:'B1–B2'}]},
   {cat:'Cases', items:[
     {t:'Nominative: the subject', when:'A1 · Week 5, Lesson 25', lesson:'A1-W5-L25'},
     {t:'Accusative: den, einen, keinen', when:'A1 · Week 7, Lesson 31', lesson:'A1-W7-L31'},
     {t:'Accusative: meinen, seinen · wen?', when:'A1 · Week 7, Lesson 34', lesson:'A1-W7-L34'},
     {t:'Dative: dem, der, einem', when:'A1 · Week 13, Lessons 62 and 65; Week 14, Lesson 70', lesson:'A1-W13-L62'},
+    {t:'von + dative: die Kinder von meiner Schwester', when:'A2 · Week 1, Lesson 4', lesson:'A2-W1-L4'},
+    {t:'Verbs with the dative: passen, gefallen, stehen, gehören', when:'A2 · Week 3, Lesson 14', lesson:'A2-W3-L14'},
+    {t:'Dative and accusative objects: Ich schenke es ihm.', when:'A2 · Week 9'},
     {t:'Genitive: des, der', when:'B1'}]},
   {cat:'Verbs and tenses', items:[
     {t:'Present-tense endings, with heißen', when:'A1 · Week 1, Lesson 3', lesson:'A1-W1-L3'},
@@ -2979,14 +2996,16 @@ const GTRACK = [
     {t:'sein (to be)', when:'A1 · Week 1, Lesson 5', lesson:'A1-W1-L5'},
     {t:'Stem-changing verbs: sprechen → er spricht', when:'A1 · Week 2, Lesson 9', lesson:'A1-W2-L9'},
     {t:'Present tense complete: du arbeitest, du heißt · man spricht', when:'A1 · Week 3, Lesson 13', lesson:'A1-W3-L13'},
-    {t:'gern: Ich koche gern · nicht gern', when:'A1 · Week 4, Lesson 19', lesson:'A1-W4-L19'}, {t:'lieber, am liebsten', when:'A1 · Week 14, Lesson 66', lesson:'A1-W14-L66'},
+    {t:'gern: Ich koche gern · nicht gern', when:'A1 · Week 4, Lesson 19', lesson:'A1-W4-L19'},
+    {t:'lieber, am liebsten', when:'A1 · Week 14, Lesson 66', lesson:'A1-W14-L66'},
     {t:'haben (to have)', when:'A1 · Week 6, Lesson 26', lesson:'A1-W6-L26'},
     {t:'haben + noun: Hunger, Zeit, Lust', when:'A1 · Week 6, Lesson 29', lesson:'A1-W6-L29'},
     {t:'essen, nehmen: du isst, er nimmt', when:'A1 · Week 7, Lesson 32', lesson:'A1-W7-L32'},
     {t:'mögen: Ich mag Nudeln · Ich esse gern scharf', when:'A1 · Week 7, Lesson 35', lesson:'A1-W7-L35'},
     {t:'Yes/no questions: verb first', when:'A1 · Week 2, Lesson 8 (more in Week 4)', lesson:'A1-W2-L8'},
     {t:'möchten: Ich möchte einen Kaffee', when:'A1 · Week 8, Lesson 36', lesson:'A1-W8-L36'},
-    {t:'Ich hätte gern … (polite ordering)', when:'A1 · Week 8, Lesson 37', lesson:'A1-W8-L37'}, {t:'Very polite requests: Könnten Sie …? Könnte ich …?', when:'A1 · Week 16, Lesson 80', lesson:'A1-W16-L80'},
+    {t:'Ich hätte gern … (polite ordering)', when:'A1 · Week 8, Lesson 37', lesson:'A1-W8-L37'},
+    {t:'Very polite requests: Könnten Sie …? Könnte ich …?', when:'A1 · Week 16, Lesson 80', lesson:'A1-W16-L80'},
     {t:'Second verb at the end: Wir möchten bestellen', when:'A1 · Week 8, Lesson 38', lesson:'A1-W8-L38'},
     {t:'können: Kann ich mit Karte zahlen?', when:'A1 · Week 8, Lesson 39', lesson:'A1-W8-L39'},
     {t:'More modal verbs: müssen, wollen, dürfen, sollen', when:'A1 · Week 12, Lessons 56–57; Week 14, Lesson 67; Week 15, Lesson 73', lesson:'A1-W12-L56'},
@@ -2998,10 +3017,26 @@ const GTRACK = [
     {t:'Präteritum: war, hatte, konnte', when:'A1 · Week 17, Lesson 84 (war, hatte) → A2', lesson:'A1-W17-L84'},
     {t:'doch: yes to a negative question', when:'A1 · Week 17, Lesson 86', lesson:'A1-W17-L86'},
     {t:'kennen or wissen', when:'A1 · Week 17, Lesson 86', lesson:'A1-W17-L86'},
-    {t:'Future with werden; würde gern', when:'A2'},
-    {t:'Konjunktiv II: hätte, wäre, könnte', when:'B1'},
-    {t:'Passive voice', when:'B1–B2'},
-    {t:'Reported speech (Konjunktiv I)', when:'B2'}]},
+    {t:'Perfekt of separable verbs; haben or sein', when:'A2 · Week 1, Lesson 1', lesson:'A2-W1-L1'},
+    {t:'Perfekt without ge-: besucht, verstanden', when:'A2 · Week 1, Lesson 2', lesson:'A2-W1-L2'},
+    {t:'Perfekt of -ieren verbs: studiert, passiert', when:'A2 · Week 1, Lesson 3', lesson:'A2-W1-L3'},
+    {t:'stellen / stehen, legen / liegen, hängen', when:'A2 · Week 2, Lesson 8', lesson:'A2-W2-L8'},
+    {t:'The imperative for instructions', when:'A2 · Week 2, Lesson 10', lesson:'A2-W2-L10'},
+    {t:'sollte for advice: Du solltest mehr schlafen.', when:'A2 · Week 5, Lesson 23', lesson:'A2-W5-L23'},
+    {t:'Past of modal verbs: musste, konnte, wollte', when:'A2 · Week 6'},
+    {t:'Reflexive verbs and verbs with prepositions', when:'A2 · Weeks 7 and 16'},
+    {t:'Passive present: Die Datei wird gespeichert.', when:'A2 · Week 10'},
+    {t:'werden as a full verb: Er wird Arzt.', when:'A2 · Week 10'},
+    {t:'würde, hätte, wäre, könnte', when:'A2 · Week 11'},
+    {t:'lassen: Ich lasse mein Fahrrad reparieren.', when:'A2 · Week 14'},
+    {t:'Präteritum for reading and writing', when:'A2 · Week 19'},
+    {t:'Future with werden', when:'B1'},
+    {t:'Plusquamperfekt: hatte gemacht', when:'B1'},
+    {t:'Konjunktiv II past: hätte gemacht, wäre gekommen', when:'B1'},
+    {t:'Passive in the past and with modal verbs', when:'B1–B2'},
+    {t:'Reported speech (Konjunktiv I)', when:'B2'},
+    {t:'Passive alternatives: lässt sich, ist zu machen, -bar', when:'B2'},
+    {t:'Modal verbs for guesses: Er muss krank sein.', when:'B2'}]},
   {cat:'Prepositions', items:[
     {t:'aus and in: Ich komme aus … · Ich wohne in …', when:'A1 · Week 1, Lesson 4', lesson:'A1-W1-L4'},
     {t:'als and bei: Ich arbeite als … bei …', when:'A1 · Week 3, Lesson 12', lesson:'A1-W3-L12'},
@@ -3009,14 +3044,31 @@ const GTRACK = [
     {t:'seit + present tense: Ich lerne seit zwei Wochen Deutsch', when:'A1 · Week 2, Lesson 9 (as a phrase)', lesson:'A1-W2-L9'},
     {t:'Time: um, am, im, von … bis', when:'A1 · Week 9, Lesson 42', lesson:'A1-W9-L42'},
     {t:'Places and directions: in, an, zu, nach', when:'A1 · Week 11, Lessons 52, 54 and 55', lesson:'A1-W11-L52'},
-    {t:'Dative prepositions: mit, bei, von, seit …', when:'A2'},
+    {t:'Dative prepositions: mit, bei, von, seit …', when:'A1 · Week 13, Lesson 65; Week 14, Lesson 70', lesson:'A1-W13-L65'},
     {t:'für and ohne + accusative: für mich, ohne Zwiebeln', when:'A1 · Week 8, Lesson 40', lesson:'A1-W8-L40'},
-    {t:'More accusative prepositions: durch, gegen, um …', when:'A2'},
-    {t:'Two-way prepositions: in, an, auf …', when:'A2'}]},
+    {t:'vor (ago) and seit (for, since)', when:'A2 · Week 1, Lesson 5', lesson:'A2-W1-L5'},
+    {t:'Wo? + dative: auf dem Tisch', when:'A2 · Week 2, Lesson 6', lesson:'A2-W2-L6'},
+    {t:'Wohin? + accusative: auf den Tisch', when:'A2 · Week 2, Lesson 7', lesson:'A2-W2-L7'},
+    {t:'Time prepositions: vor, nach, ab, zwischen, über', when:'A2 · Week 8'},
+    {t:'durch, entlang, gegenüber, an … vorbei', when:'A2 · Week 12'},
+    {t:'Woher? vom Arzt, aus dem Haus', when:'A2 · Week 12'},
+    {t:'am Meer / ans Meer, in den Bergen / in die Berge', when:'A2 · Week 13'},
+    {t:'ohne + accusative', when:'A2 · Week 13'},
+    {t:'Genitive prepositions: wegen, trotz, während, innerhalb', when:'B1'}]},
   {cat:'Adjectives', items:[
     {t:'Adjectives after sein and finden: Ich finde es gut.', when:'A1 · Week 4, Lesson 20', lesson:'A1-W4-L20'},
-    {t:'Comparatives and superlatives', when:'A2'},
-    {t:'Adjective endings: ein guter Kaffee', when:'A2 (intro) → B1'}]},
+    {t:'ein + adjective: ein großer Tisch', when:'A2 · Week 3, Lesson 12', lesson:'A2-W3-L12'},
+    {t:'ein + adjective in the accusative: einen großen Tisch', when:'A2 · Week 3, Lesson 13', lesson:'A2-W3-L13'},
+    {t:'meine, keine + adjective: plural -en', when:'A2 · Week 3, Lesson 15', lesson:'A2-W3-L15'},
+    {t:'der / die / das + adjective', when:'A2 · Week 4, Lesson 16', lesson:'A2-W4-L16'},
+    {t:'den / die / das + adjective (accusative)', when:'A2 · Week 4, Lesson 17', lesson:'A2-W4-L17'},
+    {t:'der or ein: which ending?', when:'A2 · Week 4, Lesson 20', lesson:'A2-W4-L20'},
+    {t:'Comparative and superlative', when:'A2 · Week 11'},
+    {t:'Adjectives without an article', when:'A2 · Week 13'},
+    {t:'Adjective endings in the dative', when:'A2 · Week 15'},
+    {t:'Adjectives as nouns: der Deutsche, etwas Neues', when:'B1'},
+    {t:'Participles as adjectives: das reparierte Auto', when:'B1–B2'},
+    {t:'Adjectives with prepositions: stolz auf', when:'B1–B2'}]},
   {cat:'Numbers', items:[
     {t:'0–20, prices, zwo', when:'A1 · Week 2, Lesson 7', lesson:'A1-W2-L7'},
     {t:'Phone numbers and email addresses', when:'A1 · Week 2, Lesson 8', lesson:'A1-W2-L8'},
@@ -3026,29 +3078,53 @@ const GTRACK = [
     {t:'Quantities: ein Kilo Äpfel · kostet / kosten', when:'A1 · Week 7, Lesson 33', lesson:'A1-W7-L33'},
     {t:'Years and numbers above 1000', when:'A1 · Week 9, Lesson 44', lesson:'A1-W9-L44'},
     {t:'Clock times: halb neun, Viertel vor neun', when:'A1 · Week 9, Lesson 41', lesson:'A1-W9-L41'},
-    {t:'Dates and ordinals: der dritte Mai, am dritten Mai', when:'A1 · Week 9, Lesson 43', lesson:'A1-W9-L43'}]},
+    {t:'Dates and ordinals: der dritte Mai, am dritten Mai', when:'A1 · Week 9, Lesson 43', lesson:'A1-W9-L43'},
+    {t:'Floors: im ersten Stock, im Erdgeschoss', when:'A2 · Week 3, Lesson 15', lesson:'A2-W3-L15'}]},
   {cat:'Sentence structure', items:[
     {t:'Questions: Wo wohnst du? · Wohnst du in Hannover?', when:'A1 · Week 1, Lesson 4', lesson:'A1-W1-L4'},
     {t:'nicht: Ich wohne nicht in Berlin', when:'A1 · Week 2, Lesson 8', lesson:'A1-W2-L8'},
     {t:'Question words: wer, was, wo, woher, wie, wie viel, welche', when:'A1 · Week 2, Lesson 10', lesson:'A1-W2-L10'},
     {t:'Word order: the verb comes second (Heute lerne ich …)', when:'A1 · Week 4, Lesson 18', lesson:'A1-W4-L18'},
     {t:'Time first, verb second; time before place', when:'A1 · Week 9, Lesson 45', lesson:'A1-W9-L45'},
-    {t:'How often and in what order: immer, nie, zuerst, dann', when:'A1 · Week 10, Lesson 49', lesson:'A1-W10-L49'}, {t:'noch, schon, nicht mehr, erst', when:'A1 · Week 15, Lesson 72', lesson:'A1-W15-L72'},
+    {t:'How often and in what order: immer, nie, zuerst, dann', when:'A1 · Week 10, Lesson 49', lesson:'A1-W10-L49'},
+    {t:'noch, schon, nicht mehr, erst', when:'A1 · Week 15, Lesson 72', lesson:'A1-W15-L72'},
     {t:'und, aber, oder, denn', when:'A1 · Week 3, Lesson 15', lesson:'A1-W3-L15'},
-    {t:'weil, dass, wenn: verb to the end', when:'A2'},
-    {t:'Relative clauses', when:'B1'}]}
+    {t:'rein, raus, hoch, runter', when:'A2 · Week 2, Lesson 9', lesson:'A2-W2-L9'},
+    {t:'Suggestions: Wie wäre es mit …? Wir könnten …', when:'A2 · Week 4, Lesson 20', lesson:'A2-W4-L20'},
+    {t:'weil: the verb at the end', when:'A2 · Week 5, Lesson 21', lesson:'A2-W5-L21'},
+    {t:'weil with two verbs: … arbeiten kann', when:'A2 · Week 5, Lesson 22', lesson:'A2-W5-L22'},
+    {t:'deshalb: the verb comes next', when:'A2 · Week 5, Lesson 24', lesson:'A2-W5-L24'},
+    {t:'weil, denn or deshalb?', when:'A2 · Week 5, Lesson 25', lesson:'A2-W5-L25'},
+    {t:'dass-clauses', when:'A2 · Week 6'},
+    {t:'wenn-clauses', when:'A2 · Week 8'},
+    {t:'trotzdem', when:'A2 · Week 11'},
+    {t:'Indirect questions with ob and question words', when:'A2 · Week 14'},
+    {t:'A clause first, then the verb', when:'A2 · Week 17'},
+    {t:'bis and seit(dem) as connectors', when:'A2 · Week 17'},
+    {t:'um … zu and damit', when:'A2 · Week 17'},
+    {t:'Relative clauses (nominative, accusative)', when:'A2 · Week 18'},
+    {t:'als or wenn in the past', when:'A2 · Week 19'},
+    {t:'sondern and all connectors', when:'A2 · Week 20'},
+    {t:'obwohl, bevor, nachdem, während, falls, da', when:'B1'},
+    {t:'Two-part connectors: nicht nur … sondern auch', when:'B1'},
+    {t:'zu + infinitive; ohne … zu, statt … zu', when:'B1'},
+    {t:'indem, so … dass, als ob', when:'B1–B2'},
+    {t:'Noun–verb phrases and formal style', when:'B2'}]}
 ];
 function renderGrammarView(){
   renderGlossary();
+  /* Shared grammar view: the track lists every level; the level you are on shows your progress. */
+  const lvNow = (LESSONS[0] && LESSONS[0].id.slice(0, 2)) || 'A1';
   const all = GTRACK.reduce((a, c) => a + c.items.length, 0);
-  const doneN = GTRACK.reduce((a, c) => a + c.items.filter(i => i.lesson && S(i.lesson).completedAt).length, 0);
-  const nowN = GTRACK.reduce((a, c) => a + c.items.filter(i => i.lesson && !S(i.lesson).completedAt && byId(i.lesson) && unlocked(byId(i.lesson))).length, 0);
-  $('#gramStats').innerHTML = `<div class="tiles" style="margin:18px 0"><div class="stat"><div class="k">Topics in the track</div><div class="v">${all}</div><div class="s">A1 to B2</div></div>
+  const mine = GTRACK.reduce((a, c) => a.concat(c.items.filter(i => i.when.indexOf(lvNow) === 0)), []);
+  const doneN = mine.filter(i => i.lesson && byId(i.lesson) && S(i.lesson).completedAt).length;
+  const nowN = mine.filter(i => i.lesson && byId(i.lesson) && !S(i.lesson).completedAt && unlocked(byId(i.lesson))).length;
+  $('#gramStats').innerHTML = `<div class="tiles" style="margin:18px 0"><div class="stat"><div class="k">${lvNow} topics in the track</div><div class="v">${mine.length}</div><div class="s">of ${all} from A1 to B2</div></div>
     <div class="stat"><div class="k">Covered</div><div class="v">${doneN}</div><div class="s">in completed lessons</div></div>
     <div class="stat"><div class="k">In progress</div><div class="v">${nowN}</div><div class="s">in your current lesson</div></div></div>`;
   $('#gramTrack').innerHTML = `<div class="gtrack">${GTRACK.map(c => `<div class="panel"><h2>${esc(c.cat)}</h2>${c.items.map(i => {
-    const l = i.lesson && byId(i.lesson); const st = l ? S(l.id) : null;
-    const chip = st && st.completedAt ? '<span class="chip ok">Covered</span>' : l && unlocked(l) ? `<span class="chip blue">${LBL(l)}</span>` : '<span class="chip">Planned</span>';
+    const l = i.lesson && byId(i.lesson); const st = l ? S(l.id) : null; const lv = i.when.split(' · ')[0];
+    const chip = st && st.completedAt ? '<span class="chip ok">Covered</span>' : l && unlocked(l) ? `<span class="chip blue">${LBL(l)}</span>` : i.when.indexOf(lvNow) === 0 ? '<span class="chip">Planned</span>' : `<span class="chip">${esc(lv)}</span>`;
     return `<div class="grow"><span class="nocaps" style="min-width:0">${esc(i.t)}<small class="muted" style="display:block;font-size:13px">${esc(i.when)}</small></span>${chip}</div>`; }).join('')}</div>`).join('')}</div>`;
   const l3open = unlocked(L3);
   $('#gramRef').innerHTML = l3open ? `<div class="cols2">
@@ -16460,6 +16536,9 @@ function summaryText(){
 /* ================= grammar glossary ================= */
 const D = s => `<span class="de">${s}</span>`;
 const GT = (head, rows, opts) => `<div class="tablewrap" style="margin:10px 0"><table${opts && opts.cards ? ' class="cards"' : ''}><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${stripTags(head[i])}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+/* ===== SHARED GRAMMAR GLOSSARY: identical in every level's course file (A1, A2, B1 …).
+   One reference for all levels: each entry has a level tag. To change it, edit this block and copy
+   the whole block, unchanged, into every level's file. The website's audit fails if the copies differ. ===== */
 const GL = [
 /* ---------- grammar words ---------- */
 {cat:'terms', title:'Grammar words you will see', level:'A1', body:`
@@ -16484,10 +16563,14 @@ ${GT(['Term','Meaning','Example'],[
 ['Modalverb','can, must, want …',D('können, müssen')],
 ['trennbares Verb','separable verb: the prefix jumps to the end',D('aufstehen → Ich stehe auf.')],
 ['Umlaut','the two dots: ä, ö, ü',D('der Apfel → die Äpfel')],
-['Hauptsatz / Nebensatz','main clause / subordinate clause',D('…, weil ich müde bin.')]
+['Hauptsatz / Nebensatz','main clause / subordinate clause',D('…, weil ich müde bin.')],
+['Konnektor / Konjunktion','linking word',D('und, weil, dass')],
+['Relativsatz','relative clause',D('der Mann, der dort steht')],
+['Passiv','passive: the action, not the doer',D('Das Haus wird gebaut.')],
+['Konjunktiv II','the would-form',D('Ich würde gern kommen.')],
+['Partizip I','-ing form used as an adjective',D('das schlafende Kind')]
 ], {cards:true})}`},
-
-/* ---------- nouns ---------- */
+/* ---------- nouns and articles ---------- */
 {cat:'nouns', title:'Every noun has a gender', level:'A1', body:`
 <p>Every German noun is <b>masculine</b>, <b>feminine</b> or <b>neuter</b>. The gender belongs to the word, not to the thing: ${D('das Mädchen')} (the girl) is neuter. So learn every noun together with its article, like a surname.</p>
 ${GT(['Gender','"the"','"a"','Example'],[
@@ -16504,9 +16587,6 @@ ${GT(['Usually','Endings and groups','Examples'],[
 ['die (fem.)','-ung, -heit, -keit, -schaft, -ion, -tät, -ie, -ik, -ei, most -e nouns',D('die Zeitung, die Freiheit, die Information, die Universität')],
 ['das (neut.)','-chen, -lein (always), -um, -ment, verbs used as nouns',D('das Mädchen, das Zentrum, das Dokument, das Essen')]
 ], {cards:true})}`},
-{cat:'nouns', title:'Compound nouns', level:'A1', body:`
-<p>German joins nouns into one word. The <b>last part</b> decides the gender and the meaning.</p>
-<p>${D('das Haus')} + ${D('die Tür')} = ${D('die Haustür')} (the front door)<br>${D('der Bahnhof')} + ${D('das Café')} = ${D('das Bahnhofscafé')}<br>${D('die Arbeit')} + ${D('der Platz')} = ${D('der Arbeitsplatz')} (workplace). A linking -s- is common after -ung, -heit, -keit, -tion and some other words.</p>`},
 {cat:'nouns', title:'Plurals', level:'A1', body:`
 <p>The plural article is always ${D('die')}. The noun ending varies, so learn the plural with each new noun (dictionaries show it as <i>der Tag, -e</i>).</p>
 ${GT(['Pattern','Typical for','Examples'],[
@@ -16540,7 +16620,6 @@ ${GT(['Case','masc.','fem.','neut.','plural (kein)'],[
 <p>A small group of masculine nouns add <b>-(e)n</b> in every case except the nominative singular. Most are people or animals ending in -e, or words like Student, Mensch, Herr.</p>
 ${GT(['Case','der Kollege','der Herr'],[['Nom.','der Kollege','der Herr'],['Acc.','den Kollegen','den Herrn'],['Dat.','dem Kollegen','dem Herrn'],['Gen.','des Kollegen','des Herrn']])}
 <p>So in a letter: ${D('Sehr geehrter Herr Kaya')}, but ${D('Ich habe Herrn Kaya gefragt.')}</p>`},
-
 /* ---------- pronouns ---------- */
 {cat:'pronouns', title:'Personal pronouns in every case', level:'A1–A2', body:`
 ${GT(['English','Nominative','Accusative','Dative'],[
@@ -16556,19 +16635,53 @@ ${GT(['Person','Possessive','Example'],[
 ['ich','mein','mein Name'],['du','dein','dein Handy'],['er / es','sein','sein Büro'],['sie (she)','ihr','ihr Laptop'],['wir','unser','unser Team'],['ihr','euer','euer Projekt'],['sie (they)','ihr','ihr Haus'],['Sie','Ihr','Ihr Name']
 ])}
 <p>Endings follow ein/kein: ${D('meine Kollegin')}, ${D('mit meinem Kollegen')}.</p>`},
-{cat:'pronouns', title:'Reflexive pronouns', level:'A2', body:`
-<p>Used when the subject does something to itself: ${D('Ich freue mich.')} (I'm happy.) ${D('Er wäscht sich.')}</p>
-${GT(['Person','Accusative','Dative'],[['ich','mich','mir'],['du','dich','dir'],['er/sie/es','sich','sich'],['wir','uns','uns'],['ihr','euch','euch'],['sie/Sie','sich','sich']])}
-<p>Dative when there's already an accusative object: ${D('Ich wasche mir die Hände.')}</p>`},
 {cat:'pronouns', title:'Question words and man', level:'A1', body:`
 <p>${D('wer?')} who (nom.) · ${D('wen?')} whom (acc.) · ${D('wem?')} to whom (dat.) · ${D('wessen?')} whose · ${D('was?')} what · ${D('welcher, welche, welches?')} which</p>
 <p>${D('man')} = "one / people in general": ${D('Wie schreibt man das?')} It always takes the er/sie/es verb form.</p>
 <p>${D('es')} as a dummy subject: ${D('Es regnet.')} ${D('Es gibt ein Problem.')} (There is a problem.)</p>`},
-{cat:'pronouns', title:'Relative pronouns (who, which, that)', level:'B1', body:`
+{cat:'pronouns', title:'Demonstrative pronouns: Den nehme ich.', level:'A1–A2', body:`
+<p>To point back at something you just mentioned, use <b>der, die, das</b> on their own, without a noun. They are stressed and often come first in the sentence.</p>
+${GT(['Case','masc.','fem.','neut.','plural'],[['Nom.','der','die','das','die'],['Acc.','den','die','das','die'],['Dat.','dem','der','dem','denen']])}
+<p>${D('Wie findest du den Pullover? – Den finde ich schön.')} · ${D('Die Jacke ist super. Die nehme ich.')} · ${D('Kennst du Tom? – Ja, mit dem arbeite ich.')} · ${D('Das stimmt.')}</p>
+<p>${D('dieser')} points more clearly: ${D('Welchen Bus nimmst du? – Diesen hier.')}</p>`},
+{cat:'pronouns', title:'welcher? and dieser', level:'A2', body:`<p>welch- and dies- take the endings of der, die, das: ${de('Welcher Bus?')} ${de('Welche Linie?')} ${de('Welches Ticket?')} Accusative: ${de('Welchen Bus nimmst du? – Diesen hier.')}</p>`},
+{cat:'pronouns', title:'Was für ein …?', level:'A2', body:`<p>Asks what kind: ${de('Was für ein Film ist das?')} ${de('Was für einen Film siehst du?')} ${de('Was für Musik magst du?')} (no ein with plurals and uncountable nouns).</p><p>welch- = which one: ${de('Welcher Film?')}</p>`},
+{cat:'pronouns', title:'einer, eins, welche, keiner', level:'A2', body:`<p>Instead of repeating a noun: ${de('Hier ist einer.')} (der) · ${de('Ich habe eine.')} (die) · ${de('Da vorne ist eins.')} (das) · ${de('Wir haben noch welche.')} (plural / uncountable). None: keiner (acc. keinen), keine, keins.</p><p>Measures need no “of”: ${de('zwei Flaschen Saft')}, ${de('250 Gramm Butter')}.</p>`},
+{cat:'pronouns', title:'jemand, niemand, etwas, nichts, alles, jeder', level:'A2–B1', body:`
+${GT(['Word','Meaning','Example'],[
+[D('jemand'),'someone',D('Hat jemand Zeit?')],
+[D('niemand'),'no one',D('Niemand ist zu Hause.')],
+[D('etwas'),'something',D('Ich habe etwas für dich.')],
+[D('nichts'),'nothing',D('Ich habe nichts gehört.')],
+[D('alles'),'everything',D('Alles ist gut.')],
+[D('alle'),'everybody (plural)',D('Alle sind da.')],
+[D('jeder, jede, jedes'),'every, everyone',D('Jeder Kurs kostet 50 Euro.')],
+[D('irgendwo, irgendwann, irgendwer'),'somewhere, sometime, someone (B1)',D('Ich habe ihn irgendwo gesehen.')]
+], {cards:true})}
+<p>jeder takes the endings of der: ${D('jeden Tag')}, ${D('mit jedem Kollegen')}. After etwas and nichts, an adjective becomes a noun with -es: ${D('etwas Neues')}, ${D('nichts Besonderes')}. In writing, jemand and niemand can take -en in the accusative: ${D('Ich kenne hier niemanden.')}</p>`},
+{cat:'pronouns', title:'Spoken German: hab, gibt’s, ’s', level:'A2', body:`<p>In everyday speech Germans shorten some words. Understand them, and use them when you chat; write the full form in emails and exams.</p><p>${de('Hab ich schon gemacht.')} = Das habe ich schon gemacht. · ${de('Gibt’s hier WLAN?')} = Gibt es hier WLAN? · ${de('Wie geht’s?')} = Wie geht es?</p>`},
+{cat:'pronouns', title:'Reflexive pronouns', level:'A2', body:`
+<p>Used when the subject does something to itself: ${D('Ich freue mich.')} (I'm happy.) ${D('Er wäscht sich.')}</p>
+${GT(['Person','Accusative','Dative'],[['ich','mich','mir'],['du','dich','dir'],['er/sie/es','sich','sich'],['wir','uns','uns'],['ihr','euch','euch'],['sie/Sie','sich','sich']])}
+<p>Dative when there's already an accusative object: ${D('Ich wasche mir die Hände.')}</p>`},
+{cat:'pronouns', title:'da- and wo- words: darauf, worauf', level:'A2–B1', body:`
+<p>Verbs with a fixed preposition (warten auf, sich freuen über, denken an) join the preposition to <b>da-</b> in answers and <b>wo-</b> in questions, when you mean a thing. Add <b>r</b> before a vowel: dar-auf, wor-über.</p>
+${GT(['Verb','Question (thing)','Answer (thing)','Person'],[
+[D('warten auf'),D('Worauf wartest du?'),D('Ich warte darauf.'),D('Auf wen wartest du? – Auf ihn.')],
+[D('sich freuen über'),D('Worüber freust du dich?'),D('Ich freue mich darüber.'),D('Über wen freust du dich?')],
+[D('sich interessieren für'),D('Wofür interessierst du dich?'),D('Ich interessiere mich dafür.'),D('Für wen interessierst du dich?')],
+[D('denken an'),D('Woran denkst du?'),D('Ich denke daran.'),D('An wen denkst du? – An dich.')]
+], {cards:true})}
+<p>Things: da- and wo- words. People: preposition + pronoun. A da-word can also point forward to a whole clause: ${D('Ich freue mich darauf, dass du kommst.')}</p>`},
+{cat:'pronouns', title:'Relative pronouns (who, which, that)', level:'A2–B1', body:`
 <p>Gender and number come from the noun they refer to; the case comes from their job in the relative clause. The verb goes to the end.</p>
 ${GT(['Case','masc.','fem.','neut.','plural'],[['Nom.','der','die','das','die'],['Acc.','den','die','das','die'],['Dat.','dem','der','dem','<b>denen</b>'],['Gen.','<b>dessen</b>','<b>deren</b>','<b>dessen</b>','<b>deren</b>']])}
-<p>${D('Der Kollege, der neben mir sitzt, heißt Jonas.')} · ${D('Das Projekt, an dem ich arbeite, ist neu.')}</p>`},
-
+<p>${D('Der Kollege, der neben mir sitzt, heißt Jonas.')} · ${D('Das Projekt, an dem ich arbeite, ist neu.')}</p>
+<p>A2: nominative and accusative: ${D('der Job, der mir gefällt')} · ${D('die Kollegin, die ich kenne')}. B1: dative, genitive and with a preposition: ${D('die Kollegin, mit der ich arbeite')}.</p>`},
+{cat:'pronouns', title:'Relative clauses with was, wo and wer', level:'B1–B2', body:`
+<p>${D('was')} after alles, etwas, nichts, das and superlatives: ${D('Das ist alles, was ich weiß.')} ${D('Das ist das Beste, was ich je gegessen habe.')}</p>
+<p>${D('wo')} after places, mostly in speech: ${D('die Stadt, wo ich wohne')} = ${D('die Stadt, in der ich wohne')}.</p>
+<p>${D('wer')} = whoever (B2): ${D('Wer Deutsch lernt, braucht Geduld.')}</p>`},
 /* ---------- cases ---------- */
 {cat:'cases', title:'What cases are', level:'A1', body:`
 <p>German shows <b>who does what to whom</b> by changing articles, pronouns and adjective endings. That's why word order can be flexible.</p>
@@ -16585,10 +16698,21 @@ ${GT(['Case','Job in the sentence','Question','Example'],[
 <li><b>Is it what the verb acts on?</b> Usually accusative: ${D('Ich habe einen Termin.')}</li>
 <li><b>Is it the person who receives something?</b> Dative: ${D('Ich schreibe dem Kunden eine E-Mail.')}</li></ol>
 <p>Some common verbs always take the <b>dative</b>: ${D('helfen, danken, gefallen, gehören, antworten, gratulieren, passen, schmecken')}. ${D('Ich helfe dir.')} ${D('Das gefällt mir.')}</p>`},
-{cat:'cases', title:'Genitive in everyday German', level:'B1', body:`
-<p>Spoken German often replaces the genitive with ${D('von')} + dative: ${D('das Auto von meinem Bruder')}. In writing and with names, use the genitive: ${D('Annas Laptop')}, ${D('die Ergebnisse des Projekts')}. Masculine and neuter nouns add -s or -es.</p>`},
-
-/* ---------- verbs ---------- */
+{cat:'cases', title:'passen, gefallen, stehen, gehören + dative', level:'A2', body:`<p>The person is in the dative (mir, dir, ihm, ihr, uns, euch, ihnen / Ihnen); the thing is the subject.</p><p>${de('Die Hose passt mir nicht.')} ${de('Die Farbe gefällt mir.')} ${de('Blau steht dir gut.')} ${de('Die Tasche gehört Ihnen.')}</p>`},
+{cat:'cases', title:'Verbs with two objects: Ich gebe es ihm.', level:'A2', body:`
+<p>Verbs like ${D('geben, schenken, zeigen, schicken, empfehlen, erklären, bringen')} have a person in the <b>dative</b> and a thing in the <b>accusative</b>.</p>
+${GT(['Pattern','Example'],[
+['two nouns: dative first',D('Ich schenke meiner Mutter einen Schal.')],
+['pronoun + noun: pronoun first',D('Ich schenke ihr einen Schal.')],
+['two pronouns: accusative first',D('Ich schenke ihn ihr.')],
+['es + ihm',D('Ich gebe es ihm.')]
+], {cards:true})}
+<p>Short rule: a pronoun comes before a noun; with two pronouns, the accusative comes first.</p>`},
+{cat:'cases', title:'Annas Bruder and von + dative', level:'A2', body:`<p>Name + s, no apostrophe: ${de('Annas Bruder')}, ${de('Peters Auto')}. A name ending in s takes only an apostrophe: ${de('Jonas’ Hochzeit')}.</p><p>With other words, use von + dative: ${de('die Kinder von meiner Schwester')}, ${de('das Büro vom Chef')}.</p>`},
+{cat:'cases', title:'Genitive in everyday German', level:'A2–B1', body:`
+<p>Spoken German often replaces the genitive with ${D('von')} + dative: ${D('das Auto von meinem Bruder')}. In writing and with names, use the genitive: ${D('Annas Laptop')}, ${D('die Ergebnisse des Projekts')}. Masculine and neuter nouns add -s or -es.</p>
+<p>Names with -s are A2 (see Annas Bruder). ${D('wegen')} comes early as a fixed phrase: ${D('wegen der Arbeit')}.</p>`},
+/* ---------- verbs and tenses ---------- */
 {cat:'verbs', title:'Present tense endings', level:'A1', body:`
 ${GT(['Person','Ending','machen','wohnen','heißen'],[
 ['ich','-e','mache','wohne','heiße'],['du','-st','machst','wohnst','heißt'],['er / sie / es','-t','macht','wohnt','heißt'],['wir','-en','machen','wohnen','heißen'],['ihr','-t','macht','wohnt','heißt'],['sie / Sie','-en','machen','wohnen','heißen']
@@ -16603,75 +16727,229 @@ ${GT(['Person','sein (be)','haben (have)','werden (become)'],[
 <p>Some strong verbs change their vowel, but <b>only with du and er/sie/es</b>.</p>
 ${GT(['Change','Verb','du','er/sie/es'],[['e → i','sprechen','sprichst','spricht'],['e → i','essen','isst','isst'],['e → ie','lesen','liest','liest'],['e → ie','sehen','siehst','sieht'],['a → ä','fahren','fährst','fährt'],['a → ä','schlafen','schläfst','schläft'],['au → äu','laufen','läufst','läuft']])}
 <p>Also: ${D('wissen: ich weiß, du weißt, er weiß')} and ${D('nehmen: du nimmst, er nimmt')}.</p>`},
-{cat:'verbs', title:'Word order: the verb is second', level:'A1', body:`
-<p>In a normal statement the conjugated verb is <b>always the second element</b>. If something else comes first, the subject moves behind the verb.</p>
-${GT(['Position 1','Position 2 (verb)','Rest'],[[D('Ich'),D('arbeite'),D('heute in Hannover.')],[D('Heute'),D('arbeite'),D('ich in Hannover.')],[D('In Hannover'),D('arbeite'),D('ich heute.')]])}
-<p><b>Yes/no questions:</b> verb first: ${D('Arbeiten Sie heute?')} · <b>W-questions:</b> question word, then verb: ${D('Wo arbeiten Sie?')}<br><b>Two verbs:</b> the second one goes to the very end: ${D('Ich kann heute nicht kommen.')}</p>`},
-{cat:'verbs', title:'Joining sentences: und, aber, oder, denn', level:'A1', body:`
-<p>These four words stand in <b>position 0</b>: they join two sentences without changing the word order. Put a comma before aber and denn.</p>
-${GT(['Word','Meaning','Example'],[[D('und'),'and',D('Ich studiere Informatik und arbeite bei Nordsoft.')],[D('aber'),'but',D('Ich spreche Englisch, aber nur ein bisschen Deutsch.')],[D('oder'),'or',D('Kaffee oder Tee?')],[D('denn'),'because',D('Ich lerne Deutsch, denn ich wohne in Hannover.')]])}
-<p>With und you can leave out a repeated subject: ${D('Ich studiere und (ich) arbeite.')} Careful: <b>weil</b> also means because, but it sends the verb to the end (${D('…, weil ich in Hannover wohne')}). That comes in A2.</p>`},
-{cat:'verbs', title:'kennen or wissen? And doch', level:'A1', body:`
-<p>Both verbs mean "know". <b>kennen</b> + a person, place or thing: ${D('Ich kenne Frau Weber. Kennst du Hamburg?')} <b>wissen</b> + a fact, or with wo / wann / wie / was: ${D('Ich weiß es nicht. Wissen Sie, wo der Bahnhof ist?')}</p>
-${GT(['Person','wissen','kennen'],[['ich',D('weiß'),D('kenne')],['du',D('weißt'),D('kennst')],['er / sie / es',D('weiß'),D('kennt')],['wir',D('wissen'),D('kennen')],['ihr',D('wisst'),D('kennt')],['sie / Sie',D('wissen'),D('kennen')]])}
-<p><b>doch</b> means yes after a negative question (with nicht or kein): ${D('Kommst du nicht? – Doch!')} ${D('Hast du keine Zeit? – Doch, ich habe Zeit.')} To a normal question, yes is ja.</p>`},
 {cat:'verbs', title:'Saying what you like: gern', level:'A1', body:`
 <p>Put <b>gern</b> right after the verb. Not liked: <b>nicht gern</b>. gern and gerne mean the same.</p>
 ${GT(['English','German'],[['I like cooking.',D('Ich koche gern.')],['I don’t like running.',D('Ich laufe nicht gern.')],['She likes reading.',D('Sie liest gern.')],['What do you like doing?',D('Was machst du gern?')],['Gladly! / I’d love to!',D('Gern!')]])}
 <p>Later in A1: ${D('lieber')} (prefer) and ${D('am liebsten')} (like most): ${D('Ich trinke lieber Tee.')}</p>`},
+{cat:'verbs', title:'kennen or wissen? And doch', level:'A1', body:`
+<p>Both verbs mean "know". <b>kennen</b> + a person, place or thing: ${D('Ich kenne Frau Weber. Kennst du Hamburg?')} <b>wissen</b> + a fact, or with wo / wann / wie / was: ${D('Ich weiß es nicht. Wissen Sie, wo der Bahnhof ist?')}</p>
+${GT(['Person','wissen','kennen'],[['ich',D('weiß'),D('kenne')],['du',D('weißt'),D('kennst')],['er / sie / es',D('weiß'),D('kennt')],['wir',D('wissen'),D('kennen')],['ihr',D('wisst'),D('kennt')],['sie / Sie',D('wissen'),D('kennen')]])}
+<p><b>doch</b> means yes after a negative question (with nicht or kein): ${D('Kommst du nicht? – Doch!')} ${D('Hast du keine Zeit? – Doch, ich habe Zeit.')} To a normal question, yes is ja.</p>`},
 {cat:'verbs', title:'Modal verbs', level:'A1–A2', body:`
 ${GT(['Person','können (can)','müssen (must)','wollen (want)','dürfen (may)','sollen (should)','möchten (would like)'],[
 ['ich','kann','muss','will','darf','soll','möchte'],['du','kannst','musst','willst','darfst','sollst','möchtest'],['er/sie/es','kann','muss','will','darf','soll','möchte'],['wir','können','müssen','wollen','dürfen','sollen','möchten'],['ihr','könnt','müsst','wollt','dürft','sollt','möchtet'],['sie/Sie','können','müssen','wollen','dürfen','sollen','möchten']
 ])}
 <p>Note: ich and er/sie/es have <b>no ending</b>. The main verb goes to the end as an infinitive: ${D('Ich kann Deutsch sprechen.')} ${D('Ich muss heute arbeiten.')}<br>${D('nicht müssen')} = don't have to; ${D('nicht dürfen')} = must not.</p>`},
+{cat:'verbs', title:'Rules with man: darf nicht or muss nicht?', level:'A2', body:`<p>${de('Man muss den Müll trennen.')} ${de('Hier darf man nicht rauchen.')} ${de('Man muss nicht bezahlen.')} (not necessary)</p><p><b>nicht dürfen</b> = must not (it is forbidden). <b>nicht müssen</b> = don’t have to (it is not necessary). Direction words like rein and runter: see hin and her.</p>`},
 {cat:'verbs', title:'Separable and inseparable verbs', level:'A1–A2', body:`
 <p><b>Separable</b> prefixes (an, auf, aus, ein, mit, vor, zu, zurück, fern …) jump to the end in the present: ${D('aufstehen → Ich stehe um sieben Uhr auf.')} ${D('anrufen → Ich rufe Sie morgen an.')} The prefix is stressed.</p>
 <p><b>Inseparable</b> prefixes (be-, ge-, er-, ver-, zer-, ent-, emp-, miss-) never separate and take no ge- in the Perfekt: ${D('besuchen → Ich habe ihn besucht.')}</p>`},
-{cat:'verbs', title:'Imperative (commands and requests)', level:'A1', body:`
+{cat:'verbs', title:'Imperative (commands and requests)', level:'A1–A2', body:`
 ${GT(['Form','Pattern','Example'],[['Sie','verb + Sie',D('Kommen Sie bitte!')],['du','stem, no du',D('Komm bitte!')],['ihr','ihr form without ihr',D('Kommt bitte!')]])}
-<p>Stem-changers keep e → i(e) in the du form: ${D('Sprich langsam!')} · ${D('sein: Seien Sie … / Sei …')} Add ${D('bitte')} to sound polite.</p>`},
-{cat:'verbs', title:'Perfekt: the spoken past', level:'A2', body:`
+<p>Stem-changers keep e → i(e) in the du form: ${D('Sprich langsam!')} · ${D('sein: Seien Sie … / Sei …')} Add ${D('bitte')} to sound polite.</p>
+<p>du: ${de('Stell …!')} ${de('Nimm …!')} ${de('Sei leise!')} · ihr: ${de('Stellt …!')} ${de('Seid leise!')} · Sie: ${de('Stellen Sie …!')} ${de('Seien Sie leise!')}</p><p>A separable prefix goes to the end: ${de('Schließen Sie den Monitor an!')} Add bitte or mal to sound friendlier.</p>`},
+{cat:'verbs', title:'Perfekt: the spoken past', level:'A1–A2', body:`
 <p><b>haben or sein</b> (conjugated, position 2) + <b>Partizip II</b> (at the end): ${D('Ich habe Deutsch gelernt.')} ${D('Ich bin nach Berlin gefahren.')}</p>
 <p><b>Use sein</b> with movement from A to B and change of state (gehen, fahren, kommen, fliegen, aufstehen, einschlafen, werden) and with ${D('sein')} and ${D('bleiben')}. Everything else uses haben.</p>
 ${GT(['Verb type','Partizip II','Example'],[
 ['regular','ge- + stem + -t',D('machen → gemacht')],['irregular','ge- + (changed) stem + -en',D('sprechen → gesprochen')],['separable','prefix + ge + …',D('aufstehen → aufgestanden')],['be-, ver-, er- … and -ieren','no ge-',D('besuchen → besucht · studieren → studiert')]
 ], {cards:true})}`},
-{cat:'verbs', title:'Präteritum: the written past', level:'A2–B1', body:`
+{cat:'verbs', title:'haben or sein in the Perfekt', level:'A2', body:`<p>Most verbs take <b>haben</b>. Verbs for moving from A to B, or for a change of state, take <b>sein</b>:</p><p>${de('Ich bin angekommen.')} ${de('Ich bin früh aufgestanden.')} ${de('Wir sind umgezogen.')}</p><p>Also with sein: ${de('Ich bin zu Hause geblieben.')} ${de('Was ist passiert?')}</p>`},
+{cat:'verbs', title:'Perfekt with separable verbs', level:'A2', body:`<p>Separable verbs put <b>ge-</b> between the prefix and the verb. The stress stays on the prefix.</p>
+<div class="tablewrap"><table class="cards"><thead><tr><th>Verb</th><th>Perfekt</th></tr></thead><tbody>
+<tr><td>${de('einkaufen')}</td><td>${de('Ich habe eingekauft.')}</td></tr>
+<tr><td>${de('anfangen')}</td><td>${de('Der Kurs hat angefangen.')}</td></tr>
+<tr><td>${de('anrufen')}</td><td>${de('Ich habe dich angerufen.')}</td></tr>
+<tr><td>${de('ankommen')}</td><td>${de('Ich bin angekommen.')}</td></tr>
+<tr><td>${de('aufstehen')}</td><td>${de('Ich bin aufgestanden.')}</td></tr></tbody></table></div>
+<p>Learn the participle with the verb: some end in <b>-t</b> (eingekauft), some in <b>-en</b> (angekommen, angefangen).</p>`},
+{cat:'verbs', title:'Perfekt without ge- (be-, ver-, er- …)', level:'A2', body:`<p>Verbs that start with <b>be-, ver-, er-, ent-, emp-, ge-, zer-</b> or <b>miss-</b> take no ge- in the Perfekt.</p><p>${de('Ich habe meine Oma besucht.')} ${de('Hast du die Mail bekommen?')} ${de('Ich habe das nicht verstanden.')} ${de('Er hat seinen Schlüssel verloren.')}</p><p>Stress test: stress on the first part (AN-kommen) → ge- in the middle. Stress later (be-KOM-men) → no ge-.</p>`},
+{cat:'verbs', title:'Perfekt of -ieren verbs', level:'A2', body:`<p>-ieren verbs take no ge- and end in -t: ${de('studiert')}, ${de('repariert')}, ${de('telefoniert')}, ${de('ausprobiert')}.</p><p>passieren takes sein: ${de('Was ist passiert?')}</p>`},
+{cat:'verbs', title:'stellen / stehen, legen / liegen, hängen, setzen / sitzen', level:'A2', body:`<p>Putting (Wohin? + accusative): ${de('Ich stelle die Flasche in den Kühlschrank.')} ${de('Ich lege das Handy auf den Tisch.')}</p><p>Being there (Wo? + dative): ${de('Die Flasche steht im Kühlschrank.')} ${de('Das Handy liegt auf dem Tisch.')}</p><p>Perfekt: gestellt, gelegt, gehängt, gesetzt · gestanden, gelegen, gehangen, gesessen.</p>`},
+{cat:'verbs', title:'Präteritum: the written past', level:'A1–B1', body:`
 <p>Used in writing and stories. In speech, only for ${D('sein, haben')} and modal verbs: ${D('Ich war krank. Ich hatte keine Zeit. Ich konnte nicht kommen.')}</p>
-${GT(['Person','sein','haben','können','machen (regular)'],[['ich','war','hatte','konnte','machte'],['du','warst','hattest','konntest','machtest'],['er/sie/es','war','hatte','konnte','machte'],['wir','waren','hatten','konnten','machten'],['ihr','wart','hattet','konntet','machtet'],['sie/Sie','waren','hatten','konnten','machten']])}`},
-{cat:'verbs', title:'Future, Plusquamperfekt', level:'A2–B1', body:`
-<p><b>Future:</b> werden + infinitive at the end: ${D('Ich werde nächstes Jahr in München arbeiten.')} In everyday speech Germans often use the present + a time word: ${D('Morgen arbeite ich.')}</p>
-<p><b>Plusquamperfekt</b> (had done): hatte/war + Partizip II: ${D('Ich hatte schon gegessen.')}</p>`},
+${GT(['Person','sein','haben','können','machen (regular)'],[['ich','war','hatte','konnte','machte'],['du','warst','hattest','konntest','machtest'],['er/sie/es','war','hatte','konnte','machte'],['wir','waren','hatten','konnten','machten'],['ihr','wart','hattet','konntet','machtet'],['sie/Sie','waren','hatten','konnten','machten']])}
+<p>Irregular verbs change their stem and add no -te. Learn them together with the Perfekt (A2–B1):</p>
+${GT(['Infinitive','Präteritum','Perfekt'],[[D('kommen'),D('kam'),D('ist gekommen')],[D('gehen'),D('ging'),D('ist gegangen')],[D('geben'),D('gab'),D('hat gegeben')],[D('finden'),D('fand'),D('hat gefunden')],[D('sehen'),D('sah'),D('hat gesehen')],[D('sprechen'),D('sprach'),D('hat gesprochen')],[D('wissen'),D('wusste'),D('hat gewusst')],[D('denken'),D('dachte'),D('hat gedacht')],[D('bringen'),D('brachte'),D('hat gebracht')]], {cards:true})}
+<p>Modal verbs drop the umlaut: ${D('musste, konnte, durfte, wollte, sollte, mochte')}. ich and er / sie / es have no ending: ${D('ich kam, er kam')}.</p>`},
+{cat:'verbs', title:'sollte: giving advice', level:'A2', body:`<p>sollte + infinitive at the end gives polite advice: ich sollte, du solltest, er / sie sollte, wir sollten, ihr solltet, sie / Sie sollten.</p><p>${de('Sie sollten viel trinken.')} ${de('Du solltest mehr schlafen.')} ${de('Sie sollten nicht rauchen.')}</p><p>Compare A1: ${de('Ich soll im Bett bleiben.')} (someone told me to).</p>`},
+{cat:'verbs', title:'Suggestions: Wir könnten …, Wie wäre es mit …?', level:'A2', body:`<p>${de('Wie wäre es mit einem Picknick?')} ${de('Wir könnten in den Zoo gehen.')} ${de('Das klingt gut!')}</p><p>Or ask: ${D('Hast du Lust, ins Kino zu gehen?')} Compass points: see Prepositions of place and direction.</p>`},
 {cat:'verbs', title:'Konjunktiv II: polite, wishes, "would"', level:'A2–B1', body:`
 <p>${D('würde')} + infinitive for most verbs: ${D('Ich würde gern in Berlin arbeiten.')} Own forms for common verbs: ${D('hätte')} (would have), ${D('wäre')} (would be), ${D('könnte')}, ${D('müsste')}, ${D('dürfte')}.</p>
-<p>Polite requests: ${D('Könnten Sie mir helfen?')} ${D('Ich hätte gern einen Kaffee.')} · Unreal conditions: ${D('Wenn ich Zeit hätte, würde ich mehr lernen.')}</p>`},
-{cat:'verbs', title:'Passive voice', level:'B1–B2', body:`
-<p>Focus on the action, not who does it: <b>werden + Partizip II</b>. ${D('Die Software wird getestet.')} (is being tested)</p>
-${GT(['Tense','Pattern','Example'],[['Present','wird + Partizip',D('Der Code wird geprüft.')],['Präteritum','wurde + Partizip',D('Der Code wurde geprüft.')],['Perfekt','ist + Partizip + worden',D('Der Code ist geprüft worden.')],['With a modal','muss + Partizip + werden',D('Der Code muss geprüft werden.')]], {cards:true})}
-<p>The doer, if needed, follows ${D('von')} + dative: ${D('… von meiner Kollegin geprüft.')}</p>`},
-{cat:'verbs', title:'Konjunktiv I: reported speech', level:'B2', body:`
-<p>Mainly in news and formal writing, to report what someone said: ${D('Er sagt, er sei krank.')} ${D('Sie sagt, sie habe keine Zeit.')} Forms: stem + -e for er/sie/es (${D('er komme, er habe')}); ${D('sein')} is irregular (${D('ich sei, er sei')}).</p>`},
+<p>Polite requests: ${D('Könnten Sie mir helfen?')} ${D('Ich hätte gern einen Kaffee.')} · Unreal conditions: ${D('Wenn ich Zeit hätte, würde ich mehr lernen.')}</p>
+<p>Past (B1): hätte or wäre + Partizip II: ${D('Ich hätte gern mehr Zeit gehabt.')} ${D('Wenn ich das gewusst hätte, wäre ich gekommen.')}</p>`},
+{cat:'verbs', title:'werden: become, future and passive', level:'A2–B1', body:`
+${GT(['Job','Pattern','Example'],[
+['become (A2)','werden + noun or adjective',D('Mein Sohn will Arzt werden.') + ' · ' + D('Es wird kalt.')],
+['future (B1)','werden + infinitive at the end',D('Ich werde morgen anrufen.')],
+['passive (A2–B2)','werden + Partizip II at the end',D('Die Datei wird gespeichert.')]
+], {cards:true})}
+<p>Past forms: ${D('wurde')} (Präteritum) and ${D('ist geworden')} (Perfekt): ${D('Er ist Vater geworden.')} In the passive Perfekt it becomes ${D('worden')}: ${D('Die Datei ist gespeichert worden.')}</p>`},
+{cat:'verbs', title:'lassen', level:'A2–B1', body:`
+${GT(['Meaning','Example'],[
+['have something done (A2)',D('Ich lasse mein Fahrrad reparieren.')],
+['let, allow (A2)',D('Lass mich das machen!') + ' · ' + D('Meine Eltern lassen mich allein fahren.')],
+['leave something somewhere (A2)',D('Ich habe mein Handy zu Hause gelassen.')],
+['it can be done (B2)',D('Das Fenster lässt sich nicht öffnen.')]
+], {cards:true})}
+<p>Present: ${D('ich lasse, du lässt, er lässt')}. With a second verb, the Perfekt uses the infinitive: ${D('Ich habe mein Auto reparieren lassen.')}</p>`},
 {cat:'verbs', title:'Reflexive verbs and verbs with prepositions', level:'A2–B1', body:`
 <p>Reflexive: ${D('sich freuen, sich treffen, sich interessieren')} → ${D('Ich interessiere mich für KI.')}</p>
 <p>Many verbs need a fixed preposition; learn them as a pair: ${D('warten auf')} + acc., ${D('sich freuen auf')} (look forward to) / ${D('über')} (be happy about), ${D('denken an')} + acc., ${D('sprechen mit')} + dat., ${D('sich bewerben um')} (apply for) + acc.</p>`},
-
+{cat:'verbs', title:'Passive voice', level:'A2–B2', body:`
+<p>Focus on the action, not who does it: <b>werden + Partizip II</b>. ${D('Die Software wird getestet.')} (is being tested)</p>
+${GT(['Tense','Pattern','Example'],[['Present','wird + Partizip',D('Der Code wird geprüft.')],['Präteritum','wurde + Partizip',D('Der Code wurde geprüft.')],['Perfekt','ist + Partizip + worden',D('Der Code ist geprüft worden.')],['With a modal','muss + Partizip + werden',D('Der Code muss geprüft werden.')]], {cards:true})}
+<p>The doer, if needed, follows ${D('von')} + dative: ${D('… von meiner Kollegin geprüft.')}</p>
+<p>Levels: present passive is A2 (${D('Die Datei wird gespeichert.')}); Präteritum and modal verbs are B1; the Perfekt is B1–B2.</p>`},
+{cat:'verbs', title:'Future, Plusquamperfekt', level:'B1', body:`
+<p><b>Future:</b> werden + infinitive at the end: ${D('Ich werde nächstes Jahr in München arbeiten.')} In everyday speech Germans often use the present + a time word: ${D('Morgen arbeite ich.')}</p>
+<p><b>Plusquamperfekt</b> (had done): hatte/war + Partizip II: ${D('Ich hatte schon gegessen.')}</p>`},
+{cat:'verbs', title:'Passive: other ways to say it', level:'B2', body:`
+${GT(['Form','Example','Means'],[
+['man',D('Man repariert das Auto.'),'the car is being repaired'],
+['sein + zu + infinitive',D('Das Formular ist bis Freitag abzugeben.'),'must be handed in'],
+['sich lassen',D('Das Problem lässt sich lösen.'),'can be solved'],
+['-bar',D('Das Problem ist lösbar.'),'can be solved']
+], {cards:true})}`},
+{cat:'verbs', title:'Modal verbs for guesses and claims', level:'B2', body:`
+<p>The same modal verbs can show how sure the speaker is.</p>
+${GT(['Verb','Meaning','Example'],[
+[D('muss'),'almost certain',D('Er muss krank sein.')],
+[D('dürfte'),'probably',D('Das dürfte reichen.')],
+[D('könnte'),'possibly',D('Sie könnte im Büro sein.')],
+[D('soll'),'people say',D('Das Restaurant soll sehr gut sein.')],
+[D('will'),'he or she claims',D('Er will das allein geschafft haben.')]
+], {cards:true})}
+<p>About the past, use the Perfekt infinitive: ${D('Er muss den Bus verpasst haben.')}</p>`},
+{cat:'verbs', title:'Konjunktiv I: reported speech', level:'B2', body:`
+<p>Mainly in news and formal writing, to report what someone said: ${D('Er sagt, er sei krank.')} ${D('Sie sagt, sie habe keine Zeit.')} Forms: stem + -e for er/sie/es (${D('er komme, er habe')}); ${D('sein')} is irregular (${D('ich sei, er sei')}).</p>`},
+/* ---------- sentences and connectors ---------- */
+{cat:'sentences', title:'Word order: the verb is second', level:'A1', body:`
+<p>In a normal statement the conjugated verb is <b>always the second element</b>. If something else comes first, the subject moves behind the verb.</p>
+${GT(['Position 1','Position 2 (verb)','Rest'],[[D('Ich'),D('arbeite'),D('heute in Hannover.')],[D('Heute'),D('arbeite'),D('ich in Hannover.')],[D('In Hannover'),D('arbeite'),D('ich heute.')]])}
+<p><b>Yes/no questions:</b> verb first: ${D('Arbeiten Sie heute?')} · <b>W-questions:</b> question word, then verb: ${D('Wo arbeiten Sie?')}<br><b>Two verbs:</b> the second one goes to the very end: ${D('Ich kann heute nicht kommen.')}</p>`},
+{cat:'sentences', title:'Joining sentences: und, aber, oder, denn', level:'A1', body:`
+<p>These four words stand in <b>position 0</b>: they join two sentences without changing the word order. Put a comma before aber and denn.</p>
+${GT(['Word','Meaning','Example'],[[D('und'),'and',D('Ich studiere Informatik und arbeite bei Nordsoft.')],[D('aber'),'but',D('Ich spreche Englisch, aber nur ein bisschen Deutsch.')],[D('oder'),'or',D('Kaffee oder Tee?')],[D('denn'),'because',D('Ich lerne Deutsch, denn ich wohne in Hannover.')]])}
+<p>With und you can leave out a repeated subject: ${D('Ich studiere und (ich) arbeite.')} Careful: <b>weil</b> also means because, but it sends the verb to the end (${D('…, weil ich in Hannover wohne')}). That comes in A2.</p>`},
+{cat:'sentences', title:'deshalb, trotzdem, sondern', level:'A2', body:`
+<p>These words link two main clauses.</p>
+${GT(['Word','Meaning','Word order','Example'],[
+[D('deshalb'),'that’s why','position 1, verb next',D('Ich bin müde, deshalb gehe ich ins Bett.')],
+[D('trotzdem'),'anyway, still','position 1, verb next',D('Es regnet, trotzdem gehe ich joggen.')],
+[D('also'),'so','position 1, verb next',D('Der Bus fährt nicht, also nehme ich ein Taxi.')],
+[D('sondern'),'but rather (after a negative)','position 0, normal order',D('Ich trinke keinen Kaffee, sondern Tee.')]
+], {cards:true})}
+<p>aber or sondern? After nicht or kein, when you correct something, use sondern: ${D('nicht heute, sondern morgen')}.</p>`},
+{cat:'sentences', title:'weil: the verb goes to the end', level:'A2', body:`<p><b>weil</b> (because) starts a part with its own word order: the conjugated verb goes to the very end. Always put a comma before weil.</p><p>${de('Ich bleibe zu Hause, weil ich krank bin.')} ${de('Ich trinke Tee, weil mein Hals wehtut.')}</p><p>Two verbs: the conjugated one is last. ${de('…, weil ich nicht arbeiten kann.')} ${de('…, weil ich schlecht geschlafen habe.')}</p>`},
+{cat:'sentences', title:'weil, denn or deshalb?', level:'A2', body:`<p><b>denn</b>: normal order. ${de('Ich komme nicht, denn ich bin krank.')}</p><p><b>weil</b>: verb at the end. ${de('Ich komme nicht, weil ich krank bin.')}</p><p><b>deshalb</b> gives the result and takes position 1, so the verb comes next. ${de('Ich bin krank, deshalb komme ich nicht.')}</p>`},
+{cat:'sentences', title:'Subordinate clauses: the verb goes to the end', level:'A2–B1', body:`
+<p>A subordinate clause starts with a connector such as weil, dass or wenn. Its conjugated verb goes to the <b>very end</b>, and a comma separates it from the main clause.</p>
+${GT(['Connector','Meaning','Example','Level'],[
+[D('weil'),'because',D('Ich bleibe zu Hause, weil ich krank bin.'),'A2'],
+[D('dass'),'that',D('Ich glaube, dass er recht hat.'),'A2'],
+[D('wenn'),'if, whenever',D('Wenn es regnet, fahre ich mit dem Bus.'),'A2'],
+[D('ob'),'whether',D('Ich weiß nicht, ob sie kommt.'),'A2'],
+[D('bis'),'until',D('Warte, bis ich komme.'),'A2'],
+[D('seit, seitdem'),'since',D('Seit ich hier wohne, fahre ich Rad.'),'A2'],
+[D('als'),'when (once, in the past)',D('Als ich klein war, wohnte ich in Pune.'),'A2–B1'],
+[D('damit'),'so that',D('Ich spreche langsam, damit du mich verstehst.'),'A2–B1'],
+[D('obwohl'),'although',D('Ich gehe arbeiten, obwohl ich müde bin.'),'B1'],
+[D('bevor, nachdem, während'),'before, after, while',D('Bevor ich frühstücke, dusche ich.'),'B1'],
+[D('falls'),'in case',D('Falls du Zeit hast, ruf mich an.'),'B1'],
+[D('da'),'as, since (formal reason)',D('Da der Zug Verspätung hat, komme ich später.'),'B1'],
+[D('indem'),'by doing',D('Ich lerne Wörter, indem ich sie laut sage.'),'B1']
+], {cards:true})}
+<p>Two verbs: the conjugated one comes last: ${D('…, weil ich heute arbeiten muss.')} ${D('…, dass ich den Termin vergessen habe.')} A separable verb stays in one piece: ${D('…, wenn der Zug ankommt.')}</p>
+<p><b>Clause first:</b> a subordinate clause at the start takes position 1, so the main verb comes straight after the comma: ${D('Wenn ich Zeit habe, lerne ich.')} ${D('Weil ich krank bin, bleibe ich zu Hause.')}</p>`},
+{cat:'sentences', title:'Indirect questions: Wissen Sie, ob …?', level:'A2', body:`
+<p>A polite way to ask: start with ${D('Wissen Sie, …')} or ${D('Können Sie mir sagen, …')} and put the question in a subordinate clause, with the verb at the end.</p>
+${GT(['Direct question','Indirect question'],[
+[D('Wann fährt der Zug?'),D('Können Sie mir sagen, wann der Zug fährt?')],
+[D('Wo ist das Bürgeramt?'),D('Wissen Sie, wo das Bürgeramt ist?')],
+[D('Kommt er heute?'),D('Ich weiß nicht, ob er heute kommt.')]
+], {cards:true})}
+<p>Yes/no questions use ${D('ob')}; W-questions keep their question word. Use a question mark only when the whole sentence is a question.</p>`},
+{cat:'sentences', title:'als or wenn?', level:'A2–B1', body:`
+${GT(['','Present or future','Past'],[['once','wenn','als'],['again and again','wenn','wenn (every time)']])}
+<p>${D('Als ich nach Deutschland kam, konnte ich kein Deutsch.')} (once) · ${D('Wenn ich nach Hause komme, koche ich.')} (every time) · ${D('Wenn ich meine Oma besuchte, backte sie Kuchen.')} (every time, in the past)</p>
+<p>Don’t mix it up with als = than (${D('größer als')}) or als = as (${D('Ich arbeite als Entwickler.')}).</p>`},
+{cat:'sentences', title:'um … zu and damit', level:'A2–B1', body:`
+<p>Both say what something is for. The question is ${D('Wozu?')} (what for?).</p>
+${GT(['Connector','When','Example'],[
+[D('um … zu'),'same person in both parts',D('Ich lerne Deutsch, um in Deutschland zu arbeiten.')],
+[D('damit'),'different people (or the same)',D('Ich erkläre es langsam, damit du es verstehst.')]
+], {cards:true})}
+<p>With um … zu there is no subject and the verb goes to the end with zu. Separable verbs take zu in the middle: ${D('um früh aufzustehen')}.</p>`},
+{cat:'sentences', title:'zu + infinitive', level:'A2–B1', body:`
+<p>After many verbs, nouns and adjectives the second verb takes ${D('zu')} and goes to the end.</p>
+${GT(['After','Example'],[
+['Lust haben, Zeit haben',D('Hast du Lust, ins Kino zu gehen?')],
+['versuchen, vergessen, anfangen, aufhören',D('Ich habe vergessen, dich anzurufen.')],
+['es ist + adjective',D('Es ist wichtig, pünktlich zu sein.')],
+['nicht brauchen (= nicht müssen)',D('Du brauchst nicht zu warten.')],
+['ohne … zu (B1)',D('Er geht, ohne Tschüss zu sagen.')],
+['statt … zu (B1)',D('Statt zu lernen, sieht er fern.')]
+], {cards:true})}
+<p>No zu after modal verbs, or after ${D('gehen, lernen, lassen, hören, sehen')}: ${D('Ich gehe schwimmen.')} Separable verbs take zu in the middle: ${D('anzurufen, aufzustehen')}.</p>`},
+{cat:'sentences', title:'Modal particles: doch, mal, ja, halt', level:'A2–B1', body:`
+<p>These small words add tone, not content. They make spoken German sound natural and friendly.</p>
+${GT(['Word','Adds','Example'],[
+[D('mal'),'softens a request',D('Kannst du mal kommen?')],
+[D('doch'),'come on, urging',D('Komm doch mit!')],
+[D('ja'),'as we both know, surprise',D('Das ist ja interessant!')],
+[D('denn'),'friendly interest in a question',D('Wie geht es dir denn?')],
+[D('eben, halt'),'that’s just how it is',D('Das ist halt so.')],
+[D('schon'),'don’t worry',D('Das klappt schon.')]
+], {cards:true})}`},
+{cat:'sentences', title:'Time clauses: bevor, nachdem, während', level:'B1', body:`
+${GT(['Connector','Meaning','Example'],[
+[D('bevor'),'before',D('Bevor ich ins Büro fahre, trinke ich Kaffee.')],
+[D('nachdem'),'after',D('Nachdem ich gegessen hatte, ging ich spazieren.')],
+[D('während'),'while',D('Während ich koche, höre ich Musik.')],
+[D('bis'),'until',D('Ich warte, bis du fertig bist.')],
+[D('seitdem'),'since',D('Seitdem ich Sport mache, schlafe ich besser.')],
+[D('sobald'),'as soon as',D('Sobald ich Zeit habe, rufe ich dich an.')]
+], {cards:true})}
+<p>nachdem takes the tense one step further back: Plusquamperfekt with Präteritum, or Perfekt with Präsens: ${D('Nachdem ich gegessen habe, gehe ich spazieren.')}</p>`},
+{cat:'sentences', title:'obwohl, trotzdem, trotz', level:'B1', body:`
+${GT(['Word','Type','Example'],[
+[D('obwohl'),'connector, verb at the end',D('Obwohl es regnet, gehe ich joggen.')],
+[D('trotzdem'),'position 1, verb next',D('Es regnet. Trotzdem gehe ich joggen.')],
+[D('trotz'),'preposition + genitive',D('Trotz des Regens gehe ich joggen.')]
+], {cards:true})}
+<p>All three say the same thing. The reason words work the same way: ${D('weil')} · ${D('deshalb')} · ${D('wegen')}.</p>`},
+{cat:'sentences', title:'Two-part connectors', level:'B1', body:`
+${GT(['Connector','Meaning','Example'],[
+[D('nicht nur … sondern auch'),'not only … but also',D('Er spricht nicht nur Englisch, sondern auch Deutsch.')],
+[D('sowohl … als auch'),'both … and',D('Ich mag sowohl Tee als auch Kaffee.')],
+[D('entweder … oder'),'either … or',D('Entweder fahren wir heute oder morgen.')],
+[D('weder … noch'),'neither … nor',D('Ich habe weder Zeit noch Geld.')],
+[D('zwar … aber'),'yes … but',D('Die Wohnung ist zwar klein, aber sie ist günstig.')],
+[D('je … desto'),'the more … the more',D('Je mehr ich übe, desto besser spreche ich.')]
+], {cards:true})}`},
+{cat:'sentences', title:'indem, sodass, als ob', level:'B1–B2', body:`
+${GT(['Connector','Meaning','Example'],[
+[D('indem'),'by doing',D('Man lernt eine Sprache, indem man viel spricht.')],
+[D('ohne dass'),'without someone doing',D('Er ging, ohne dass ich es merkte.')],
+[D('so …, dass'),'so … that (result)',D('Es war so laut, dass ich nichts verstanden habe.')],
+[D('als ob'),'as if (+ Konjunktiv II)',D('Er tut so, als ob er alles wüsste.')]
+], {cards:true})}`},
 /* ---------- prepositions ---------- */
 {cat:'preps', title:'Prepositions and their cases', level:'A1–B1', body:`
 ${GT(['Case','Prepositions','Example'],[
 ['Accusative only','durch, für, gegen, ohne, um, bis',D('für meinen Chef · ohne einen Plan')],
-['Dative only','aus, bei, mit, nach, seit, von, zu, gegenüber, ab',D('mit dem Bus · bei meiner Firma')],
+['Dative only','aus, außer, bei, mit, nach, seit, von, zu, gegenüber, ab',D('mit dem Bus · bei meiner Firma')],
 ['Two-way (acc. or dat.)','an, auf, hinter, in, neben, über, unter, vor, zwischen','see below'],
-['Genitive','wegen, trotz, während, statt, innerhalb',D('wegen des Wetters')]
+['Genitive','wegen, trotz, während, statt, innerhalb, außerhalb',D('wegen des Wetters')]
 ], {cards:true})}`},
-{cat:'preps', title:'Two-way prepositions: Wo? or Wohin?', level:'A2', body:`
-<p><b>Wohin?</b> (movement to a place) → accusative. <b>Wo?</b> (location) → dative.</p>
-<p>${D('Ich gehe in die Mensa.')} (where to? accusative) · ${D('Ich bin in der Mensa.')} (where? dative)<br>${D('Ich lege das Handy auf den Tisch.')} · ${D('Das Handy liegt auf dem Tisch.')}</p>`},
 {cat:'preps', title:'Short forms', level:'A1', body:`
 <p>${D('an dem → am')} · ${D('in dem → im')} · ${D('in das → ins')} · ${D('zu dem → zum')} · ${D('zu der → zur')} · ${D('von dem → vom')} · ${D('bei dem → beim')} · ${D('an das → ans')}</p>`},
-{cat:'preps', title:'Prepositions of time', level:'A1–A2', body:`
+{cat:'preps', title:'Prepositions of time', level:'A1–B1', body:`
 ${GT(['Preposition','Used for','Example'],[
 ['um','clock times',D('um 9 Uhr')],['am','days, dates, parts of the day',D('am Montag · am 3. Mai · am Abend')],['im','months, seasons',D('im Juli · im Winter')],
-['von … bis','from … until',D('von 9 bis 17 Uhr')],['seit + dat.','since / for (still true now)',D('Ich lerne seit zwei Wochen Deutsch.')],['vor + dat.','ago',D('vor drei Tagen')],['in + dat.','in (future)',D('in zwei Wochen')],['nach / vor','after / before',D('nach der Arbeit · vor dem Termin')]
+['von … bis','from … until',D('von 9 bis 17 Uhr')],['seit + dat.','since / for (still true now)',D('Ich lerne seit zwei Wochen Deutsch.')],['vor + dat.','ago',D('vor drei Tagen')],['in + dat.','in (future)',D('in zwei Wochen')],['nach / vor','after / before',D('nach der Arbeit · vor dem Termin')],
+['ab + dat.','from … on',D('ab nächster Woche')],['von … an','from … on',D('von Montag an')],['bis','until',D('bis Freitag')],['zwischen + dat.','between',D('zwischen acht und neun Uhr')],['über + acc.','more than',D('über eine Stunde')],['für + acc.','for (a planned time)',D('für zwei Wochen')],['während + gen.','during (B1)',D('während der Arbeit')],['innerhalb + gen.','within (B1)',D('innerhalb einer Woche')]
 ], {cards:true})}
 <p>Years usually take no preposition: ${D('2026 ziehe ich nach München.')} (or ${D('im Jahr 2026')}).</p>`},
 {cat:'preps', title:'Prepositions of place and direction', level:'A1–A2', body:`
@@ -16680,11 +16958,53 @@ ${GT(['Going to …','Use','Example'],[
 ], {cards:true})}
 ${GT(['Being at …','Use','Example'],[
 ['cities, countries','in',D('in Hannover · in Deutschland')],['someone’s place, a company','bei',D('bei meinen Freunden · bei Siemens')],['home','zu Hause',D('Ich bin zu Hause.')],['coming from','aus / von',D('Ich komme aus Indien. · Ich komme von der Arbeit.')]
+], {cards:true})}
+<p>Compass points take in: ${de('im Norden')} · ${de('im Süden')} · ${de('im Osten')} · ${de('im Westen')} · ${de('im Norden der Stadt')}</p>`},
+{cat:'preps', title:'vor, seit and years', level:'A2', body:`<p><b>vor</b> + dative = ago, with the past: ${de('Vor zwei Jahren bin ich nach Deutschland gekommen.')}</p><p><b>seit</b> + dative = for / since, with the present: ${de('Ich wohne seit zwei Jahren in Hannover.')}</p><p>Years: ${de('2023')} or ${de('im Jahr 2023')}, never “in 2023”. ${de('Ich bin 1998 in Pune geboren.')}</p>`},
+{cat:'preps', title:'Two-way prepositions: Wo? or Wohin?', level:'A2', body:`
+<p><b>Wohin?</b> (movement to a place) → accusative. <b>Wo?</b> (location) → dative.</p>
+<p>${D('Ich gehe in die Mensa.')} (where to? accusative) · ${D('Ich bin in der Mensa.')} (where? dative)<br>${D('Ich lege das Handy auf den Tisch.')} · ${D('Das Handy liegt auf dem Tisch.')}</p>
+<p><b>in, an, auf, unter, über, vor, hinter, neben, zwischen</b> take the dative for a position (Wo?) and the accusative for movement to a place (Wohin?).</p>
+<div class="tablewrap"><table class="cards"><thead><tr><th>Word</th><th>Wo? (dative)</th><th>Wohin? (accusative)</th></tr></thead><tbody>
+<tr><td>${de('der Tisch')}</td><td>${de('auf dem Tisch')}</td><td>${de('auf den Tisch')}</td></tr>
+<tr><td>${de('die Wand')}</td><td>${de('an der Wand')}</td><td>${de('an die Wand')}</td></tr>
+<tr><td>${de('das Bad')}</td><td>${de('im Bad')}</td><td>${de('ins Bad')}</td></tr>
+<tr><td>${de('die Zimmer')}</td><td>${de('in den Zimmern')}</td><td>${de('in die Zimmer')}</td></tr>
+</tbody></table></div>`},
+{cat:'preps', title:'hin and her: rein, raus, hoch, runter', level:'A2', body:`
+<p>${D('hin')} means away from the speaker, ${D('her')} means towards the speaker: ${D('Komm her!')} · ${D('Ich gehe heute hin.')} Questions: ${D('Wohin?')} – ${D('dorthin')} · ${D('Woher?')} – ${D('von dort')}.</p>
+<p>In speech, herein and hinaus shrink to <b>rein, raus, rauf, runter, rüber</b>. They go to the end: ${de('Komm rein!')} ${de('Ich bringe den Müll runter.')} ${de('Ich trage die Kartons hoch.')}</p>`},
+{cat:'preps', title:'Directions: durch, entlang, an … vorbei', level:'A2', body:`
+${GT(['Preposition','Case','Example'],[
+[D('durch'),'acc.',D('Gehen Sie durch den Park.')],
+[D('entlang'),'acc., after the noun',D('Fahren Sie die Straße entlang.')],
+[D('an … vorbei'),'dat.',D('Gehen Sie am Bahnhof vorbei.')],
+[D('gegenüber'),'dat.',D('Die Apotheke ist gegenüber der Post.')],
+[D('um … herum'),'acc.',D('Fahren Sie um den Platz herum.')],
+[D('über'),'acc. (across)',D('Gehen Sie über die Brücke.')],
+[D('bis zu'),'dat.',D('Gehen Sie bis zur Ampel.')]
+], {cards:true})}
+<p>Woher? mirrors Wohin?: ${D('in die Stadt → aus der Stadt')} · ${D('zum Arzt → vom Arzt')}.</p>`},
+{cat:'preps', title:'Holidays: am Meer, ans Meer, in den Bergen', level:'A2', body:`
+${GT(['Place','Wo? (dative)','Wohin? (accusative)'],[
+['sea, lake',D('am Meer · am See'),D('ans Meer · an den See')],
+['mountains',D('in den Bergen'),D('in die Berge')],
+['island',D('auf der Insel'),D('auf die Insel')],
+['countryside',D('auf dem Land'),D('aufs Land')],
+['abroad',D('im Ausland'),D('ins Ausland')]
 ], {cards:true})}`},
-
-/* ---------- adjectives ---------- */
+/* ---------- adjectives and adverbs ---------- */
 {cat:'adj', title:'After sein: no ending', level:'A1', body:`
 <p>When the adjective comes after the noun with ${D('sein')}, ${D('werden')} or ${D('bleiben')}, it has no ending: ${D('Der Kaffee ist gut.')} ${D('Die Aufgabe ist schwer.')}</p>`},
+{cat:'adj', title:'Time words: montags, abends, zuerst, danach', level:'A1–A2', body:`
+${GT(['Word','Meaning','Example'],[
+[D('montags, dienstags …'),'every Monday …',D('Montags habe ich frei.')],
+[D('morgens, mittags, abends, nachts'),'in the mornings …',D('Abends lerne ich Deutsch.')],
+[D('zuerst, dann, danach, später, zum Schluss'),'first, then, after that, later, finally',D('Zuerst dusche ich, dann frühstücke ich.')],
+[D('immer, oft, manchmal, selten, nie'),'always … never',D('Ich fahre oft mit dem Rad.')],
+[D('vorher, nachher'),'before, afterwards',D('Ich rufe dich nachher an.')]
+], {cards:true})}
+<p>Words like montags and abends are written with a small letter.</p>`},
 {cat:'adj', title:'Adjective endings before a noun', level:'A2–B1', body:`
 <p>Before a noun, adjectives take endings. Rule of thumb: <b>the gender and case must be shown once</b>. If the article already shows it, the adjective takes a short ending (-e / -en); if not, the adjective shows it itself.</p>
 <p><b>After der / die / das</b> (also dieser, jeder, welcher)</p>
@@ -16693,6 +17013,18 @@ ${GT(['Case','masc.','fem.','neut.','plural'],[['Nom.','-e (der gute Kaffee)','-
 ${GT(['Case','masc.','fem.','neut.','plural (keine, meine)'],[['Nom.','-er (ein guter Kaffee)','-e (eine gute Idee)','-es (ein gutes Buch)','-en'],['Acc.','-en','-e','-es','-en'],['Dat.','-en','-en','-en','-en'],['Gen.','-en','-en','-en','-en']])}
 <p><b>No article</b></p>
 ${GT(['Case','masc.','fem.','neut.','plural'],[['Nom.','-er (guter Kaffee)','-e','-es','-e'],['Acc.','-en','-e','-es','-e'],['Dat.','-em','-er','-em','-en'],['Gen.','-en','-er','-en','-er']])}`},
+{cat:'adj', title:'Adjective endings after ein, kein, mein', level:'A2', body:`<div class="tablewrap"><table class="cards"><thead><tr><th></th><th>Nominative</th><th>Accusative</th></tr></thead><tbody>
+<tr><td>der</td><td>${de('ein warmer Mantel')}</td><td>${de('einen warmen Mantel')}</td></tr>
+<tr><td>die</td><td>${de('eine warme Jacke')}</td><td>${de('eine warme Jacke')}</td></tr>
+<tr><td>das</td><td>${de('ein warmes Hemd')}</td><td>${de('ein warmes Hemd')}</td></tr>
+<tr><td>plural</td><td>${de('meine warmen Schuhe')}</td><td>${de('meine warmen Schuhe')}</td></tr>
+</tbody></table></div><p>After sein: no ending: ${de('Der Mantel ist warm.')}</p>`},
+{cat:'adj', title:'Adjective endings after der, die, das', level:'A2', body:`<div class="tablewrap"><table class="cards"><thead><tr><th></th><th>Nominative</th><th>Accusative</th></tr></thead><tbody>
+<tr><td>der</td><td>${de('der alte Dom')}</td><td>${de('den alten Dom')}</td></tr>
+<tr><td>die</td><td>${de('die neue Brücke')}</td><td>${de('die neue Brücke')}</td></tr>
+<tr><td>das</td><td>${de('das kleine Café')}</td><td>${de('das kleine Café')}</td></tr>
+<tr><td>plural</td><td>${de('die alten Häuser')}</td><td>${de('die alten Häuser')}</td></tr>
+</tbody></table></div><p>Compare: ${de('ein alter Dom')} → ${de('der alte Dom')}; ${de('einen alten Dom')} → ${de('den alten Dom')}.</p>`},
 {cat:'adj', title:'Comparing: comparative and superlative', level:'A2', body:`
 ${GT(['Base','Comparative (-er)','Superlative (am -sten)'],[
 ['schnell','schneller','am schnellsten'],['alt','älter','am ältesten'],['groß','größer','am größten'],['gut','<b>besser</b>','<b>am besten</b>'],['viel','<b>mehr</b>','<b>am meisten</b>'],['gern','<b>lieber</b>','<b>am liebsten</b>'],['hoch','höher','am höchsten']
@@ -16700,7 +17032,24 @@ ${GT(['Base','Comparative (-er)','Superlative (am -sten)'],[
 <p>Many short adjectives add an umlaut. ${D('als')} = than: ${D('Berlin ist größer als Hannover.')} · ${D('so … wie')} = as … as: ${D('Er ist so alt wie ich.')}</p>`},
 {cat:'adj', title:'Adjectives as nouns', level:'B1', body:`
 <p>Adjectives can become nouns (capitalised, with adjective endings): ${D('der Deutsche, ein Deutscher, die Deutschen')} · ${D('der Angestellte')} (employee) · ${D('etwas Neues')} (something new).</p>`},
-
+{cat:'adj', title:'Partizip I and II as adjectives', level:'B1–B2', body:`
+<p>Participles can stand before a noun and take normal adjective endings.</p>
+${GT(['Form','Meaning','Example'],[
+['Partizip II','done (often passive)',D('das reparierte Auto') + ' · ' + D('ein gekochtes Ei')],
+['Partizip I (infinitive + d)','happening now',D('das schlafende Kind') + ' · ' + D('steigende Preise')],
+['extended (B2)','a whole phrase before the noun',D('der seit Jahren geplante Umzug')]
+], {cards:true})}
+<p>The extended form is a short relative clause: ${D('der Umzug, der seit Jahren geplant ist')}.</p>`},
+{cat:'adj', title:'Adjectives with prepositions', level:'B1–B2', body:`
+${GT(['Adjective','Case','Example'],[
+[D('stolz auf'),'acc.',D('Ich bin stolz auf dich.')],
+[D('zufrieden mit'),'dat.',D('Bist du mit dem Ergebnis zufrieden?')],
+[D('interessiert an'),'dat.',D('Ich bin an dem Job interessiert.')],
+[D('verantwortlich für'),'acc.',D('Sie ist für das Projekt verantwortlich.')],
+[D('bekannt für'),'acc.',D('Die Stadt ist für ihr Bier bekannt.')],
+[D('fertig mit'),'dat.',D('Ich bin mit der Arbeit fertig.')]
+], {cards:true})}
+<p>The same da-words work here: ${D('Ich bin stolz darauf.')}</p>`},
 /* ---------- numbers ---------- */
 {cat:'numbers', title:'0–20', level:'A1', body:`
 <p>${D('null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn')}<br>${D('elf, zwölf, dreizehn, vierzehn, fünfzehn, sechzehn, siebzehn, achtzehn, neunzehn, zwanzig')}</p>
@@ -16718,9 +17067,47 @@ ${GT(['Base','Comparative (-er)','Superlative (am -sten)'],[
 {cat:'numbers', title:'Telling the time', level:'A1', body:`
 <p><b>Official (24-hour):</b> 14:30 = ${D('vierzehn Uhr dreißig')}. Used for trains, offices, appointments.</p>
 <p><b>Everyday:</b> ${D('Viertel nach drei')} (3:15) · ${D('Viertel vor vier')} (3:45) · ${D('zehn nach drei')} · ${D('fünf vor vier')}<br><b>Careful:</b> ${D('halb vier')} = <b>3:30</b> (half <i>to</i> four), not 4:30.</p>
-<p>${D('Wie spät ist es?')} / ${D('Wie viel Uhr ist es?')} (What time is it?) · ${D('um acht Uhr')} (at 8 o'clock)</p>`}
+<p>${D('Wie spät ist es?')} / ${D('Wie viel Uhr ist es?')} (What time is it?) · ${D('um acht Uhr')} (at 8 o'clock)</p>`},
+{cat:'numbers', title:'Floors: im ersten Stock', level:'A2', body:`<p>${de('im Erdgeschoss')} · ${de('im Untergeschoss')} · ${de('im ersten Stock')} · ${de('im zweiten Stock')} · ${de('im dritten Stock')}</p><p>In Germany the ground floor is the Erdgeschoss, so der erste Stock is one floor up.</p>`},
+/* ---------- word building ---------- */
+{cat:'words', title:'Compound nouns', level:'A1', body:`
+<p>German joins nouns into one word. The <b>last part</b> decides the gender and the meaning.</p>
+<p>${D('das Haus')} + ${D('die Tür')} = ${D('die Haustür')} (the front door)<br>${D('der Bahnhof')} + ${D('das Café')} = ${D('das Bahnhofscafé')}<br>${D('die Arbeit')} + ${D('der Platz')} = ${D('der Arbeitsplatz')} (workplace). A linking -s- is common after -ung, -heit, -keit, -tion and some other words.</p>`},
+{cat:'words', title:'Making nouns: -ung, -heit, -keit, -er', level:'A2–B1', body:`
+${GT(['From','Ending','Example','Gender'],[
+['verb','-ung',D('bestellen → die Bestellung'),'die'],
+['verb','-er (person or tool)',D('fahren → der Fahrer'),'der'],
+['verb','infinitive as a noun',D('essen → das Essen'),'das'],
+['adjective','-heit',D('frei → die Freiheit'),'die'],
+['adjective','-keit',D('möglich → die Möglichkeit'),'die'],
+['adjective','-e',D('groß → die Größe'),'die'],
+['noun','-in (woman)',D('der Lehrer → die Lehrerin'),'die'],
+['noun','-schaft',D('der Freund → die Freundschaft'),'die'],
+['noun','-chen (small)',D('das Haus → das Häuschen'),'das']
+], {cards:true})}
+<p>The ending decides the gender, so these nouns are easy to learn.</p>`},
+{cat:'words', title:'Making adjectives: un-, -los, -bar, -ig, -lich, -isch', level:'A2–B1', body:`
+${GT(['Part','Meaning','Example'],[
+['un-','not',D('bekannt → unbekannt')],
+['-los','without',D('die Arbeit → arbeitslos')],
+['-bar','can be done',D('waschen → waschbar')],
+['-ig','having, like',D('die Sonne → sonnig')],
+['-lich','related to',D('der Freund → freundlich')],
+['-isch','from, typical of',D('Indien → indisch')],
+['-voll','full of',D('der Wert → wertvoll')]
+], {cards:true})}`},
+{cat:'words', title:'Noun–verb phrases and formal style', level:'B2', body:`
+${GT(['Phrase','Means','Example'],[
+[D('eine Entscheidung treffen'),'decide',D('Wir müssen eine Entscheidung treffen.')],
+[D('eine Frage stellen'),'ask',D('Darf ich eine Frage stellen?')],
+[D('in Frage kommen'),'be possible',D('Dieser Termin kommt nicht in Frage.')],
+[D('zur Verfügung stellen'),'provide',D('Wir stellen Ihnen einen Laptop zur Verfügung.')],
+[D('Kritik üben an'),'criticise',D('Er übt Kritik am Plan.')]
+], {cards:true})}
+<p>Formal texts turn verbs into nouns: ${D('nachdem wir angekommen sind')} → ${D('nach unserer Ankunft')} · ${D('weil es regnet')} → ${D('wegen des Regens')}.</p>`}
 ];
-const GL_CATS = [['all','All'],['terms','Grammar words'],['nouns','Nouns, articles, gender'],['pronouns','Pronouns'],['cases','Cases'],['verbs','Verbs and tenses'],['preps','Prepositions'],['adj','Adjectives'],['numbers','Numbers']];
+const GL_CATS = [['all','All'],['terms','Grammar words'],['nouns','Nouns and articles'],['pronouns','Pronouns'],['cases','Cases'],['verbs','Verbs and tenses'],['sentences','Sentences and connectors'],['preps','Prepositions'],['adj','Adjectives and adverbs'],['numbers','Numbers'],['words','Word building']];
+/* ===== END SHARED GRAMMAR GLOSSARY ===== */
 let glCat = 'all', glQuery = '';
 function renderGlossary(){
   const host = $('#gloss'); if (!host) return;
