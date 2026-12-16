@@ -1,57 +1,88 @@
-/* Deutschkurs design system: tokens shared by every page (sign-in, overview, dashboard, course).
+/* Deutschkurs design tokens, shared by every page (sign-in, roadmap, dashboard and the course).
  *
- * Idea: a German "Kursbuch" — warm paper, Königsblau ink, teacher-red corrections, and a squared
- * grid you only notice up close. Type is Archivo (a grotesk with condensed widths for headlines
- * and numbers) over IBM Plex Sans (plain zeros, distinct I/l/1 and clear umlauts at small sizes).
+ * The idea: the course is a line you travel, A1 to C1, like a line on a German transit map. Each
+ * level has its own line colour; it marks "where you are" (the current level, lesson, part and
+ * German text) and nothing else. Everything around it is quiet: a cool grey ground, white working
+ * surfaces, slate ink, small radii, no gradients.
  *
- * The course (course-source/deutschkurs.html) reads the same variable names, so changing a value
- * here restyles the whole site. The selectors for dark mode mirror the course's own, so the
- * course's light/dark switch keeps working.
+ * Type: Barlow (a DIN-like signage grotesk) for headings, labels, numbers and navigation; Source
+ * Sans 3 for reading. Plain zeros, distinct I/l/1 and clear umlauts at small sizes.
+ *
+ * The course (course-source/*.html) reads the older variable names (--paper, --sheet, --blue ...),
+ * mapped at the end of this file, so the course restyles without its files being changed.
+ * All text colours here are ≥ 4.5:1 on --surface and --ground, in light and dark.
  */
 :root{
   /* surfaces */
-  --paper:#F4F1EA; --sheet:#FFFDF9; --sunk:#EDE9E0; --grid:rgba(31,52,140,.045);
+  --ground:#EDEFEC; --surface:#FFFFFF; --sunk:#E2E5E0; --raise:#F6F7F5;
   /* text and lines */
-  --ink:#16181D; --muted:#585C66; --line:#E2DDD1; --line-strong:#C4BDAE; --field:#8C8577;
-  /* brand + signals (all text colours ≥ 4.5:1 on --sheet and --paper) */
-  --blue:#1E3EC0; --blue-ink:#1A3399; --blue-soft:#E7EBFA; --on-blue:#FFFFFF;
-  --red:#B42F27; --red-soft:#FBE9E6; --green:#126B45; --green-soft:#E1F1E7; --amber:#8A5100; --amber-soft:#FCEFD5;
-  --gold:#E8B100;
-  /* the one solid brand panel (dashboard Resume card) */
-  --hero:#1E3EC0; --on-hero:#FFFFFF;
-  /* depth */
-  --shadow-sm:0 1px 0 rgba(22,24,29,.04),0 1px 2px rgba(22,24,29,.05);
-  --shadow:0 1px 0 rgba(22,24,29,.03),0 1px 3px rgba(22,24,29,.05),0 14px 32px -18px rgba(22,28,60,.22);
-  --shadow-lg:0 2px 4px rgba(22,24,29,.05),0 24px 48px -20px rgba(22,28,60,.32);
+  --ink:#1B1F24; --muted:#525960; --line:#D7DBD4; --line-strong:#B4BAB1; --field:#868C84;
+  /* level lines (one colour per CEFR level) */
+  --lv-a1:#2846C4; --lv-a2:#A0306E; --lv-b1:#0E7468; --lv-b2:#AD520C; --lv-c1:#5E3FAE;
+  /* signals */
+  --ok:#17743F; --ok-soft:#E1F0E5; --bad:#BF2F1F; --bad-soft:#F8E5E1; --warn:#8A5600; --warn-soft:#F6ECD9;
+  --on-fill:#FFFFFF;
+  /* depth: one soft lift for things that float (menus, toasts, the sign-in panel) */
+  --lift:0 1px 2px rgba(27,31,36,.06),0 8px 24px -12px rgba(27,31,36,.18);
+  --lift-lg:0 2px 4px rgba(27,31,36,.06),0 20px 44px -18px rgba(27,31,36,.28);
   /* type */
-  --display:"Archivo Narrow","Archivo","Arial Narrow",system-ui,sans-serif;
-  --headline:"Archivo","Archivo Narrow","Arial Narrow",system-ui,sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --sound:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
-  /* shape + motion */
-  --r-sm:8px; --r-md:12px; --r-lg:18px;
-  --ease:cubic-bezier(.2,.7,.2,1); --t-fast:140ms; --t:220ms;
+  --sign:"Barlow","Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --sign-narrow:"Barlow Semi Condensed","Barlow","Arial Narrow",system-ui,sans-serif;
+  --read:"Source Sans 3","Source Sans Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* type scale (rem, ratio ≈ 1.2) */
+  --t-xs:.8125rem; --t-sm:.875rem; --t-md:1rem; --t-lg:1.1875rem; --t-xl:1.4375rem; --t-2xl:1.75rem; --t-3xl:2.125rem; --t-4xl:2.625rem;
+  /* shape */
+  --r-xs:4px; --r-sm:6px; --r-md:8px; --r-lg:10px;
+  /* spacing (4 px steps) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  /* motion */
+  --ease:cubic-bezier(.22,.8,.24,1); --ease-in:cubic-bezier(.5,0,.75,0); --t-fast:120ms; --t:200ms; --t-slow:420ms;
+  /* layout */
+  --page:1200px; --shell-h:56px; --tabbar-h:64px;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0E1014; --sheet:#16191F; --sunk:#23272F; --grid:rgba(150,170,255,.035);
-  --ink:#ECEAE4; --muted:#A3A6AE; --line:#272B33; --line-strong:#3A3F4A; --field:#646A76;
-  --blue:#93A8FF; --blue-ink:#B8C5FF; --blue-soft:#1B2340; --on-blue:#0E1014;
-  --red:#FF8F84; --red-soft:#3A1E21; --green:#6AD69B; --green-soft:#13291F; --amber:#F2B65C; --amber-soft:#33281A;
-  --gold:#F5C842; --hero:#1C2C78; --on-hero:#F1EFE9;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
-  --shadow:0 1px 2px rgba(0,0,0,.35),0 16px 36px -18px rgba(0,0,0,.6);
-  --shadow-lg:0 2px 6px rgba(0,0,0,.4),0 28px 56px -20px rgba(0,0,0,.7);
+  --ground:#121416; --surface:#1A1D21; --sunk:#24282D; --raise:#1F2226;
+  --ink:#E9EBE7; --muted:#A6ACB2; --line:#2B3035; --line-strong:#454B52; --field:#6E757C;
+  --lv-a1:#93A6FF; --lv-a2:#F08CC3; --lv-b1:#5DCDB9; --lv-b2:#F2A660; --lv-c1:#BBA6F7;
+  --ok:#6BD394; --ok-soft:#16291E; --bad:#FF8A7A; --bad-soft:#371C19; --warn:#F0B860; --warn-soft:#30261A;
+  --on-fill:#121416;
+  --lift:0 1px 2px rgba(0,0,0,.4),0 10px 28px -12px rgba(0,0,0,.6);
+  --lift-lg:0 2px 6px rgba(0,0,0,.4),0 24px 52px -18px rgba(0,0,0,.7);
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --paper:#0E1014; --sheet:#16191F; --sunk:#23272F; --grid:rgba(150,170,255,.035);
-  --ink:#ECEAE4; --muted:#A3A6AE; --line:#272B33; --line-strong:#3A3F4A; --field:#646A76;
-  --blue:#93A8FF; --blue-ink:#B8C5FF; --blue-soft:#1B2340; --on-blue:#0E1014;
-  --red:#FF8F84; --red-soft:#3A1E21; --green:#6AD69B; --green-soft:#13291F; --amber:#F2B65C; --amber-soft:#33281A;
-  --gold:#F5C842; --hero:#1C2C78; --on-hero:#F1EFE9;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
-  --shadow:0 1px 2px rgba(0,0,0,.35),0 16px 36px -18px rgba(0,0,0,.6);
-  --shadow-lg:0 2px 6px rgba(0,0,0,.4),0 28px 56px -20px rgba(0,0,0,.7);
+  --ground:#121416; --surface:#1A1D21; --sunk:#24282D; --raise:#1F2226;
+  --ink:#E9EBE7; --muted:#A6ACB2; --line:#2B3035; --line-strong:#454B52; --field:#6E757C;
+  --lv-a1:#93A6FF; --lv-a2:#F08CC3; --lv-b1:#5DCDB9; --lv-b2:#F2A660; --lv-c1:#BBA6F7;
+  --ok:#6BD394; --ok-soft:#16291E; --bad:#FF8A7A; --bad-soft:#371C19; --warn:#F0B860; --warn-soft:#30261A;
+  --on-fill:#121416;
+  --lift:0 1px 2px rgba(0,0,0,.4),0 10px 28px -12px rgba(0,0,0,.6);
+  --lift-lg:0 2px 6px rgba(0,0,0,.4),0 24px 52px -18px rgba(0,0,0,.7);
   color-scheme:dark;
+}
+
+/* The page's level picks its line colour ("accent"). <html data-level="a2"> on A2 pages. */
+:root{--accent:var(--lv-a1)}
+:root[data-level="a2"]{--accent:var(--lv-a2)}
+:root[data-level="b1"]{--accent:var(--lv-b1)}
+:root[data-level="b2"]{--accent:var(--lv-b2)}
+:root[data-level="c1"]{--accent:var(--lv-c1)}
+:root{
+  --accent-soft:color-mix(in srgb,var(--accent) 11%,var(--surface));
+  --accent-line:color-mix(in srgb,var(--accent) 45%,var(--surface));
+}
+
+/* The names the course and older styles use. The selector outranks the course's own light and
+   dark :root rules (which sit before this file), so these always win. */
+:root:not(#dk-x){
+  --paper:var(--ground); --sheet:var(--surface);
+  --blue:var(--accent); --blue-ink:var(--accent); --blue-soft:var(--accent-soft); --on-blue:var(--on-fill);
+  --green:var(--ok); --green-soft:var(--ok-soft); --red:var(--bad); --red-soft:var(--bad-soft); --amber:var(--warn); --amber-soft:var(--warn-soft);
+  --shadow-sm:none; --shadow:none; --shadow-lg:var(--lift-lg);
+  --display:var(--sign-narrow); --headline:var(--sign); --body:var(--read); --sound:var(--sign-narrow);
+  --grid:transparent;
+}
+@supports not (color:color-mix(in srgb,red 50%,blue)){
+  :root{--accent-soft:var(--raise); --accent-line:var(--line-strong)}
 }

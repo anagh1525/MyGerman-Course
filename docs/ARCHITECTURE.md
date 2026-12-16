@@ -30,14 +30,18 @@ The sign-in page loads only Firebase Auth (44 KB compressed). Firestore is in `s
 
 ## Design system
 
-All pages share one set of tokens and building blocks:
+The idea: the course is a line you travel, A1 to C1, drawn like a transit map. Each CEFR level has its own line colour (A1 blue, A2 magenta, B1 teal, B2 orange, C1 violet). The page's accent is the colour of the level you are in (`<html data-level="a1">`); everything else stays neutral grey, white and slate ink. Primary buttons are ink, not colour, so the level colour always means "where you are".
 
-- `src/styles/tokens.css`: colours (light and dark), fonts, radii, shadows, motion timings. The course uses the same variable names, so a value changed here changes the whole site.
-- `src/styles/system.css`: base type, the top band and navigation, buttons, chips, cards, form fields, focus rings, reduced motion, skip link.
-- `src/styles/app.css`: layouts of the sign-in page, overview and dashboard.
-- `src/styles/course-theme.css`: the course's lessons, exercises, flashcards, role-plays, tests and progress views.
+- `src/styles/tokens.css`: colours (light and dark), level line colours, fonts, type scale, radii, spacing, shadows, motion timings. A mapping block at the end gives the course's own variable names (`--paper`, `--blue`, ...) the new values, so a value changed here changes the whole site.
+- `src/styles/system.css`: base type, buttons, fields, chips, the shell header (a bottom tab bar under 760px), the level ladder, the route, motion and reduced motion, skip link.
+- `src/styles/app.css`: layouts of the sign-in page, Today (dashboard) and Roadmap (overview), the week line and notices.
+- `src/styles/course-theme.css`: the course's lessons, rail of stops, exercises, flashcards, role-plays, tests and progress views.
+- `src/lib/levels.js`: the list of levels (open, growing, planned) and the ladder and route markup. Adding B1 later means: add its course (see "Course levels"), set it to open here, done.
+- `src/lib/shell.js`: one header for every page. Vite fills `<!--SHELL page="...">` and `<!--ROUTE-->` in the HTML pages; `scripts/course-lib.mjs` uses the same function for the course pages, so the course and the site share one navigation.
 
-Type: Archivo (condensed widths for headlines and numbers), Archivo Narrow (labels), IBM Plex Sans (body), IBM Plex Sans Condensed (pronunciation). All text colours meet WCAG AA (4.5:1) on their backgrounds in both themes; form-field borders are 3:1.
+Navigation: global header (brand, level ladder on course pages, Today / Course / Roadmap, account); inside a course, the course's own band (Lesson, Course plan, Grammar, Progress, How it works) is the local navigation.
+
+Type: Barlow and Barlow Semi Condensed (signage: headings, numbers, labels), Source Sans 3 (reading). Radii 4 to 10px, no gradients. All text colours meet WCAG AA (4.5:1) on their backgrounds in both themes.
 
 ## The AI tutor (adaptive practice)
 

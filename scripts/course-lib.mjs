@@ -8,6 +8,7 @@
 // the full parts to approved accounts.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { shellHtml } from '../src/lib/shell.js';
 
 export const COURSE_SOURCE_URL = new URL('../course-source/deutschkurs.html', import.meta.url);
 
@@ -44,7 +45,7 @@ function replaceOnce(haystack, marker, replacement, label, { last = false } = {}
 const headInject = (course) => `<head>
 <!-- deutschkurs-web: injected by scripts/build-course.mjs -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#2340B8">
+<meta name="theme-color" content="#FFFFFF">
 <style>
 html.dk-pending body{visibility:hidden}
 /* Loading screen: shown while the course, your access and your progress load (the rest of the
@@ -56,14 +57,6 @@ html.dk-pending .dk-loading{visibility:visible;display:flex;position:fixed;inset
 .dk-loading .slow a{color:var(--blue-ink,#1C3396);font-weight:600}
 @keyframes dkspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.dk-loading .spin{animation-duration:2.4s}}
-.dk-acct{background:var(--blue-soft,#E8EDFC);border-bottom:1px solid var(--line,#DCE2EE);font:600 13.5px/1.2 var(--body,system-ui,sans-serif);color:var(--ink,#172033)}
-.dk-acct .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:7px}
-.dk-acct a,.dk-acct button{color:var(--blue-ink,#1C3396);text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:4px 2px}
-.dk-acct a:hover,.dk-acct button:hover{text-decoration:underline}
-.dk-acct .dk-levels{display:inline-flex;gap:4px}
-.dk-acct .dk-levels a[aria-current="page"]{text-decoration:underline}
-.dk-acct .who{margin-left:auto;color:var(--muted,#566079);font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}
-.dk-acct .sync{color:var(--muted,#566079);font-weight:400}
 .dk-banner{background:var(--amber-soft,#FFF1D6);color:var(--ink,#172033);border-bottom:1px solid var(--line,#DCE2EE);font:400 14px/1.4 var(--body,system-ui,sans-serif)}
 .dk-banner .in{max-width:1180px;margin:0 auto;padding-block:9px}
 .dk-banner a{color:var(--blue-ink,#1C3396);font-weight:600}
@@ -83,6 +76,7 @@ html.dk-pending .dk-loading{visibility:visible;display:flex;position:fixed;inset
 (function () {
   var root = document.documentElement, resolve;
   root.classList.add('dk-pending');
+  root.setAttribute('data-level', '${course.level}');
   var ready = new Promise(function (r) { resolve = r; });
   window.__dkResolveBridge = resolve;
   window.claude = { use: function (name) { return ready.then(function (b) { return b.use(name); }); } };
@@ -108,7 +102,7 @@ window.__dkViewUrl = function (v) {
 <script type="module" src="/src/pages/course-bridge.js"></script>`;
 
 const bar = (course) => `<div class="dk-loading" id="dkLoading" role="status" aria-live="polite"><div class="spin" aria-hidden="true"></div><div id="dkLoadingText">Loading your course…</div><div class="slow" id="dkLoadingSlow" hidden>This is taking longer than usual (slow connection?). It will open by itself, or you can <a href="">reload</a>.</div></div>
-<div class="dk-acct" id="dkAcct"><div class="in gut"><a href="/dashboard" id="dkHome">&larr; My dashboard</a><a href="/overview">Course overview</a><span class="dk-levels" aria-label="Course level">${Object.values(COURSES).map((c) => `<a href="${c.base}"${c.level === course.level ? ' aria-current="page"' : ''}>${c.label}</a>`).join('')}</span><span class="sync" id="dkSync"></span><span class="who" id="dkWho"></span><button type="button" id="dkSignOut">Sign out</button></div></div>
+<div class="dk-acct shell" id="dkAcct"><div class="in">${shellHtml({ page: 'course', level: course.level, base: course.base })}</div></div>
 <div class="dk-banner" id="dkBanner" hidden><div class="in gut" id="dkBannerText"></div></div>
 <header class="band">`;
 

@@ -1,5 +1,18 @@
 import { defineConfig, loadEnv } from 'vite';
 import { resolve } from 'node:path';
+import { shellHtml } from './src/lib/shell.js';
+import { routeHtml } from './src/lib/levels.js';
+
+// The site header (src/lib/shell.js) goes into each page at <!--SHELL page="..."-->, the same
+// markup the course pages get from the course build.
+function siteShell() {
+  return {
+    name: 'site-shell',
+    transformIndexHtml: (html) => html
+      .replace(/<!--SHELL page="(\w+)"-->/g, (_, page) => shellHtml({ page }))
+      .replace('<!--ROUTE-->', () => routeHtml()),
+  };
+}
 
 // Serves api/*.js (Vercel functions in production) from the dev and preview servers too, so
 // `npm run dev`, `npm run preview` and the end-to-end test work the same way locally.
@@ -47,7 +60,7 @@ function cleanUrls() {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
-    plugins: [cleanUrls(), localApi({ ...env, ...process.env })],
+    plugins: [siteShell(), cleanUrls(), localApi({ ...env, ...process.env })],
     build: {
       target: 'es2020',
       chunkSizeWarningLimit: 900,

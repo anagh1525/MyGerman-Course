@@ -110,7 +110,8 @@ async function startDemo(kind, user) {
     $('dkWho').hidden = true;
     $('dkSignOut').hidden = true;
     const home = $('dkHome');
-    home.textContent = 'Sign in';
+    const label = home.querySelector('.lbl');
+    if (label) label.textContent = 'Sign in'; else home.textContent = 'Sign in';
     home.href = '/?next=' + encodeURIComponent('/dashboard');
   }
   resolveBridge(browserOnly);

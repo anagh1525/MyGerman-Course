@@ -85,13 +85,14 @@ function strip(s) {
 // build warns and the course keeps its original look.
 function applyTheme(page) {
   const FONTS_OLD = /<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2\?family=Atkinson[^"]*">/;
-  const FONTS_NEW = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800'
-    + '&family=Archivo+Narrow:wght@500..700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400'
-    + '&family=IBM+Plex+Sans+Condensed:wght@500&display=swap">';
+  const FONTS_NEW = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700'
+    + '&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">';
   if (FONTS_OLD.test(page)) page = page.replace(FONTS_OLD, () => FONTS_NEW);
   else console.warn('[build-course] theme: course font link not found; fonts not swapped');
-  page = page.replace('<meta name="theme-color" content="#2340B8">',
-    '<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)">');
+  page = page.replace('<meta name="theme-color" content="#FFFFFF">',
+    '<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#1A1D21" media="(prefers-color-scheme: dark)">');
+  // The phone tab bar (site header) needs room at the bottom of the page.
+  page = page.replace(/<body([^>]*)>/, (m, a) => (/class=/.test(a) ? m.replace('class="', 'class="has-tabbar ') : `<body${a} class="has-tabbar">`));
   // After the course's last stylesheet (it sits at the top of <body>), inlined, so it wins the cascade.
   const bar = page.indexOf('<div class="dk-loading"');
   const at = bar < 0 ? -1 : page.lastIndexOf('</style>', bar);

@@ -65,7 +65,7 @@
   ],
   "functions": {
     "api/course-app.js": {
-      "includeFiles": "{course-source/**,scripts/course-lib.mjs}",
+      "includeFiles": "{course-source/**,scripts/course-lib.mjs,src/lib/shell.js,src/lib/levels.js}",
       "maxDuration": 10
     },
     "api/course-audio.js": {

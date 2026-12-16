@@ -1,35 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-level="a1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Deutschkurs · My dashboard</title>
-<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)">
+<title>Deutschkurs · Today</title>
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1D21" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..800&family=Archivo+Narrow:wght@500..700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="/src/styles/app.css">
 </head>
-<body>
+<body class="has-tabbar">
 <a class="skip" href="#main">Skip to content</a>
-<header class="band">
-  <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="band-in gut">
-    <a class="brand" href="/dashboard"><span class="mark" aria-hidden="true">De</span><span class="brand-t"><strong>Deutschkurs</strong><span id="who">My dashboard</span></span></a>
-    <nav class="nav" aria-label="Site">
-      <a href="/dashboard" aria-current="page">Dashboard</a>
-      <a href="/course" id="navCourse">Course</a>
-      <a href="/course/progress" id="navProgress">Detailed progress</a>
-      <button type="button" id="signOutBtn">Sign out</button>
-    </nav>
-  </div>
-</header>
+<header class="shell"><div class="in"><!--SHELL page="today"--></div></header>
 
-<main class="gut" id="main">
-  <div id="loading" class="spinner" style="margin-top:24px">Loading your progress…</div>
+<main id="main" class="today-page">
+  <div id="loading" class="skeleton" role="status" aria-label="Loading your progress"><span class="sk sk-h"></span><span class="sk sk-panel"></span><span class="sk sk-row"></span></div>
   <div id="dash" hidden></div>
 </main>
 <script type="module" src="/src/pages/dashboard.js"></script>
