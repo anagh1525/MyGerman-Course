@@ -121,6 +121,18 @@ async function signIn(pg, email, password) {
   const days = (userDoc.fields.activeDays && userDoc.fields.activeDays.arrayValue.values) || [];
   ok(days.length >= 1 && !(userDoc.fields.lessons), 'A2 adds its study days to users/{uid}.activeDays and leaves the A1 summary alone');
 
+  // ---------- course plan: the level cards switch between the A1 and A2 plans ----------
+  await p.goto(BASE + '/a2/plan'); await ready(p);
+  ok(await p.evaluate(() => !document.getElementById('view-plan').hidden && !!document.querySelector('#view-plan .lvl.here[aria-current="page"]')
+    && document.querySelector('#view-plan .lvl.here b').textContent === 'A2'), 'A2 course plan marks A2 as the current level');
+  await p.click('#view-plan a.dk-lvl-link[href="/course/plan"]');
+  await p.waitForURL(/\/course\/plan$/); await ready(p);
+  ok(await p.evaluate(() => !document.getElementById('view-plan').hidden && /A1 · Beginner, week by week/.test(document.getElementById('view-plan').textContent)), 'A1 card in the A2 plan opens the A1 course plan');
+  await p.click('#view-plan a.dk-lvl-link[href="/a2/plan"]');
+  await p.waitForURL(/\/a2\/plan$/); await ready(p);
+  ok(await p.evaluate(() => !document.getElementById('view-plan').hidden && /A2 · Elementary, week by week/.test(document.getElementById('view-plan').textContent)), 'A2 card in the A1 plan opens the A2 course plan');
+  ok(await p.evaluate(() => !document.querySelector('#view-plan a.dk-lvl-link[href*="b1"]')), 'levels not on the website (B1–C1) are not links');
+
   // ---------- A1 still loads only its own progress ----------
   await p.goto(BASE + '/course'); await ready(p);
   ok(await p.evaluate(() => window.__dk.LESSONS.length) === 126, 'A1 course still full (126)');
@@ -130,13 +142,13 @@ async function signIn(pg, email, password) {
   ok(json(await fsDoc(`users/${uid}/lessons/A2-core`)).mistakes.length === 3, 'A2 documents untouched after A1 saves');
 
   // ---------- dashboard level switch ----------
-  await p.goto(BASE + '/dashboard'); await p.waitForSelector('#dash:not([hidden]) .nav.levels');
+  await p.goto(BASE + '/dashboard'); await p.waitForSelector('#dash:not([hidden]) .levels-switch');
   ok(/Your German, A2/.test(await p.textContent('#dash')), 'dashboard opens on A2 once A2 is started');
   ok(await p.evaluate(() => document.getElementById('navCourse').getAttribute('href')) === '/a2', 'top navigation points to the A2 course');
   ok(await p.evaluate(() => /^\/a2\?lesson=A2-/.test(document.querySelector('.resume a.btn').getAttribute('href'))), 'A2 Resume opens /a2?lesson=A2-…');
-  await p.click('.nav.levels [data-level="a1"]');
+  await p.click('.levels-switch [data-level="a1"]');
   ok(/Your German, A1/.test(await p.textContent('#dash')), 'switching to A1 shows the A1 dashboard');
-  await p.click('.nav.levels [data-level="a2"]');
+  await p.click('.levels-switch [data-level="a2"]');
   ok(/Your German, A2/.test(await p.textContent('#dash')), 'and back to A2');
 
   // ---------- deep link and second device ----------

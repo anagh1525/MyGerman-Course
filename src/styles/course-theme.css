@@ -24,9 +24,14 @@ ul.tidy li::marker{color:var(--blue)}
 .dk-acct .who,.dk-acct .sync{color:var(--bar-ink);opacity:.62}
 .dk-acct .in{gap:2px 14px}
 .dk-acct :focus-visible{outline-color:var(--bar-ink)}
-.dk-acct .dk-levels{display:inline-flex;gap:2px;padding:2px;border:1px solid color-mix(in srgb,var(--bar-ink) 30%,transparent);border-radius:999px}
-.dk-acct .dk-levels a{padding:3px 11px;border-radius:999px;font:600 12px/1.3 var(--headline);letter-spacing:.06em;opacity:.78}
+/* Course level switch: "Course level" label + one button per level with its name. */
+.dk-acct .dk-levels{display:inline-flex;align-items:center;gap:2px;padding:2px 2px 2px 10px;border:1px solid color-mix(in srgb,var(--bar-ink) 30%,transparent);border-radius:999px}
+.dk-acct .dk-levels-lab{color:var(--bar-ink);opacity:.62;margin-right:6px;font:500 12.5px/1.2 var(--body)}
+.dk-acct .dk-levels a{padding:4px 12px;border-radius:999px;font:600 12.5px/1.3 var(--body);opacity:.86}
+.dk-acct .dk-levels a .nm{font-weight:500}
+.dk-acct .dk-levels a:hover{background:color-mix(in srgb,var(--bar-ink) 14%,transparent);text-decoration:none;opacity:1}
 .dk-acct .dk-levels a[aria-current="page"]{background:var(--bar-ink);color:#16181D;opacity:1;text-decoration:none}
+@media (max-width:600px){.dk-acct .dk-levels a .nm{display:none}}
 .dk-banner{background:var(--amber-soft);border-bottom:1px solid color-mix(in srgb,var(--amber) 25%,transparent);font:400 14px/1.5 var(--body)}
 .dk-banner .in{padding-block:10px}
 .dk-loading{font-family:var(--body)}
@@ -159,6 +164,12 @@ input[type=text],textarea{border:1px solid var(--field);border-radius:12px}
 .skill .val,.srow .val{font:750 18px/1 var(--headline);font-stretch:75%}
 .lvl{border-radius:14px}
 .lvl b{font:800 34px/1 var(--headline);font-stretch:70%}
+/* Course plan: levels that are on the website link to their own plan. */
+a.lvl.dk-lvl-link{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+a.lvl.dk-lvl-link:hover{border-color:var(--blue);box-shadow:var(--shadow);transform:translateY(-1px)}
+a.lvl.dk-lvl-link .dk-lvl-go{display:block;margin-top:8px;color:var(--blue);font:600 14px/1.3 var(--body)}
+a.lvl.dk-lvl-link:hover .dk-lvl-go{text-decoration:underline;text-underline-offset:.2em}
+@media (prefers-reduced-motion:reduce){a.lvl.dk-lvl-link:hover{transform:none}}
 .card{border-radius:18px;padding:20px 22px}
 .done-card{border-radius:16px;border-left:3px solid var(--green)}
 details{border-radius:12px;border-color:var(--line)}
