@@ -71,9 +71,13 @@ try {
 // Edit them in one level's artifact and copy the block into every other level's artifact (see docs/MAINTENANCE.md).
 {
   const block = (src, start, end) => { const i = src.indexOf(start), j = src.indexOf(end, i); return i < 0 || j < 0 ? null : src.slice(i, j); };
-  const SHARED = [['/* ===== SHARED GRAMMAR GLOSSARY', '/* ===== END SHARED GRAMMAR GLOSSARY ===== */'], ['/* ===== SHARED GRAMMAR TRACK', '\n];\n']];
-  for (const [start, end] of SHARED) {
-    const a = block(parts.script, start, end), b = block(partsA2.script, start, end);
+  const SHARED = [
+    ['script', '/* ===== SHARED GRAMMAR GLOSSARY', '/* ===== END SHARED GRAMMAR GLOSSARY ===== */'],
+    ['script', '/* ===== SHARED GRAMMAR TRACK', '\n];\n'],
+    ['page', '/* ===== SHARED GRAMMAR STYLES', '/* ===== END SHARED GRAMMAR STYLES ===== */'], // glossary visuals (CSS)
+  ];
+  for (const [where, start, end] of SHARED) {
+    const a = block(parts[where], start, end), b = block(partsA2[where], start, end);
     if (!a || !b || a !== b) {
       console.error(`\n[build-course] The block starting "${start}" is ${!a || !b ? 'missing from' : 'different in'} the A1 and A2 course files. `
         + 'The Grammar tab must be identical on every level: copy the block from the newer course into the other one.\n');
