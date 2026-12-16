@@ -265,6 +265,9 @@ function linkLevelCards(page, course, warnings) {
     if (!c) return m;
     n++;
     if (c.level === course.level) return `<div class="lvl here" aria-current="page"><b>${code}</b><span>${text}</span></div>`;
+    // The course text can't know the learner's progress (the A2 plan called A1 "done" for everyone),
+    // so other levels' cards show no status.
+    text = text.replace(/\s*·\s*done\b/i, '');
     return `<a class="lvl dk-lvl-link" href="${c.base}/plan"><b>${code}</b><span>${text}</span><span class="dk-lvl-go">See the ${code} plan &rarr;</span></a>`;
   });
   if (!n) warnings.push('course plan level cards not found: they stay plain');
@@ -286,6 +289,11 @@ export function splitCourse(html, sampleIds = DEMO_LESSON_IDS, level = 'a1') {
   const warnings = [];
   const course = courseOf(level);
   html = replaceOnce(html, '<head>', headInject(course), '<head>');
+  // The course export has a bare <html>. Mark the page as English (like the other site pages) so
+  // screen readers use an English voice and browsers don't guess the language from the German examples.
+  html = html.replace(/<html(?![^>]*\blang=)/i, '<html lang="en"');
+  // Same tab title pattern as the other site pages ("Deutschkurs · Sign in"), whatever the export calls itself.
+  html = html.replace(/<title>[^<]*<\/title>/i, `<title>Deutschkurs · ${course.label}</title>`);
   html = replaceOnce(html, '<header class="band">', bar(course), 'course header');
   html = replaceOnce(html, BOOT, HOOK, 'course boot', { last: true });
   html = applyAudioHooks(html, warnings);
