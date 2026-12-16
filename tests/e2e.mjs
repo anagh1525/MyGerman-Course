@@ -94,12 +94,12 @@ async function signUp(p, email, password, name) {
   { const o = await overviewAs(p); ok(o.who === 'guest' && o.signup && !o.cont && o.freeChips === 3, 'guest overview offers sign-up and the free lessons: ' + JSON.stringify(o)); }
   ok(/Lesson 86/.test(await p.textContent('#weeks')), 'overview lists the whole roadmap (Lesson 86)');
 
-  await p.goto(BASE + '/course.html#lesson'); await ready(p);
+  await p.goto(BASE + '/a1#lesson'); await ready(p);
   ok(await accessOnPage(p) === 'guest', 'guest gets the demo');
   ok(await lessonCount(p) === 3, 'demo course contains only the 3 sample lessons: ' + await lessonCount(p));
   ok(/Demo/.test(await p.textContent('#dkBanner')), 'demo banner shown to guests');
   ok(await p.evaluate(() => !document.querySelector('.lesson[data-lesson="A1-W1-L4"]')), 'demo page has no Lesson 4 section');
-  await p.goto(BASE + '/course.html?lesson=A1-W2-L7#lesson'); await ready(p);
+  await p.goto(BASE + '/a1?lesson=A1-W2-L7#lesson'); await ready(p);
   ok(await p.evaluate(() => !window.__dk.byId('A1-W2-L7')), 'locked lesson does not exist in the demo');
   const assets = readdirSync('dist/course-assets');
   ok(assets.length === 1 && /^demo-app\./.test(assets[0]), 'only the demo script is in public files: ' + assets.join(','));
@@ -108,7 +108,7 @@ async function signUp(p, email, password, name) {
   ok((await fetch(BASE + '/api/course-app', { headers: { Authorization: 'Bearer abc.def.ghijklmnopqrstuvwxyz' } })).status === 401, 'API refuses a forged token');
 
   // Natural voice for guests: sample-lesson clips only, browser voice for the rest.
-  await p.goto(BASE + '/course.html#lesson'); await ready(p);
+  await p.goto(BASE + '/a1#lesson'); await ready(p);
   ok(await p.$eval('.voice-select', (s) => s.options[0].textContent.includes('Thorsten') && s.value === 'dk:natural'), 'voice menu offers the natural voice first, selected by default');
   const pubResp = await clickSay(p, 'A1-W1-L1');
   ok(pubResp && pubResp.status() === 200 && pubResp.headers()['content-type'] === 'audio/mpeg', 'guest: a Lesson 1 speaker plays its recorded clip');
@@ -136,12 +136,12 @@ async function signUp(p, email, password, name) {
   ok(!!(aDoc && aDoc.fields.consent), 'consent is recorded in the user document');
 
   // ---------- pending: demo only, cannot approve themselves ----------
-  await p.goto(BASE + '/course.html#lesson'); await ready(p);
+  await p.goto(BASE + '/a1#lesson'); await ready(p);
   ok(await accessOnPage(p) === 'pending' && await lessonCount(p) === 3, 'pending account gets the demo only');
   ok(/waiting for approval/.test(await p.textContent('#dkBanner')), 'course shows the pending banner');
   ok(await p.evaluate(() => { const t = document.getElementById('view-how').textContent; return /AI tutor/.test(t) && !/Claude|in chat/.test(t); }), 'How it works tab is the website version (no Claude, no chat)');
   { const o = await overviewAs(p); ok(o.who === 'pending' && !o.signup && !o.cont, 'pending overview has no sign-up button: ' + JSON.stringify(o)); }
-  await p.goto(BASE + '/course'); await ready(p);
+  await p.goto(BASE + '/a1'); await ready(p);
   const apiPending = await fetch(BASE + '/api/course-app', { headers: { Authorization: 'Bearer ' + a.idToken } });
   ok(apiPending.status === 403 && (await apiPending.json()).access === 'pending', 'API refuses the full course to a pending account');
   const self = await fetch(`${FS}/users/${a.localId}?updateMask.fieldPaths=approved`, { method: 'PATCH', headers: { Authorization: 'Bearer ' + a.idToken, 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: { approved: { booleanValue: true } } }) });
@@ -157,7 +157,7 @@ async function signUp(p, email, password, name) {
   await p.waitForFunction(() => document.documentElement.dataset.dkAccess === 'full', null, { timeout: 25000 }); await ready(p);
   ok(await lessonCount(p) === 126, 'after approval the open page reloads into the full course: ' + await lessonCount(p));
   { const o = await overviewAs(p); ok(o.who === 'full' && !o.signup && o.cont && o.freeChips === 0, 'approved overview offers Continue learning, no sign-up or demo: ' + JSON.stringify(o)); }
-  await p.goto(BASE + '/course'); await ready(p);
+  await p.goto(BASE + '/a1'); await ready(p);
   ok(await p.evaluate(() => !!document.querySelector('.lesson[data-lesson="A1-W2-E"]')), 'full course has the Week 1–2 lesson sections back');
   const apiFull = await fetch(BASE + '/api/course-app', { headers: { Authorization: 'Bearer ' + a.idToken } });
   const etag = apiFull.headers.get('etag');
@@ -183,15 +183,17 @@ async function signUp(p, email, password, name) {
   for (const v of ['plan', 'grammar', 'progress', 'how', 'lesson']) { await p.click(`.tab[data-view="${v}"]`); ok(await p.isVisible('#view-' + v), 'tab ' + v + ' opens'); }
   // Clean addresses: each tab has its own address, and old #hash links still open the right tab.
   await p.click('.tab[data-view="grammar"]');
-  ok(new URL(p.url()).pathname === '/course/grammar', 'tab address is /course/grammar: ' + p.url());
+  ok(new URL(p.url()).pathname === '/a1/grammar', 'tab address is /a1/grammar: ' + p.url());
   await p.click('.tab[data-view="lesson"]');
-  ok(new URL(p.url()).pathname === '/course' && !new URL(p.url()).hash, 'lesson tab address is /course: ' + p.url());
-  await p.goto(BASE + '/course/progress'); await ready(p);
-  ok(await p.isVisible('#view-progress') && !(await p.isVisible('#view-lesson')), '/course/progress opens the Progress tab');
+  ok(new URL(p.url()).pathname === '/a1' && !new URL(p.url()).hash, 'lesson tab address is /a1: ' + p.url());
+  await p.goto(BASE + '/a1/progress'); await ready(p);
+  ok(await p.isVisible('#view-progress') && !(await p.isVisible('#view-lesson')), '/a1/progress opens the Progress tab');
   await p.goto(BASE + '/course.html#plan'); await ready(p);
-  ok(await p.isVisible('#view-plan') && new URL(p.url()).pathname === '/course/plan', 'old link course.html#plan opens the plan at /course/plan: ' + p.url());
+  ok(await p.isVisible('#view-plan') && new URL(p.url()).pathname === '/a1/plan', 'old link course.html#plan opens the plan at /a1/plan: ' + p.url());
   ok(await p.evaluate(() => !!document.querySelector('.lesson:not([hidden]) .rail li')), 'the open lesson is drawn');
-  await p.goto(BASE + '/course'); await ready(p);
+  await p.goto(BASE + '/course/grammar'); await ready(p);
+  ok(new URL(p.url()).pathname === '/a1/grammar' && await p.isVisible('#view-grammar'), 'old address /course/grammar moves to /a1/grammar: ' + p.url());
+  await p.goto(BASE + '/a1'); await ready(p);
   await p.waitForTimeout(7000);
   ok((await p.textContent('#dkSync')) === 'Synced', 'sync status: ' + await p.textContent('#dkSync'));
   const uid = a.localId;
@@ -202,10 +204,10 @@ async function signUp(p, email, password, name) {
   await p.goto(BASE + '/dashboard.html'); await p.waitForSelector('#dash:not([hidden])', { timeout: 15000 }); await p.waitForTimeout(800);
   const dash = await p.textContent('#dash');
   ok(/Resume lesson|Open the course/.test(dash) && /Course map/.test(dash) && !/waiting for approval/.test(dash), 'approved dashboard shows Resume and the course map, no pending notice');
-  await p.click('.resume a.btn'); await p.waitForURL(/\/course(\/|\?|$)/); await ready(p); await p.waitForTimeout(2500);
+  await p.click('.resume a.btn'); await p.waitForURL(/\/a1(\/|\?|$)/); await ready(p); await p.waitForTimeout(2500);
   const where = await p.evaluate(() => ({ active: document.querySelector('.lesson:not([hidden])')?.dataset.lesson, part: document.querySelector('.lesson:not([hidden]) .sheet:not([hidden])')?.dataset.part }));
   ok(where.active === 'A1-W1-L1' && where.part === '3', 'Resume opens lesson 1 at part 3: ' + JSON.stringify(where));
-  await p.goto(BASE + '/course.html?lesson=A1-W5-L21#lesson'); await ready(p); await p.waitForTimeout(2500);
+  await p.goto(BASE + '/a1?lesson=A1-W5-L21#lesson'); await ready(p); await p.waitForTimeout(2500);
   ok(await p.evaluate(() => document.querySelector('.lesson:not([hidden])')?.dataset.lesson) !== 'A1-W5-L21', 'locked lesson deep link is ignored');
 
   // ---------- revocation while the course is open ----------
@@ -221,7 +223,7 @@ async function signUp(p, email, password, name) {
   await p.waitForTimeout(1500);
   ok(/waiting for approval/.test(await p.textContent('#dash')), 'approved: false shows pending again (live)');
   await adminSet(`users/${uid}`, { approved: true });
-  await p.goto(BASE + '/course.html#lesson'); await ready(p); await p.waitForTimeout(2500);
+  await p.goto(BASE + '/a1#lesson'); await ready(p); await p.waitForTimeout(2500);
   ok(await lessonCount(p) === 126 && await p.evaluate(() => window.__dk.S('A1-W1-L1').checks.p2 === 1), 'access restored with all earlier progress');
 
   await p.click('#dkSignOut'); await p.waitForURL(BASE + '/', { timeout: 10000 }); await p.waitForTimeout(800);
@@ -241,7 +243,7 @@ async function signUp(p, email, password, name) {
   await p.check('[data-agree]'); await p.click('[data-accept]'); await p.waitForTimeout(1500);
   ok(/waiting for approval/.test(await p.textContent('#dash')), 'after accepting, the pending notice shows');
   await adminSet(`users/${old.localId}`, { approved: true });
-  await p.goto(BASE + '/course.html#lesson'); await ready(p); await p.waitForTimeout(2500);
+  await p.goto(BASE + '/a1#lesson'); await ready(p); await p.waitForTimeout(2500);
   ok(await lessonCount(p) === 126 && await p.evaluate(() => window.__dk.S('A1-W1-L2').part === 5), 'after approval the older account has full access with its progress');
   await p.click('#dkSignOut'); await p.waitForURL(BASE + '/');
 
@@ -255,11 +257,11 @@ async function signUp(p, email, password, name) {
   await p2.fill('#email', A); await p2.fill('#password', 'wrongpass99'); await p2.click('#submitBtn'); await p2.waitForTimeout(1500);
   ok(/wrong/.test(await p2.textContent('#formMsg')), 'wrong password message');
   await p2.fill('#password', 'longpassword1'); await p2.click('#submitBtn'); await p2.waitForURL(/dashboard/, { timeout: 20000 });
-  await p2.goto(BASE + '/course.html#lesson'); await ready(p2); await p2.waitForTimeout(2500);
+  await p2.goto(BASE + '/a1#lesson'); await ready(p2); await p2.waitForTimeout(2500);
   ok(await p2.evaluate(() => window.__dk.S('A1-W1-L1').checks.p2 === 1), 'progress restored on a second device');
 
   await p.goto(BASE + '/'); await p.waitForSelector('#authBox:not([hidden])'); await p.fill('#email', A); await p.fill('#password', 'longpassword1'); await p.click('#submitBtn');
-  await p.waitForURL(/dashboard/); await p.goto(BASE + '/course.html#lesson'); await ready(p); await p.waitForTimeout(2500);
+  await p.waitForURL(/dashboard/); await p.goto(BASE + '/a1#lesson'); await ready(p); await p.waitForTimeout(2500);
   await p2.evaluate(() => { window.__dk.showView('lesson'); window.__dk.openLesson(window.__dk.byId('A1-W1-L1'), true); });
   await p2.click('.lesson[data-lesson="A1-W1-L1"] .sheet[data-part="3"] [data-goto="4"]');
   await p2.waitForTimeout(10000);
@@ -272,7 +274,7 @@ async function signUp(p, email, password, name) {
   p.on('dialog', d => d.accept());
   await signUp(p, C, 'longpassword3');
   const c = await signInRest(C, 'longpassword3'); await adminSet(`users/${c.localId}`, { approved: true });
-  await p.goto(BASE + '/course.html#lesson'); await ready(p); await p.waitForTimeout(1500);
+  await p.goto(BASE + '/a1#lesson'); await ready(p); await p.waitForTimeout(1500);
   ok(await lessonCount(p) === 126, 'third user approved: full course');
   await p.evaluate(() => { const s = window.__dk.getState(); const st = window.__dk.S('A1-W1-L1'); st.checks.p2 = 1; st.part = 7; st.completedAt = Date.now(); window.__dk.setState(Object.assign({}, s, { updatedAt: Date.now() })); });
   await p.evaluate(() => window.__dk.openLesson(window.__dk.byId('A1-W1-L1'), true));
@@ -287,7 +289,7 @@ async function signUp(p, email, password, name) {
   ok(bool(await fsDoc(`users/${c.localId}`), 'approved') === true, 'delete keeps approved: true');
   writeFileSync(join(tmp, 'import.json'), JSON.stringify({ state: data.state }));
   await p.setInputFiles('[data-file]', join(tmp, 'import.json'));
-  await p.waitForURL(/\/course(\/|\?|$)/, { timeout: 15000 }); await ready(p); await p.waitForTimeout(2500);
+  await p.waitForURL(/\/a1(\/|\?|$)/, { timeout: 15000 }); await ready(p); await p.waitForTimeout(2500);
   ok(await p.evaluate(() => !!window.__dk.S('A1-W1-L1').completedAt), 'import restores completed lesson 1');
   ok(await p.evaluate(() => window.__dk.unlocked(window.__dk.byId('A1-W1-L2'))), 'lesson 2 unlocked after import');
   await p.waitForTimeout(6000);
@@ -297,7 +299,7 @@ async function signUp(p, email, password, name) {
 
   // ---------- the demo works as a course ----------
   { const g = await (await b.newContext()).newPage(); watch(g, 'guest');
-  await g.goto(BASE + '/course.html#lesson'); await ready(g);
+  await g.goto(BASE + '/a1#lesson'); await ready(g);
   await g.evaluate(() => { window.__dk.showView('lesson'); window.__dk.openLesson(window.__dk.byId('A1-W1-L1'), true); });
   await g.click(`${sec} .sheet[data-part="1"] [data-goto="2"]`);
   const o = await g.$$(`${sec} [data-h="p2check"] .opt`); await o[1].click(); await g.waitForTimeout(300);

@@ -27,14 +27,17 @@ function localApi(env) {
   return { name: 'local-api', configureServer: mount, configurePreviewServer: mount };
 }
 
-// Clean addresses, as on Vercel (vercel.json: cleanUrls and the /course/* rewrite), so links work
+// Clean addresses, as on Vercel (vercel.json: cleanUrls, the /a1/* and /a2/* rewrites and the /course redirects), so links work
 // the same in `npm run dev` and `npm run preview`.
 function cleanUrls() {
-  const pages = { '/overview': '/overview.html', '/dashboard': '/dashboard.html', '/course': '/course.html', '/a2': '/a2.html' };
+  const pages = { '/overview': '/overview.html', '/dashboard': '/dashboard.html', '/a1': '/a1.html', '/a2': '/a2.html' };
   const mount = (server) => {
     server.middlewares.use((req, res, next) => {
       const [path, query] = (req.url || '').split(/\?(.*)/s);
-      const tab = /^\/(course|a2)\/(plan|grammar|progress|how)\/?$/.exec(path);
+      // Old A1 addresses (/course, /course/plan …) moved to /a1, as in vercel.json's redirects.
+      const old = /^\/course(\.html)?(\/(plan|grammar|progress|how))?\/?$/.exec(path);
+      if (old) { res.statusCode = 308; res.setHeader('Location', '/a1' + (old[2] || '') + (query ? '?' + query : '')); return res.end(); }
+      const tab = /^\/(a1|a2)\/(plan|grammar|progress|how)\/?$/.exec(path);
       const to = pages[path.replace(/\/$/, '')] || (tab ? pages['/' + tab[1]] : null);
       if (to) req.url = to + (query ? '?' + query : '');
       next();
@@ -56,7 +59,7 @@ export default defineConfig(({ mode }) => {
           index: resolve(import.meta.dirname, 'index.html'),
           overview: resolve(import.meta.dirname, 'overview.html'),
           dashboard: resolve(import.meta.dirname, 'dashboard.html'),
-          course: resolve(import.meta.dirname, 'course.html'),
+          a1: resolve(import.meta.dirname, 'a1.html'),
           a2: resolve(import.meta.dirname, 'a2.html'),
         },
       },

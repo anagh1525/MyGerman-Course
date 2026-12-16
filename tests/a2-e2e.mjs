@@ -73,7 +73,7 @@ async function signIn(pg, email, password) {
   ok((await fetch(BASE + '/api/course-app?level=zz', { headers: { Authorization: 'Bearer ' + acc.idToken } })).status === 403, 'unknown level is refused before anything is sent (pending)');
   await signIn(p, email, pw);
   await p.goto(BASE + '/a2');
-  await p.waitForURL((u) => u.pathname === '/course', { timeout: 15000 }); await ready(p);
+  await p.waitForURL((u) => u.pathname === '/a1', { timeout: 15000 }); await ready(p);
   ok(await p.evaluate(() => document.documentElement.dataset.dkAccess) === 'pending', 'pending account on /a2 gets the A1 demo with the pending banner');
 
   // ---------- approved account with A1 progress and mistakes ----------
@@ -87,7 +87,7 @@ async function signIn(pg, email, password) {
   await adminSet(`users/${uid}`, { approved: true });
   const full = await fetch(BASE + '/api/course-app?level=a2', { headers: { Authorization: 'Bearer ' + acc.idToken } });
   const code = await full.text();
-  ok(full.status === 200 && /A2-W1-L1/.test(code) && !/'A1-W2-L7'/.test(code), 'API sends the A2 course (not A1) to an approved account');
+  ok(full.status === 200 && /A2-W1-L1/.test(code) && !/id:'A1-W2-L7'/.test(code), 'API sends the A2 course (not A1) to an approved account');
   ok((await fetch(BASE + '/api/course-app?level=zz', { headers: { Authorization: 'Bearer ' + acc.idToken } })).status === 404, 'unknown level: 404');
   const a1api = await fetch(BASE + '/api/course-app', { headers: { Authorization: 'Bearer ' + acc.idToken } });
   ok(a1api.status === 200 && /'A1-W2-L7'/.test(await a1api.text()), 'API without level still sends A1');
@@ -125,8 +125,8 @@ async function signIn(pg, email, password) {
   await p.goto(BASE + '/a2/plan'); await ready(p);
   ok(await p.evaluate(() => !document.getElementById('view-plan').hidden && !!document.querySelector('#view-plan .lvl.here[aria-current="page"]')
     && document.querySelector('#view-plan .lvl.here b').textContent === 'A2'), 'A2 course plan marks A2 as the current level');
-  await p.click('#view-plan a.dk-lvl-link[href="/course/plan"]');
-  await p.waitForURL(/\/course\/plan$/); await ready(p);
+  await p.click('#view-plan a.dk-lvl-link[href="/a1/plan"]');
+  await p.waitForURL(/\/a1\/plan$/); await ready(p);
   ok(await p.evaluate(() => !document.getElementById('view-plan').hidden && /A1 · Beginner, week by week/.test(document.getElementById('view-plan').textContent)), 'A1 card in the A2 plan opens the A1 course plan');
   await p.click('#view-plan a.dk-lvl-link[href="/a2/plan"]');
   await p.waitForURL(/\/a2\/plan$/); await ready(p);
@@ -134,7 +134,7 @@ async function signIn(pg, email, password) {
   ok(await p.evaluate(() => !document.querySelector('#view-plan a.dk-lvl-link[href*="b1"]')), 'levels not on the website (B1–C1) are not links');
 
   // ---------- A1 still loads only its own progress ----------
-  await p.goto(BASE + '/course'); await ready(p);
+  await p.goto(BASE + '/a1'); await ready(p);
   ok(await p.evaluate(() => window.__dk.LESSONS.length) === 126, 'A1 course still full (126)');
   ok(await p.evaluate(() => !Object.keys(window.__dk.getState().lessons).some((k) => k.startsWith('A2-'))), 'A1 state holds no A2 documents');
   ok(await p.evaluate(() => window.__dk.S('A1-W1-L1').checks.p2 === 1), 'A1 progress loads as before');
