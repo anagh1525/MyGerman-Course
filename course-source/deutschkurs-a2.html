@@ -15260,6 +15260,36 @@ const T22 = {
 };
 
 const LESSONS = [L1, L2, L3, L4, L5, R1, E1, L6, L7, L8, L9, L10, R2, E2, L11, L12, L13, L14, L15, R3, E3, L16, L17, L18, L19, L20, R4, E4, L21, L22, L23, L24, L25, R5, E5, L26, L27, L28, L29, L30, R6, E6, L31, L32, L33, L34, L35, R7, E7, L36, L37, L38, L39, L40, R8, E8, L41, L42, L43, L44, L45, R9, E9, L46, L47, L48, L49, L50, R10, E10, L51, L52, L53, L54, L55, R11, E11, L56, L57, L58, L59, L60, R12, E12, L61, L62, L63, L64, L65, R13, E13, L66, L67, L68, L69, L70, R14, E14, L71, L72, L73, L74, L75, R15, E15, L76, L77, L78, L79, L80, R16, E16, L81, L82, L83, L84, L85, R17, E17, L86, L87, L88, L89, L90, R18, E18, L91, L92, L93, L94, L95, R19, E19, L96, L97, L98, L99, L100, R20, E20, R21A, R21B, R21C, R21D, R21E, E22, T22];
+/* Interleaving (curriculum audit 2026-12): every weekly exam swaps its last two grammar questions and its
+   last listening question for questions from earlier weeks' banks, so older topics come back. Mocks are untouched. */
+(function interleaveWeeklyExams(){
+  const banks = {};
+  LESSONS.forEach(l => { if (l.revision && l.QBANK && l.QBANK.length && !banks[l.week]) banks[l.week] = l.QBANK; });
+  LESSONS.forEach(E => {
+    if (!E.exam || !E.build || !E.SECTIONS || !E.SECTIONS.some(s => s.id === 'vg')) return;
+    const older = Object.keys(banks).map(Number).filter(w => w < E.week).sort((a, b) => a - b);
+    if (!older.length) return;
+    const orig = E.build;
+    E.build = seed => {
+      const qs = orig(seed), r = mulberry32(((seed || 1) * 31 + E.week) >>> 0);
+      const mix = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+      const pool = sk => older.flatMap(w => banks[w].filter(q => q.skill === sk && q.type === 'mcq' && q.options && q.options.some(o => o.ok)).map(q => ({q, w})));
+      const swap = (sec, sk, n) => {
+        const P = pool(sk);
+        qs.map((q, i) => q.sec === sec && q.type === 'mcq' && !q.lead ? i : -1).filter(i => i >= 0).slice(-n).forEach(i => {
+          if (!P.length) return;
+          const {q, w} = P.splice(Math.floor(r() * P.length), 1)[0], old = qs[i];
+          qs[i] = Object.assign({}, q, {id:old.id, sec:old.sec, pts:old.pts, skill:old.skill, reviewWeek:w, options:mix(q.options),
+            prompt:`<span class="small muted">Review · Week ${w}</span><br>` + q.prompt});
+        });
+      };
+      swap('vg', 'Vocabulary & grammar', 2); swap('li', 'Listening', 1);
+      return qs;
+    };
+    E.introExtra = (E.introExtra || '').replace(/<b>Only Week (\d+):<\/b>/, '<b>Mostly Week $1:</b>') + '<li><b>Three review questions</b> (two in grammar, one in listening) come from earlier weeks, marked “Review”, so older topics stay fresh.</li>';
+    if (E.page && E.page.lede) E.page.lede = E.page.lede.replace(/ only\. /, ', plus three review questions from earlier weeks. ');
+  });
+})();
 const LBL = ls => ls.label || `Lesson ${ls.num}`;
 const ASK_MAP = {};
 const ASK = ls => {
