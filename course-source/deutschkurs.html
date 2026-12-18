@@ -10256,7 +10256,7 @@ ${cards([['One word at the end', `${de('einkaufen, abholen, mitkommen')} stay to
 /* ---------------- LESSON 49 ---------------- */
 const L49 = regLesson({
   id:'A1-W10-L49', num:49, week:10, short:'Routine', title:'My day: zuerst, dann, immer, nie',
-  taught:L48.taught + ' Lesson 49: daily routine and frequency: immer, meistens, oft, manchmal, selten, nie (after the verb: Ich stehe immer um sieben auf. Ich sehe nie fern.; or first: Manchmal koche ich.); jeden Tag, jeden Morgen, jeden Abend (der Tag → jeden); sequence words zuerst, dann, danach in position 1 → verb second (Zuerst dusche ich, dann frühstücke ich.); chunks zur Uni, zur Arbeit, nach Hause, mit dem Fahrrad; die Mittagspause; Wie sieht dein Tag aus? (aussehen).',
+  taught:L48.taught + ' Lesson 49: daily routine and frequency: immer, meistens, oft, manchmal, selten, nie (after the verb: Ich stehe immer um sieben auf. Ich sehe nie fern.; or first: Manchmal koche ich.); jeden Tag, jeden Morgen, jeden Abend (der Tag → jeden); sequence words zuerst, dann, danach in position 1 → verb second (Zuerst dusche ich, dann frühstücke ich.); chunks zur Uni, zur Arbeit, nach Hause, mit dem Fahrrad; die Mittagspause; Wie sieht dein Tag aus? (aussehen). jed- = every: jeden Tag, jede Woche, jedes Jahr.',
   prev:L48,
   page:{
     lede:'Describe your daily routine and say how often you do things. Grammar Lab: frequency words and zuerst, dann, danach.',
@@ -10269,7 +10269,7 @@ const L49 = regLesson({
     track:'Sentence structure', g:47, gt:'how often and in what order', gs:'routine words',
     grammar:`        <p>Frequency words go <b>after the verb</b>. Sequence words (<b>zuerst, dann, danach</b>) start the sentence, so the verb comes next.</p>
 ${tbl(['Pattern', 'Example'], [['verb + frequency word', de('Ich stehe immer um sieben auf.')], ['nie (never)', de('Ich sehe nie fern.')], ['frequency word first', de('Manchmal koche ich.')], ['zuerst, dann, danach', de('Zuerst dusche ich, dann frühstücke ich.')], ['und dann', de('… und dann fahre ich zur Uni.')]])}
-${cards([['From always to never', de('immer → meistens → oft → manchmal → selten → nie')], ['jeden', `${de('jeden Tag · jeden Morgen · jeden Abend')} (der Tag → jeden)`], ['Chunks for places', `${de('zur Uni · zur Arbeit · nach Hause')}: learn them as they are.`], ['aussehen', `${de('Wie sieht dein Tag aus?')} is a separable verb too.`]])}`,
+${cards([['From always to never', de('immer → meistens → oft → manchmal → selten → nie')], ['jed- = every', `${de('jeden Tag')} (der) · ${de('jede Woche')} (die) · ${de('jedes Jahr')} (das). jed- takes the ending of the article; for time it is accusative: der Tag → ${de('jeden Tag')}.`], ['Chunks for places', `${de('zur Uni · zur Arbeit · nach Hause')}: learn them as they are.`], ['aussehen', `${de('Wie sieht dein Tag aus?')} is a separable verb too.`]])}`,
     selqT:'From always to never', gramT:'Frequency and sequence',
     scene:['12:30', '<b>Lunch break at work.</b> Your colleague Tom uses du.', 'his'], rpt:'your routine', rps:'routine'
   },
@@ -10305,7 +10305,9 @@ ${cards([['From always to never', de('immer → meistens → oft → manchmal �
     mi('g3', 'Start with <b>Zuerst</b>: <span class="de-plain">Ich dusche zuerst.</span>', 'zuerst dusche ich', 'Zuerst dusche ich.', 'Zuerst …', [[/^zuerst ich dusche$/, 'After zuerst: verb second. Zuerst dusche ich.']], {tag:'word-order'}),
     mi('g4', 'Join with <b>dann</b>: <span class="de-plain">Ich frühstücke. Ich fahre zur Uni.</span>', ['ich fruehstuecke dann fahre ich zur uni', 'ich fruehstuecke und dann fahre ich zur uni', 'zuerst fruehstuecke ich dann fahre ich zur uni'], 'Ich frühstücke, dann fahre ich zur Uni.', 'One sentence', [[/dann ich fahre/, 'After dann: verb second. … dann fahre ich zur Uni.']], {tag:'word-order'}),
     mi('g5', 'Write: <b>I study German every day.</b>', 'ich lerne jeden tag deutsch', 'Ich lerne jeden Tag Deutsch.', 'Full sentence', [[/jede tag|jeder tag/, 'der Tag → jeden Tag.']], {acceptRe:/^(ich lerne jeden tag deutsch|jeden tag lerne ich deutsch)$/}),
-    mig('g6', 'Ich esse ______ Fleisch. (rarely)', 'selten', 'selten', [[/^(nie|oft|manchmal)$/, 'rarely = selten.']])]}],
+    mig('g6', 'Ich esse ______ Fleisch. (rarely)', 'selten', 'selten', [[/^(nie|oft|manchmal)$/, 'rarely = selten.']]),
+      mig('gj1', 'Ich lerne ______ Tag Deutsch. (every, der Tag)', 'jeden', 'jeden', [[/^(jede|jedes|jeder)$/, 'der Tag → jeden Tag (accusative).']]),
+      mig('gj2', 'Ich gehe ______ Woche schwimmen. (every, die Woche)', 'jede', 'jede', [[/^(jeden|jedes|jeder)$/, 'die Woche → jede Woche.']])]}],
   BUILDERS:[bu('b1', 'I always get up at seven.', 'Ich stehe immer um sieben auf.', 'oft', 'Frequency word after the verb.', 'Ich + stehe + immer + um sieben + auf.'), bu('b2', 'First I shower, then I have breakfast.', 'Zuerst dusche ich, dann frühstücke ich.', 'danach', 'After zuerst / dann: verb second.', 'Zuerst + dusche + ich, + dann + frühstücke + ich.'), bu('b3', 'I never watch TV.', 'Ich sehe nie fern.', 'nicht', 'never = nie; fern at the end.', 'Ich + sehe + nie + fern.')],
   RP:{turns:[
     rpt('Tom · colleague', 'frequency', 'Wie sieht dein Tag aus? Wann stehst du auf?', 'What does your day look like? When do you get up?', 'Say you always get up at half past six (immer).', 'Ich stehe immer um halb sieben …', 'Ich stehe immer um halb sieben auf.', 'Frequency word after the verb; prefix at the end.',
