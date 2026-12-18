@@ -2260,7 +2260,7 @@ button.dot{appearance:none;font:700 12.5px/1 var(--display);padding:0}
       </ul></div>
     <div class="card"><h3>Saving and continuing</h3>
       <p>Your progress saves to your account automatically, so you can switch devices. It's private to you.</p>
-      <p>All of A1 is ready and opens in order: 86 lessons with a revision and an exam every week, five review days in Week 18 and the A1 final mock exam in Week 19. Lesson warm-ups are the same for everyone; your mistakes are collected in each weekly revision and the review days, which pick their focus topics from them and let you fix every one, and every exam is a fresh version. When you finish the final exam, tell me in chat <b>"Start A2"</b>. I'll read your scores and mistakes and build A2 around them. Ask any time if you'd like a lesson changed around your mistakes.</p></div>
+      <p>All of A1 is ready and opens in order: 87 lessons with a revision and an exam every week, five review days in Week 18 and the A1 final mock exam in Week 19. Lesson warm-ups are the same for everyone; your mistakes are collected in each weekly revision and the review days, which pick their focus topics from them and let you fix every one, and every exam is a fresh version. When you finish the final exam, tell me in chat <b>"Start A2"</b>. I'll read your scores and mistakes and build A2 around them. Ask any time if you'd like a lesson changed around your mistakes.</p></div>
   </div>
 </section>
 </main>
@@ -3037,6 +3037,7 @@ const GTRACK = [
     {t:'Separable verbs with a stem change: er fängt an', when:'A1 · Week 10, Lesson 50', lesson:'A1-W10-L50'},
     {t:'Imperative: Kommen Sie! Komm!', when:'A1 · Week 11, Lesson 53; Week 14, Lesson 68', lesson:'A1-W11-L53'},
     {t:'Perfekt: talking about the past', when:'A1 · Week 17, Lesson 85 (basics) → A2', lesson:'A1-W17-L85'},
+    {t:'Perfekt of separable verbs; no ge- in -ieren and be- verbs', when:'A1 · Week 17, Lesson 87 → A2 · Week 1', lesson:'A1-W17-L87'},
     {t:'Präteritum: war, hatte, konnte', when:'A1 · Week 17, Lesson 84 (war, hatte) → A2', lesson:'A1-W17-L84'},
     {t:'doch: yes to a negative question', when:'A1 · Week 17, Lesson 86', lesson:'A1-W17-L86'},
     {t:'kennen or wissen', when:'A1 · Week 17, Lesson 86', lesson:'A1-W17-L86'},
@@ -12502,7 +12503,7 @@ const L66 = regLesson({
     concept:`        <p>You have lunch with Deniz and talk about free time. Listen for <b>gern</b>, <b>lieber</b> and <b>am liebsten</b>.</p>
         <div data-h="dialog"></div>
         <p class="small muted">New bit: ${de('Im Harz kann man super wandern.')} The Harz is a mountain area near Hannover.</p>`,
-    words:'Ten words for free time.',
+    words:'Eleven words for free time.',
     sounds:'New: joggen keeps its English "j", and Hobby ends like in English.',
     track:'Adjectives', g:64, gt:'gern, lieber, am liebsten', gs:'gern → lieber → am liebsten',
     grammar:`        <p>You know <b>gern</b> (Week 4). It has two stronger steps, and all three stand <b>after the verb</b>.</p>
@@ -12531,7 +12532,8 @@ ${cards([['Position 1', `${de('Am liebsten wandere ich.')} The verb stays second
     vo('joggen', 'to jog', 'JOG-en', 'Ich jogge jeden Morgen.', 'I jog every morning.'),
     vo('lieber', 'rather, prefer', 'LEE-ber', 'Ich schwimme lieber.', 'I prefer swimming.'),
     vo('am liebsten', 'best of all', 'am LEEP-sten', 'Am liebsten koche ich.', 'I like cooking best.'),
-    vo('der Verein', 'the club (sports, music)', 'dehr fer-EYEN', 'Ich spiele in einem Verein.', 'I play in a club.')
+    vo('der Verein', 'the club (sports, music)', 'dehr fer-EYEN', 'Ich spiele in einem Verein.', 'I play in a club.'),
+    vo('Was hast du am Wochenende gemacht?', 'What did you do at the weekend? (learn it as a phrase; the past tense comes in Week 17)', 'vas hast doo am VO-khen-en-duh geh-MAKHT', 'Was hast du am Wochenende gemacht? – Ich habe Tennis gespielt.', 'What did you do at the weekend? – I played tennis.')
   ],
   REVIEW:[rv('die Heizung', 'the heating', 'dee HY-tsoong'), rv('der Handwerker', 'the repairman', 'dehr HANT-ver-ker'), rv('reparieren', 'to repair', 'reh-pa-REE-ren')],
   SOUNDS:[so('j in joggen', 'English "j" (a loan word)', 'joggen.', 'JOG-en', 1), so('y in Hobby', '"ee" at the end', 'das Hobby.', 'das HOB-ee', 1), so('ie', 'long "ee"', 'lieber · am liebsten.', 'LEE-ber · am LEEP-sten'), so('ei', '"eye"', 'die Freizeit · der Verein.', 'dee FRY-tsyt · dehr fer-EYEN'), so('w', '"v"', 'wandern.', 'VAN-dern')],
@@ -14890,6 +14892,88 @@ ${cards([['wissen is special', `ich and er have the same form, with no ending: $
   GRAMMAR:[{t:'doch: yes to a negative question', tags:['doch-kennen']}, {t:'kennen or wissen', tags:['doch-kennen']}, {t:'Postcard phrases', tags:['postcard']}]
 }, [L85, L84]);
 
+const L87 = regLesson({
+  id:'A1-W17-L87', num:87, week:17, short:'Perfekt 2', title:'My weekend: Ich bin früh aufgestanden',
+  taught:L86.taught + ' Lesson 87: more Perfekt: separable verbs with ge- in the middle (einkaufen → eingekauft, anrufen → angerufen, aufräumen → aufgeräumt, fernsehen → ferngesehen, aufstehen → ich bin aufgestanden); no ge- for -ieren verbs (telefonieren → telefoniert, studieren → studiert) and for be- verbs (besuchen → besucht, bezahlen → bezahlt); bleiben → ich bin geblieben (sein); Wie war dein Wochenende?',
+  prev:L86,
+  page:{
+    lede:'Tell a colleague about your weekend. Grammar Lab: the Perfekt of separable verbs, -ieren verbs and be- verbs.',
+    p2t:'your weekend', p2s:'Your weekend',
+    concept:`        <p>Monday morning in the office. Tom asks about your weekend. Listen for participles with <b>-ge-</b> in the middle (eingekauft) and participles with <b>no ge-</b> (besucht, telefoniert).</p>
+        <div data-h="dialog"></div>
+        <p class="small muted">Lesson 85 gave you the pattern. Here are the verbs you need most for your own weekend.</p>`,
+    words:'Ten past forms for your weekend.',
+    sounds:'New: separable participles stress the first part: EIN-ge-kauft, AN-ge-rufen. -iert is stressed: te-le-fo-NIERT.',
+    track:'Verbs and tenses', g:85, gt:'Perfekt 2: separable, -ieren and be- verbs', gs:'Ich habe eingekauft',
+    grammar:`        <p>Three groups of verbs build the participle in a special way. haben / sein is still in position 2 and the participle at the end.</p>
+${tbl(['Group', 'Verb', 'Participle', 'Example'], [['Separable: ge- in the middle', de('einkaufen'), de('eingekauft'), de('Ich habe eingekauft.')], ['', de('anrufen'), de('angerufen'), de('Ich habe meine Mutter angerufen.')], ['', de('aufstehen'), de('aufgestanden (sein)'), de('Ich bin früh aufgestanden.')], ['-ieren: no ge-', de('telefonieren'), de('telefoniert'), de('Ich habe mit Tom telefoniert.')], ['be- / ver-: no ge-', de('besuchen'), de('besucht'), de('Wir haben Sara besucht.')], ['', de('bezahlen'), de('bezahlt'), de('Hast du schon bezahlt?')], ['bleiben: sein', de('bleiben'), de('geblieben (sein)'), de('Ich bin zu Hause geblieben.')]])}
+${cards([['One word', `${de('ein + ge + kauft = eingekauft')}. Not ${de('geeinkauft')}.`], ['No ge-', `${de('telefoniert, studiert, besucht, bezahlt')}`], ['sein', `${de('aufstehen, bleiben, fahren, gehen')} → ${de('Ich bin … aufgestanden / geblieben.')}`], ['Ask', de('Wie war dein Wochenende? Was hast du gemacht?')]])}`,
+    selqT:'Participles', gramT:'Perfekt 2',
+    scene:['09:00', '<b>Monday morning: Tom asks about your weekend.</b> He uses du.', 'his'], rpt:'the Monday chat', rps:'your weekend'
+  },
+  DIALOG:[
+    {who:'Tom', de:'Guten Morgen! Wie war dein Wochenende?', en:'Good morning! How was your weekend?'},
+    {who:'You', you:1, de:'Schön, danke! Am Samstag bin ich früh aufgestanden und habe auf dem Markt eingekauft.', en:'Nice, thanks! On Saturday I got up early and went shopping at the market.'},
+    {who:'Tom', de:'Und am Nachmittag?', en:'And in the afternoon?'},
+    {who:'You', you:1, de:'Da habe ich meine Freundin Sara besucht. Wir haben zusammen gekocht.', en:'Then I visited my friend Sara. We cooked together.'},
+    {who:'Tom', de:'Klingt gut. Ich bin zu Hause geblieben und habe meine Wohnung aufgeräumt.', en:'Sounds good. I stayed at home and tidied my flat.'},
+    {who:'You', you:1, de:'Und am Sonntag? Hast du ferngesehen?', en:'And on Sunday? Did you watch TV?'},
+    {who:'Tom', de:'Nein, ich habe lange mit meinen Eltern telefoniert. Und du?', en:'No, I talked to my parents on the phone for a long time. And you?'},
+    {who:'You', you:1, de:'Ich habe meinen Bruder angerufen und am Abend Deutsch gelernt.', en:'I called my brother and studied German in the evening.'}
+  ],
+  VOCAB:[
+    vo('Wie war dein Wochenende?', 'How was your weekend?', 'vee VAHR dine VO-khen-en-duh', 'Wie war dein Wochenende? – Schön!', 'How was your weekend? – Nice!'),
+    vo('aufgestanden', 'got up (aufstehen, with sein)', 'OWF-geh-shtan-den', 'Ich bin um sieben aufgestanden.', 'I got up at seven.'),
+    vo('eingekauft', 'gone shopping (einkaufen)', 'INE-geh-kowft', 'Ich habe im Supermarkt eingekauft.', 'I went shopping at the supermarket.'),
+    vo('angerufen', 'called, phoned (anrufen)', 'AN-geh-roo-fen', 'Ich habe meine Mutter angerufen.', 'I called my mother.'),
+    vo('aufgeräumt', 'tidied up (aufräumen)', 'OWF-geh-roymt', 'Ich habe die Küche aufgeräumt.', 'I tidied the kitchen.'),
+    vo('ferngesehen', 'watched TV (fernsehen)', 'FERN-geh-zay-en', 'Am Abend habe ich ferngesehen.', 'In the evening I watched TV.'),
+    vo('telefoniert', 'talked on the phone (telefonieren)', 'te-le-fo-NEERT', 'Ich habe mit Tom telefoniert.', 'I talked to Tom on the phone.'),
+    vo('besucht', 'visited (besuchen)', 'beh-ZOOKHT', 'Wir haben meine Eltern besucht.', 'We visited my parents.'),
+    vo('bezahlt', 'paid (bezahlen)', 'beh-TSAHLT', 'Ich habe mit Karte bezahlt.', 'I paid by card.'),
+    vo('geblieben', 'stayed (bleiben, with sein)', 'geh-BLEE-ben', 'Ich bin zu Hause geblieben.', 'I stayed at home.')
+  ],
+  REVIEW:[rv('gemacht', 'done, made (machen)', 'geh-MAKHT'), rv('gefahren', 'gone (fahren, with sein)', 'geh-FAH-ren'), rv('gegessen', 'eaten (essen)', 'geh-GES-en')],
+  SOUNDS:[so('separable participle', 'stress the first part; ge- in the middle is short', 'eingekauft · angerufen.', 'INE-geh-kowft · AN-geh-roo-fen', 1), so('-iert', 'the stress is on -iert, no ge-', 'telefoniert.', 'te-le-fo-NEERT', 1), so('be-', 'short and unstressed', 'besucht · bezahlt.', 'beh-ZOOKHT · beh-TSAHLT', 1), so('äu', '"oy"', 'aufgeräumt.', 'OWF-geh-roymt'), so('statement melody', 'down at the end', 'Ich bin zu Hause geblieben.', 'ikh bin tsoo HOW-zuh geh-BLEE-ben ↘', 1)],
+  P2Q:{prompt:'What did Tom do at the weekend?', options:[{t:'He stayed at home and tidied his flat.', ok:1}, {t:'He visited Sara.'}, {t:'He went shopping at the market.'}], why:'„Ich bin zu Hause geblieben und habe meine Wohnung aufgeräumt."'},
+  SELQ:sq('Pick the participle.', 'perfekt', [['einkaufen', 'eingekauft'], ['anrufen', 'angerufen'], ['aufstehen', 'aufgestanden'], ['telefonieren', 'telefoniert'], ['besuchen', 'besucht'], ['bleiben', 'geblieben']], ['eingekauft', 'angerufen', 'aufgestanden', 'telefoniert', 'besucht', 'geblieben', 'geeinkauft', 'getelefoniert'], 'All correct.', 'Separable: ge- in the middle. -ieren and be-: no ge-.'),
+  MINI:[{id:'gram', part:4, tag:'perfekt', items:[
+    mi('g1', 'Write in the Perfekt: <span class="de-plain">Ich kaufe ein.</span>', 'ich habe eingekauft', 'Ich habe eingekauft.', 'Ich habe …', [[/geeinkauft|eingekaufen/, 'einkaufen → eingekauft: ge- in the middle.'], [/habe ein gekauft/, 'One word: eingekauft.']]),
+    mi('g2', 'Write in the Perfekt: <span class="de-plain">Ich stehe um sieben auf.</span>', ['ich bin um sieben aufgestanden', 'ich bin um sieben uhr aufgestanden'], 'Ich bin um sieben aufgestanden.', 'Ich bin …', [[/^ich habe/, 'aufstehen takes sein: Ich bin … aufgestanden.'], [/aufgesteht|aufgestehen|geaufstanden/, 'aufstehen → aufgestanden.']]),
+    mi('g3', 'Write: <b>I called my mother.</b>', 'ich habe meine mutter angerufen', 'Ich habe meine Mutter angerufen.', 'Ich habe …', [[/geangerufen|angeruft/, 'anrufen → angerufen.'], [/habe angerufen meine mutter/, 'The participle goes to the end.']]),
+    mig('g4', 'Ich habe mit Tom ______. (telefonieren)', 'telefoniert', 'telefoniert', [[/^(getelefoniert|telefonierte|telefonieren)$/, '-ieren verbs: no ge- → telefoniert.']]),
+    mig('g5', 'Wir haben Sara ______. (besuchen)', 'besucht', 'besucht', [[/^(gebesucht|besuchen|besuchte)$/, 'be- verbs: no ge- → besucht.']]),
+    mi('g6', 'Write: <b>I stayed at home.</b> (bleiben)', 'ich bin zu hause geblieben', 'Ich bin zu Hause geblieben.', 'Ich bin …', [[/^ich habe/, 'bleiben takes sein: Ich bin … geblieben.'], [/gebleibt|gebleiben/, 'bleiben → geblieben.']])]}],
+  BUILDERS:[bu('b1', 'I went shopping.', 'Ich habe eingekauft.', 'geeinkauft', 'ge- goes in the middle: eingekauft.', 'Ich + habe + eingekauft.'), bu('b2', 'I got up early.', 'Ich bin früh aufgestanden.', 'habe', 'aufstehen takes sein.', 'Ich + bin + früh + aufgestanden.'), bu('b3', 'I phoned my parents.', 'Ich habe mit meinen Eltern telefoniert.', 'getelefoniert', '-ieren: no ge-.', 'Ich + habe + mit meinen Eltern + telefoniert.')],
+  RP:{turns:[
+    rpt('Tom · colleague', 'perfekt', 'Guten Morgen! Wie war dein Wochenende?', 'Good morning! How was your weekend?', 'Say it was nice and that on Saturday you went shopping (einkaufen).', 'Schön! Am Samstag habe ich …', 'Schön! Am Samstag habe ich eingekauft.', 'einkaufen → eingekauft, at the end.',
+      [pt(/\bam samstag habe ich ([a-z]+ ){0,3}eingekauft\b|\bich habe am samstag ([a-z]+ ){0,3}eingekauft\b/, 10, 'Am Samstag habe ich eingekauft.', 'perfekt', 'Perfekt', [[/\bgeeinkauft\b|\beingekaufen\b|\bein gekauft\b/, 6, 'einkaufen → eingekauft.', 'perfekt', 'Participle'], [/\bam samstag ich habe\b/, 6, 'Time first, then the verb.', 'word-order', 'Subject before verb'], [/\bich kaufe\b/, 5, 'Perfekt: Ich habe eingekauft.', 'perfekt', 'Tense'], [/\beingekauft\b/, 7, 'Am Samstag habe ich eingekauft.']])]),
+    rpt('Tom · colleague', 'perfekt', 'Und am Sonntag? Bist du früh aufgestanden?', 'And on Sunday? Did you get up early?', 'Say no, you only got up at ten (erst um zehn).', 'Nein, ich bin erst um zehn …', 'Nein, ich bin erst um zehn aufgestanden.', 'aufstehen takes sein.',
+      [pt(/\bich bin (erst )?um zehn( uhr)? aufgestanden\b|\bum zehn( uhr)? bin ich (erst )?aufgestanden\b/, 10, 'Nein, ich bin erst um zehn aufgestanden.', 'perfekt', 'Perfekt', [[/\bich habe (erst )?um zehn( uhr)? aufgestanden\b/, 6, 'aufstehen takes sein: Ich bin … aufgestanden.', 'perfekt', 'haben / sein'], [/\baufgesteht|\baufgestehen|\bgeaufstanden/, 6, 'aufstehen → aufgestanden.', 'perfekt', 'Participle'], [/\baufgestanden\b/, 7, 'Ich bin erst um zehn aufgestanden.']])]),
+    rpt('Tom · colleague', 'perfekt', 'Und dann? Was hast du gemacht?', 'And then? What did you do?', 'Say you called your parents (deine Eltern anrufen).', 'Ich habe meine Eltern …', 'Ich habe meine Eltern angerufen.', 'anrufen → angerufen, at the end.',
+      [pt(/\bich habe meine eltern angerufen\b|\bich habe mit meinen eltern telefoniert\b/, 10, 'Ich habe meine Eltern angerufen.', 'perfekt', 'Perfekt', [[/\bgeangerufen|\bangeruft|\ban gerufen/, 6, 'anrufen → angerufen.', 'perfekt', 'Participle'], [/\bhabe angerufen meine eltern\b/, 6, 'The participle goes to the end.', 'perfekt', 'Word order'], [/\bgetelefoniert\b/, 6, '-ieren: no ge- → telefoniert.', 'perfekt', 'Participle'], [/\bangerufen\b|\btelefoniert\b/, 7, 'Ich habe meine Eltern angerufen.']])]),
+    rpt('Tom · colleague', 'perfekt', 'Ich bin zu Hause geblieben und habe aufgeräumt.', 'I stayed at home and tidied up.', 'Ask: Did you watch TV too? (fernsehen)', 'Hast du auch …?', 'Hast du auch ferngesehen?', 'fernsehen → ferngesehen (one word).',
+      [pt(/\bhast du ([a-z]+ ){0,2}ferngesehen\b/, 10, 'Hast du auch ferngesehen?', 'perfekt', 'Question', [[/\bgefernsehen|\bferngeseht|\bfern gesehen/, 6, 'fernsehen → ferngesehen (one word).', 'perfekt', 'Participle'], [/\bsiehst du (auch )?fern\b/, 6, 'Perfekt: Hast du auch ferngesehen?', 'perfekt', 'Tense'], [/\bferngesehen\b/, 7, 'Hast du auch ferngesehen?']])])
+  ]},
+  TEST:[
+    qmc('q1', 'Vocabulary & grammar', 'perfekt', '<span class="de-plain">Ich habe im Supermarkt ______.</span>', ['eingekauft', 'geeinkauft', 'einkaufen'], 0, 'Separable: ge- in the middle → eingekauft.', {de:1}),
+    qmc('q2', 'Vocabulary & grammar', 'perfekt', '<span class="de-plain">Ich ______ heute früh aufgestanden.</span>', ['bin', 'habe', 'war'], 0, 'aufstehen takes sein.', {de:1}),
+    qfill('q3', 'Vocabulary & grammar', 'perfekt', '<span class="de-plain">Ich habe mit meiner Mutter ______.</span> (telefonieren)', 'telefoniert', 'telefoniert', [[/^(getelefoniert|telefonierte|telefonieren)$/, 4, '-ieren: no ge- → telefoniert.']], {first:true}),
+    qmc('q4', 'Vocabulary & grammar', 'perfekt', 'Which is right?', ['Am Sonntag bin ich zu Hause geblieben.', 'Am Sonntag habe ich zu Hause geblieben.', 'Am Sonntag ich bin zu Hause geblieben.'], 0, 'bleiben takes sein; time first, then the verb.', {de:1}),
+    qmc('q5', 'Listening', 'perfekt', 'Press play. What did Mia do on Sunday?', ['She visited her parents.', 'She tidied her flat.', 'She went shopping.'], 0, '„Am Sonntag habe ich meine Eltern besucht."', {listen:'Am Samstag habe ich meine Wohnung aufgeräumt und eingekauft. Am Sonntag habe ich meine Eltern besucht. Wir haben zusammen gegessen.'}),
+    qdict('q6', 'Ich habe meinen Bruder angerufen.', ['Bruder']),
+    qmc('q7', 'Reading', 'perfekt', 'Read the message:<br><span class="de-plain" lang="de">Hallo Tom, wie war dein Wochenende? Ich bin am Samstag nach Köln gefahren und habe meine Schwester besucht. Wir haben den Dom gesehen und Kuchen gegessen. Am Sonntag bin ich zu Hause geblieben. Viele Grüße\nAna</span><br>What did Ana do on Sunday?', ['She stayed at home.', 'She went to Cologne.', 'She visited her sister.'], 0, '„Am Sonntag bin ich zu Hause geblieben."'),
+    qmc('q8', 'Pronunciation', 'spelling', 'Press play. Which spelling is right?', ['angerufen', 'angeruffen', 'geanrufen'], 0, 'an + ge + rufen.', {listen:'angerufen', de:1}),
+    qfill('q9', 'Writing', 'perfekt', 'Translate: <b>"I got up early."</b>', ['ich bin frueh aufgestanden'], 'Ich bin früh aufgestanden.', [[/^ich habe/, 6, 'aufstehen takes sein: Ich bin … aufgestanden.', 'perfekt'], [/bin aufgestanden frueh$/, 6, 'Participle at the end.']], {ai:['The Perfekt of separable verbs.', 'Translate "I got up early." (Ich bin früh aufgestanden.)']}),
+    qwrite('q10', 'perfekt', 'Write 3 sentences about last Sunday: when you got up (Ich bin um … aufgestanden); something with a separable verb (eingekauft, angerufen, aufgeräumt, ferngesehen); someone you visited or phoned (besucht / telefoniert).', 'Ich bin um neun aufgestanden. Dann habe ich meine Wohnung aufgeräumt. Am Nachmittag habe ich meine Eltern besucht.', ['Last Sunday.', 'Write 3 sentences in the Perfekt: aufstehen with sein; one separable verb (ge- in the middle); besucht or telefoniert (no ge-). The participle goes to the end.'],
+      [pt(/\b(ich bin|bin ich) ([a-z0-9]+ ){0,4}aufgestanden\b/, 4, 'Ich bin um neun aufgestanden.', 'perfekt', 'aufstehen + sein', [[/\b(ich habe|habe ich) ([a-z0-9]+ ){0,4}aufgestanden\b/, 2, 'aufstehen takes sein: Ich bin … aufgestanden.', 'perfekt', 'haben / sein']]), pt(/\b(eingekauft|angerufen|aufgeraeumt|ferngesehen)\b/, 3, 'Dann habe ich meine Wohnung aufgeräumt.', 'perfekt', 'Separable participle', [[/\bge(einkauft|anrufen|angerufen|aufraeumt)\b|\bgefernsehen\b/, 1, 'Separable: ge- in the middle (eingekauft, aufgeräumt).', 'perfekt', 'Participle']]), pt(/\b(besucht|telefoniert|bezahlt)\b/, 3, 'Am Nachmittag habe ich meine Eltern besucht.', 'perfekt', 'No ge-', [[/\bge(besucht|telefoniert|bezahlt)\b/, 1, 'No ge- with be- and -ieren verbs: besucht, telefoniert.', 'perfekt', 'Participle']])], {bad:[LOWANY, PART_BAD]})
+  ],
+  NOTES:[['Separable', 'eingekauft · angerufen · aufgeräumt · ferngesehen', 'ge- in the middle'], ['No ge-', 'telefoniert · studiert · besucht · bezahlt', '-ieren, be-'], ['sein', 'Ich bin aufgestanden. · Ich bin zu Hause geblieben.', ''], ['Ask', 'Wie war dein Wochenende?', '']],
+  NOTE_RULES:['Separable verbs: ge- goes in the middle: eingekauft.', '-ieren and be- verbs have no ge-: telefoniert, besucht.', 'aufstehen and bleiben take sein.'],
+  HW:[{id:'h1', time:'Morning', sit:'Write when you got up last Sunday.', model:'Ich bin um neun aufgestanden.'}, {id:'h2', time:'Weekend', sit:'Write two things you did, with a separable verb and with besucht or telefoniert.', model:'Ich habe eingekauft. Ich habe meine Eltern besucht.'}, {id:'h3', time:'Monday', sit:'Ask a colleague about their weekend.', model:'Wie war dein Wochenende? Was hast du gemacht?'}],
+  GRAMMAR:[{t:'Perfekt of separable verbs', tags:['perfekt']}, {t:'Participles without ge- (-ieren, be-)', tags:['perfekt']}]
+}, [L86, L85]);
+
 /* ---------------- Week 17 focus banks ---------------- */
 const FOCUS_W17 = {
   'clothes':{rule:'Clothes as objects: <b>einen</b> Pullover, <b>eine</b> Hose, <b>ein</b> Hemd. Colours after sein: no ending (<span class="de">Die Hose ist blau.</span>), <span class="de">in Blau</span>. <span class="de">Kann ich sie anprobieren?</span>', items:[
@@ -14939,7 +15023,7 @@ const FOCUS_ALL17 = Object.assign({}, FOCUS_ALL16, FOCUS_W17);
 FBANKS[17] = FOCUS_ALL17;
 
 /* ================= WEEK 17 REVISION + EXAM (Week 17 content only) ================= */
-const RECALL17 = makeRecall([L81, L82, L83, L84, L85, L86], {'A1-W17-L86':'doch-kennen', 'A1-W17-L81':'clothes', 'A1-W17-L82':'weather', 'A1-W17-L83':'travel', 'A1-W17-L84':'war-hatte', 'A1-W17-L85':'perfekt'});
+const RECALL17 = makeRecall([L81, L82, L83, L84, L85, L86, L87], {'A1-W17-L87':'perfekt', 'A1-W17-L86':'doch-kennen', 'A1-W17-L81':'clothes', 'A1-W17-L82':'weather', 'A1-W17-L83':'travel', 'A1-W17-L84':'war-hatte', 'A1-W17-L85':'perfekt'});
 const QBANK17 = [
   qmc('w17q1', 'Vocabulary & grammar', 'clothes', '<span class="de-plain">Ich suche ______ Pullover.</span>', ['einen', 'ein', 'eine'], 0, 'der Pullover → einen Pullover.', {de:1}),
   qmc('w17q2', 'Vocabulary & grammar', 'weather', 'Which is right?', ['Im Winter schneit es.', 'Im Winter es schneit.', 'Am Winter schneit es.'], 0, 'im + season; verb second.', {de:1}),
@@ -14957,7 +15041,7 @@ const QBANK17 = [
 ];
 const R17 = regRevision({
   id:'A1-W17-R', num:0, week:17, label:'Week 17 revision', short:'Week 17 revision', title:'Week 17 revision', revision:true, examId:'A1-W17-E',
-  taught:L86.taught, prev:L86, WEEKL:[L81, L82, L83, L84, L85, L86], FOCUS:FOCUS_ALL17, RECALL:RECALL17, QBANK:QBANK17, CORE:['clothes', 'weather', 'travel', 'war-hatte', 'perfekt', 'doch-kennen'],
+  taught:L87.taught, prev:L87, WEEKL:[L81, L82, L83, L84, L85, L86, L87], FOCUS:FOCUS_ALL17, RECALL:RECALL17, QBANK:QBANK17, CORE:['clothes', 'weather', 'travel', 'war-hatte', 'perfekt', 'doch-kennen'],
   VOCAB:[], SOUNDS:[], GRAMMAR:[],
   page:{
     lede:'Built for you when you open it: focus topics, vocabulary and quiz questions are picked from your Week 17 mistakes, flashcards and lesson tests, then fixed in place.',
@@ -15098,7 +15182,7 @@ function buildE17(seed){
 const E17 = {
   id:'A1-W17-E', num:0, week:17, label:'Week 17 exam', short:'Week 17 exam', title:'Week 17 exam', prev:R17, exam:true,
   scope:'Week 17', nextLabel:'Week 18', build:buildE17, SECTIONS:EX17_SECTIONS, shell:examShellHTML,
-  page:{lede:'Five sections, 100 points, on Lessons 81–86 only. Every attempt is a freshly generated version.'},
+  page:{lede:'Five sections, 100 points, on Lessons 81–87 only. Every attempt is a freshly generated version.'},
   introExtra:'<li><b>Only Week 17:</b> clothes and colours, weather and seasons, the hotel, war / hatte, the Perfekt, doch, kennen / wissen and postcards. Every attempt is generated fresh.</li>',
   afterHTML:'<p class="small muted" style="margin-top:10px">All A1 lessons are done. Week 18 is the A1 review: five short review days, then the A1 final mock exam in Week 19. <button class="btn link" type="button" data-lesson-go="A1-W18-R1" style="padding:0">Open review day 1</button></p>',
   taught:R17.taught, VOCAB:[], SOUNDS:[], GRAMMAR:[], RP:{turns:[]}, TEST:buildE17(1), NOTES:[], NOTE_RULES:[], HW:[]
@@ -15109,7 +15193,7 @@ const SUM_W17 = 'Week 17: clothes and colours (Ich suche einen Pullover. Die Hos
 const A1W1_4 = [L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20];
 const A1W5_8 = [L21, L22, L23, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40];
 const A1W9_12 = [L41, L42, L43, L44, L45, L46, L47, L48, L49, L50, L51, L52, L53, L54, L55, L56, L57, L58, L59, L60];
-const A1W13_16 = [L61, L62, L63, L64, L65, L66, L67, L68, L69, L70, L71, L72, L73, L74, L75, L76, L77, L78, L79, L80, L81, L82, L83, L84, L85, L86];
+const A1W13_16 = [L61, L62, L63, L64, L65, L66, L67, L68, L69, L70, L71, L72, L73, L74, L75, L76, L77, L78, L79, L80, L81, L82, L83, L84, L85, L86, L87];
 const A1_ALL = A1W1_4.concat(A1W5_8, A1W9_12, A1W13_16);
 const REV17_TAUGHT = R17.taught + ' ' + SUM_W17 + ' Week 18: full A1 review (no new grammar).';
 function reviewShellHTML(R){
@@ -15527,7 +15611,7 @@ const E19 = {
   taught:R18E.taught + ' Week 19: A1 final mock exam.', VOCAB:[], SOUNDS:[], GRAMMAR:[], RP:{turns:[]}, TEST:buildE19(1), NOTES:[], NOTE_RULES:[], HW:[]
 };
 
-const LESSONS = [L1, L2, L3, L4, L5, R1, E1, L6, L7, L8, L9, L10, R2, E2, L11, L12, L13, L14, L15, R3, E3, L16, L17, L18, L19, L20, R4, E4, L21, L22, L23, L24, L25, R5, E5, L26, L27, L28, L29, L30, R6, E6, L31, L32, L33, L34, L35, R7, E7, L36, L37, L38, L39, L40, R8, E8, L41, L42, L43, L44, L45, R9, E9, L46, L47, L48, L49, L50, R10, E10, L51, L52, L53, L54, L55, R11, E11, L56, L57, L58, L59, L60, R12, E12, L61, L62, L63, L64, L65, R13, E13, L66, L67, L68, L69, L70, R14, E14, L71, L72, L73, L74, L75, R15, E15, L76, L77, L78, L79, L80, R16, E16, L81, L82, L83, L84, L85, L86, R17, E17, R18A, R18B, R18C, R18D, R18E, E19];
+const LESSONS = [L1, L2, L3, L4, L5, R1, E1, L6, L7, L8, L9, L10, R2, E2, L11, L12, L13, L14, L15, R3, E3, L16, L17, L18, L19, L20, R4, E4, L21, L22, L23, L24, L25, R5, E5, L26, L27, L28, L29, L30, R6, E6, L31, L32, L33, L34, L35, R7, E7, L36, L37, L38, L39, L40, R8, E8, L41, L42, L43, L44, L45, R9, E9, L46, L47, L48, L49, L50, R10, E10, L51, L52, L53, L54, L55, R11, E11, L56, L57, L58, L59, L60, R12, E12, L61, L62, L63, L64, L65, R13, E13, L66, L67, L68, L69, L70, R14, E14, L71, L72, L73, L74, L75, R15, E15, L76, L77, L78, L79, L80, R16, E16, L81, L82, L83, L84, L85, L86, L87, R17, E17, R18A, R18B, R18C, R18D, R18E, E19];
 const LBL = ls => ls.label || `Lesson ${ls.num}`;
 const ASK_MAP = {'A1-W1-L5':{cmd:'Start the weekly revision', label:'Weekly revision'}, 'A1-W1-R':{cmd:'Start the weekly exam', label:'Weekly exam'}, 'A1-W1-E':{cmd:'Start Week 2', label:'Week 2'}, 'A1-W2-L10':{cmd:'Open the Week 2 revision', label:'Week 2 revision'}, 'A1-W2-R':{cmd:'Take the Week 2 exam', label:'Week 2 exam'}};
 ASK_MAP['A1-W19-E'] = {cmd:'Start A2', label:'A2'};

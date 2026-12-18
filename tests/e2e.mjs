@@ -155,7 +155,7 @@ async function signUp(p, email, password, name) {
   // ---------- approval switches the open page to the full course ----------
   await adminSet(`users/${a.localId}`, { approved: true });
   await p.waitForFunction(() => document.documentElement.dataset.dkAccess === 'full', null, { timeout: 25000 }); await ready(p);
-  ok(await lessonCount(p) === 126, 'after approval the open page reloads into the full course: ' + await lessonCount(p));
+  ok(await lessonCount(p) === 127, 'after approval the open page reloads into the full course: ' + await lessonCount(p));
   { const o = await overviewAs(p); ok(o.who === 'full' && !o.signup && o.cont && o.freeChips === 0, 'approved overview offers Continue learning, no sign-up or demo: ' + JSON.stringify(o)); }
   await p.goto(BASE + '/a1'); await ready(p);
   ok(await p.evaluate(() => !!document.querySelector('.lesson[data-lesson="A1-W2-E"]')), 'full course has the Week 1–2 lesson sections back');
@@ -224,7 +224,7 @@ async function signUp(p, email, password, name) {
   ok(/waiting for approval/.test(await p.textContent('#dash')), 'approved: false shows pending again (live)');
   await adminSet(`users/${uid}`, { approved: true });
   await p.goto(BASE + '/a1#lesson'); await ready(p); await p.waitForTimeout(2500);
-  ok(await lessonCount(p) === 126 && await p.evaluate(() => window.__dk.S('A1-W1-L1').checks.p2 === 1), 'access restored with all earlier progress');
+  ok(await lessonCount(p) === 127 && await p.evaluate(() => window.__dk.S('A1-W1-L1').checks.p2 === 1), 'access restored with all earlier progress');
 
   await p.click('#dkSignOut'); await p.waitForURL(BASE + '/', { timeout: 10000 }); await p.waitForTimeout(800);
   ok(await p.evaluate(() => localStorage.getItem('deutschkurs.state.v1') === null), 'sign-out clears the local copy');
@@ -244,7 +244,7 @@ async function signUp(p, email, password, name) {
   ok(/waiting for approval/.test(await p.textContent('#dash')), 'after accepting, the pending notice shows');
   await adminSet(`users/${old.localId}`, { approved: true });
   await p.goto(BASE + '/a1#lesson'); await ready(p); await p.waitForTimeout(2500);
-  ok(await lessonCount(p) === 126 && await p.evaluate(() => window.__dk.S('A1-W1-L2').part === 5), 'after approval the older account has full access with its progress');
+  ok(await lessonCount(p) === 127 && await p.evaluate(() => window.__dk.S('A1-W1-L2').part === 5), 'after approval the older account has full access with its progress');
   await p.click('#dkSignOut'); await p.waitForURL(BASE + '/');
 
   // ---------- second user, second device, live sync ----------
@@ -275,7 +275,7 @@ async function signUp(p, email, password, name) {
   await signUp(p, C, 'longpassword3');
   const c = await signInRest(C, 'longpassword3'); await adminSet(`users/${c.localId}`, { approved: true });
   await p.goto(BASE + '/a1#lesson'); await ready(p); await p.waitForTimeout(1500);
-  ok(await lessonCount(p) === 126, 'third user approved: full course');
+  ok(await lessonCount(p) === 127, 'third user approved: full course');
   await p.evaluate(() => { const s = window.__dk.getState(); const st = window.__dk.S('A1-W1-L1'); st.checks.p2 = 1; st.part = 7; st.completedAt = Date.now(); window.__dk.setState(Object.assign({}, s, { updatedAt: Date.now() })); });
   await p.evaluate(() => window.__dk.openLesson(window.__dk.byId('A1-W1-L1'), true));
   await p.waitForTimeout(7000);
