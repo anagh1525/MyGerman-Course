@@ -4683,7 +4683,7 @@ const L22 = regLesson({
         <p>Listen first, then read. The receptionist speaks with the second voice, you with the first.</p>
         <div data-h="dialog"></div>
         <div class="callout"><span class="lbl">Notice</span><p style="margin:0">Two verbs in a weil part? The <b>conjugated</b> one goes last: …, weil ich nicht arbeiten <b>kann</b>. · …, weil ich schlecht geschlafen <b>habe</b>.</p></div>`,
-    words:'Ten words for the doctor’s practice. In Germany you show your health insurance card (die Versichertenkarte) every quarter.',
+    words:'Twelve words for the doctor’s practice. In Germany you show your health insurance card (die Versichertenkarte) every quarter.',
     sounds:'The two ch sounds again: “ach” after a, o, u, au (auch, noch); “ich” after e, i and ei (Sprechstunde, ich). v at the start of German words sounds like f.',
     track:'Sentence structure', g:22, gt:'weil with two verbs', gs:'weil with two verbs',
     grammar:`        <p>In a weil part, the <b>conjugated verb</b> (kann, muss, habe, bin …) goes to the very end. If there is a second verb, it comes just before it.</p>
@@ -4711,7 +4711,10 @@ ${cards([['Modal verbs', `${de('weil ich nicht arbeiten kann')} · ${de('weil ic
     vo('der Hausarzt / die Hausärztin', 'family doctor, GP', 'dair HOWS-artst / dee HOWS-erts-tin', 'Ich brauche einen Hausarzt in Hannover.', 'I need a GP in Hanover.'),
     vo('mitbringen', 'to bring along (hat mitgebracht)', 'MIT-bring-en', 'Bringen Sie bitte die Karte mit.', 'Please bring the card.'),
     vo('dabeihaben', 'to have with you', 'da-BYE-hah-ben', 'Ich habe meine Karte dabei.', 'I have my card with me.'),
-    vo('husten', 'to cough', 'HOOS-ten', 'Ich muss die ganze Nacht husten.', 'I have to cough all night.')],
+    vo('husten', 'to cough', 'HOOS-ten', 'Ich muss die ganze Nacht husten.', 'I have to cough all night.'),
+    vo('der Notfall', 'the emergency', 'dair NOHT-fal', 'Im Notfall rufen Sie 112 an.', 'In an emergency, call 112.'),
+    vo('die Notaufnahme', 'the A&E, the emergency department', 'dee NOHT-owf-nah-me', 'Er ist mit dem Krankenwagen in die Notaufnahme gefahren.', 'He went to A&E in the ambulance.')
+  ],
   REVIEW:[rv('das Fieber', 'fever', 'das FEE-ber'), rv('der Husten', 'cough', 'dair HOOS-ten'), rv('Gute Besserung!', 'Get well soon!', 'GOO-te BES-se-roong')],
   SOUNDS:[so('ch after a, o, u, au', 'the “ach” sound, at the back', 'auch · noch', 'owkh · nokh'), so('ch after e, i, ei', 'the “ich” sound, at the front', 'die Sprechstunde', 'dee SHPREKH-shtoon-de'), so('v at the start', 'like f', 'die Versichertenkarte', 'dee fer-ZIKH-er-ten-kar-te'), so('-er at the end', 'like a short “a”', 'das Wartezimmer', 'das VAR-te-tsim-ma'), so('z', '“ts”', 'die Arztpraxis', 'dee ARTST-prak-sis')],
   P2Q:{prompt:'What should you bring to the appointment?', options:[{t:'Your health insurance card', ok:1}, {t:'A sick note'}, {t:'Your passport'}], why:'„Bringen Sie bitte Ihre Versichertenkarte mit.“'},
@@ -8375,7 +8378,7 @@ const L51 = regLesson({
         <p>Listen first, then read. Tom speaks with the second voice, you with the first.</p>
         <div data-h="dialog"></div>
         <div class="callout"><span class="lbl">Notice</span><p style="margin:0">To compare, add <b>-er</b> and use <b>als</b>: leicht → leicht<b>er als</b>, schnell → schnell<b>er als</b>. Equal things: <b>genauso … wie</b>, <b>nicht so … wie</b>. Watch the irregular ones: gut → <b>besser</b>, viel → <b>mehr</b>.</p></div>`,
-    words:'Ten words for comparing products.',
+    words:'Eleven words for comparing products.',
     sounds:'The umlaut in comparatives: alt – älter, groß – größer, jung – jünger.',
     track:'Adjectives', g:51, gt:'Comparative', gs:'-er + als · so … wie',
     grammar:`        <p>The <b>comparative</b> = adjective + <b>-er</b>, then <b>als</b> (than).</p>
@@ -8403,7 +8406,9 @@ ${cards([['als', `different: ${de('schneller als')}`], ['wie', `equal: ${de('gen
     vo('der Preis', 'price (Pl. die Preise)', 'dair prise', 'Der Preis ist gut.', 'The price is good.'),
     vo('das Modell', 'model (Pl. die Modelle)', 'das mo-DEL', 'Welches Modell nehmen wir?', 'Which model shall we take?'),
     vo('halten', 'to last; to hold (er hält)', 'HAL-ten', 'Der Akku hält zehn Stunden.', 'The battery lasts ten hours.'),
-    vo('genauso … wie', 'just as … as', 'ge-NOW-zoh … vee', 'Er ist genauso groß wie ich.', 'He is just as tall as me.')],
+    vo('genauso … wie', 'just as … as', 'ge-NOW-zoh … vee', 'Er ist genauso groß wie ich.', 'He is just as tall as me.'),
+    vo('vergleichen', 'to compare', 'fair-GLY-khen', 'Ich vergleiche die Preise online.', 'I compare the prices online.')
+  ],
   REVIEW:[rv('die Fehlermeldung', 'error message', 'FAY-ler-mel-doong'), rv('seit', 'since', 'zite'), rv('zurücksetzen', 'to reset', 'tsoo-REWK-zet-sen')],
   SOUNDS:[so('a → ä', 'like “e” in “bed”', 'alt – älter', 'alt – EL-ter', 1), so('o → ö', 'say “e” with round lips', 'groß – größer', 'grohs – GRUR-ser', 1), so('u → ü', 'say “ee” with round lips', 'jung – jünger', 'yoong – YEWNG-er'), so('-er at the end', 'a soft “uh”', 'schneller', 'SHNEL-luh'), so('ei', 'like “eye”', 'leichter', 'LYKH-ter')],
   P2Q:{prompt:'What do you like about the Lumo?', options:[{t:'It is lighter.', ok:1}, {t:'It is faster.'}, {t:'Its battery lasts longer.'}], why:'„Der Lumo ist leichter als der Nordbook.“'},
@@ -8733,7 +8738,7 @@ const L55 = regLesson({
         <p>Listen first, then read. Deniz speaks with the second voice, you with the first.</p>
         <div data-h="dialog"></div>
         <div class="callout"><span class="lbl">Notice</span><p style="margin:0">You compare (<b>mehr, niedriger, wichtiger als</b>), you wish (<b>Ich würde … nehmen. Ich hätte …</b>) and you give a reason with <b>weil</b> and the verb at the end: …, weil mir das Homeoffice wichtiger <b>ist</b>.</p></div>`,
-    words:'Ten words for jobs, pay and working hours.',
+    words:'Eleven words for jobs, pay and working hours.',
     sounds:'Gehalt with a clear h; v in Vorteil sounds like f; x in flexibel.',
     track:'Sentence structure', g:55, gt:'Comparing and choosing', gs:'als · würde · weil',
     grammar:`        <p>Three steps to choose between two options, for example in Goethe A2 Sprechen:</p>
@@ -8764,7 +8769,9 @@ ${cards([['Two endings', `comparative -er + adjective ending: ${de('höher + es 
     vo('niedrig', 'low', 'NEED-rikh', 'Das Gehalt ist niedrig.', 'The salary is low.'),
     vo('flexibel', 'flexible', 'flek-SEE-bel', 'Meine Arbeitszeit ist flexibel.', 'My working hours are flexible.'),
     vo('sich entscheiden', 'to decide (Perfekt: hat sich entschieden)', 'zikh ent-SHY-den', 'Ich habe mich entschieden.', 'I have decided.'),
-    vo('der Vorteil', 'advantage (Pl. die Vorteile)', 'dair FOR-tile', 'Das ist ein großer Vorteil.', 'That’s a big advantage.')],
+    vo('der Vorteil', 'advantage (Pl. die Vorteile)', 'dair FOR-tile', 'Das ist ein großer Vorteil.', 'That’s a big advantage.'),
+    vo('der Lohn', 'the wage (often per hour)', 'dair LOHN', 'Der Lohn ist 15 Euro pro Stunde.', 'The wage is 15 euros an hour.')
+  ],
   REVIEW:[rv('trotzdem', 'nevertheless', 'TROTS-daym'), rv('kostenlos', 'free', 'KOS-ten-lohs'), rv('gemütlich', 'cosy', 'ge-MEWT-likh')],
   SOUNDS:[so('h in Gehalt', 'a clear h: “ge-HALT”', 'das Gehalt', 'das ge-HALT', 1), so('v', 'often like “f”', 'der Vorteil', 'dair FOR-tile'), so('x', 'like “ks”', 'flexibel', 'flek-SEE-bel'), so('-ig', 'the soft ch of ich (kh)', 'niedrig', 'NEED-rikh'), so('st at the start', 'like “sht”', 'die Stelle', 'dee SHTEL-le')],
   P2Q:{prompt:'Which job would you take?', options:[{t:'Nordsoft, because of the home office', ok:1}, {t:'Lindner, because of the money'}, {t:'Neither of them'}], why:'„Ich würde Nordsoft nehmen, weil mir das Homeoffice wichtiger ist als das Geld.“'},
@@ -9356,7 +9363,7 @@ const L60 = regLesson({
         <p>Listen first, then read. Herr Brandt speaks with the second voice, you with the first.</p>
         <div data-h="dialog"></div>
         <div class="callout"><span class="lbl">Notice</span><p style="margin:0">A train <b>hat</b> Verspätung (with haben!). A train that does not run <b>fällt aus</b>. You <b>haben</b> the connection <b>verpasst</b> (no ge-). And <b>erst</b> means “not until”: Ich komme <b>erst</b> um zehn.</p></div>`,
-    words:'Ten words for commuting and delays.',
+    words:'Twelve words for commuting and delays.',
     sounds:'Clusters: Strecke, Stau, Verspätung; ä and ü.',
     track:'Verbs and tenses', g:60, gt:'Talking about delays', gs:'Verspätung · ausfallen · erst',
     grammar:`        <p>Four ways to talk about delays, and one useful word.</p>
@@ -9384,7 +9391,10 @@ ${cards([['erst or nur?', `${de('erst um zehn')} (not until) · ${de('nur zehn M
     vo('die Strecke', 'route, line (train)', 'dee SHTREK-ke', 'Die Strecke ist gesperrt.', 'The line is closed.'),
     vo('die Baustelle', 'roadworks, building site', 'dee BOW-shtel-le', 'Auf der A2 ist eine Baustelle.', 'There are roadworks on the A2.'),
     vo('sich melden', 'to get in touch, to report', 'zikh MEL-den', 'Ich melde mich später.', 'I’ll get in touch later.'),
-    vo('pendeln', 'to commute', 'PEN-deln', 'Ich pendle jeden Tag.', 'I commute every day.')],
+    vo('pendeln', 'to commute', 'PEN-deln', 'Ich pendle jeden Tag.', 'I commute every day.'),
+    vo('die Tankstelle', 'the petrol station', 'dee TANK-shtel-le', 'Ich muss noch zur Tankstelle.', 'I still have to go to the petrol station.'),
+    vo('tanken', 'to fill up (fuel)', 'TAN-ken', 'Ich habe gestern getankt.', 'I filled up yesterday.')
+  ],
   REVIEW:[rv('der Norden', 'the north', 'NOR-den'), rv('umsteigen', 'to change trains', 'OOM-shty-gen'), rv('das Gleis', 'platform', 'glice')],
   SOUNDS:[so('str', 'like “shtr”', 'die Strecke', 'dee SHTREK-ke', 1), so('st at the start', 'like “sht”', 'der Stau', 'dair shtow'), so('sp in the middle', 'still “shp”', 'die Verspätung', 'dee fair-SHPAY-toong'), so('ü', 'round lips', 'pünktlich', 'PEWNKT-likh'), so('-eln', 'a short “eln”', 'pendeln', 'PEN-deln')],
   P2Q:{prompt:'How late is your train?', options:[{t:'30 minutes', ok:1}, {t:'10 minutes'}, {t:'One hour'}], why:'„Mein Zug hat 30 Minuten Verspätung.“'},
@@ -10236,7 +10246,7 @@ const L66 = regLesson({
         <p>Listen first, then read. Herr Schulz speaks with the second voice, you with the first.</p>
         <div data-h="dialog"></div>
         <div class="callout"><span class="lbl">Notice</span><p style="margin:0">Polite questions often start with <b>Können Sie mir sagen, …</b> or <b>Wissen Sie, …</b>. Then the question word, and the verb goes to the <b>end</b>: Wo <b>ist</b> der Automat? → Wissen Sie, wo der Automat <b>ist</b>?</p></div>`,
-    words:'Ten words for the bank.',
+    words:'Fourteen words for the bank.',
     sounds:'Polite question melody: the voice goes up at the end; ü in Überweisung.',
     track:'Sentence structure', g:66, gt:'Indirect W-questions', gs:'Wissen Sie, wo … ist?',
     grammar:`        <p>An <b>indirect question</b> is a question inside a sentence. It sounds more polite.</p>
@@ -10264,7 +10274,12 @@ ${cards([['Comma', 'before the question word'], ['Verb at the end', `like weil a
     vo('der Schalter', 'counter', 'dair SHAL-ter', 'Gehen Sie bitte zum Schalter.', 'Please go to the counter.'),
     vo('die Meldebescheinigung', 'registration certificate', 'dee MEL-de-be-shy-ni-goong', 'Ich brauche meine Meldebescheinigung.', 'I need my registration certificate.'),
     vo('die Überweisung', 'bank transfer', 'dee EW-ber-vy-zoong', 'Die Überweisung dauert einen Tag.', 'The transfer takes a day.'),
-    vo('überweisen', 'to transfer (money)', 'ew-ber-VY-zen', 'Ich überweise die Miete.', 'I’m transferring the rent.')],
+    vo('überweisen', 'to transfer (money)', 'ew-ber-VY-zen', 'Ich überweise die Miete.', 'I’m transferring the rent.'),
+    vo('die Gebühr', 'the fee', 'dee ge-BÜR', 'Das Konto kostet keine Gebühr.', 'The account has no fee.'),
+    vo('Geld wechseln', 'to change money', 'GELT VEK-seln', 'Kann ich hier Euro in Dollar wechseln?', 'Can I change euros into dollars here?'),
+    vo('sparen', 'to save (money)', 'SHPAH-ren', 'Ich spare jeden Monat hundert Euro.', 'I save a hundred euros every month.'),
+    vo('Geld ausgeben (für)', 'to spend money (on)', 'GELT OWS-gay-ben', 'Für Essen gebe ich viel Geld aus.', 'I spend a lot of money on food.')
+  ],
   REVIEW:[rv('Könnten Sie …?', 'Could you …?', 'KURN-ten zee'), rv('ohne', 'without', 'OH-ne'), rv('die Buchung', 'booking', 'BOO-khoong')],
   SOUNDS:[so('question melody', 'the voice goes up at the end of a yes/no question', 'Wissen Sie, wo der Automat ist?', 'VIS-sen zee, voh dair ow-toh-MAHT ist ↗', 1), so('ü', 'round lips', 'die Überweisung', 'dee EW-ber-vy-zoong'), so('ö', 'round lips', 'eröffnen', 'air-URF-nen'), so('Giro', 'like “zhee-roh”', 'das Girokonto', 'das ZHEE-roh-kon-toh'), so('ei', 'like “eye”', 'die Meldebescheinigung', 'dee MEL-de-be-shy-ni-goong')],
   P2Q:{prompt:'What do you need to open an account?', options:[{t:'Your ID card and your registration certificate', ok:1}, {t:'Only your passport'}, {t:'A letter from your employer'}], why:'„Ihren Ausweis und Ihre Meldebescheinigung.“'},
@@ -10309,7 +10324,7 @@ ${cards([['Comma', 'before the question word'], ['Verb at the end', `like weil a
       {bad:[LOWANY, W14_IND_BAD], ph:'Können Sie mir sagen, …'})],
   NOTES:[['Indirect', 'Wissen Sie, wo der Geldautomat ist?', 'verb at the end'], ['Polite start', 'Können Sie mir sagen, … · Ich weiß nicht, …', ''], ['Separable', '…, wann die Bank aufmacht.', 'joins up'], ['Two verbs', '…, wer mir helfen kann.', ''], ['Bank', 'das Girokonto · die Überweisung · abheben', '']],
   NOTE_RULES:['Indirect W-question: comma, question word, verb at the end.', 'Separable verbs join up at the end: aufmacht.', 'With two verbs, the conjugated one comes last.'],
-  HW:[{id:'h1', time:'Bank', sit:'Ask politely where the nearest bank is.', model:'Können Sie mir sagen, wo die nächste Bank ist?'}, {id:'h2', time:'Not sure', sit:'Write one thing you don’t know (Ich weiß nicht, …).', model:'Ich weiß nicht, wann der Bus kommt.'}, {id:'h3', time:'Money', sit:'Write how you pay your rent (überweisen).', model:'Ich überweise die Miete jeden Monat.'}],
+  HW:[{id:'h1', time:'Bank', sit:'Ask politely where the nearest bank is.', model:'Können Sie mir sagen, wo die nächste Bank ist?'}, {id:'h2', time:'Not sure', sit:'Write one thing you don’t know (Ich weiß nicht, …).', model:'Ich weiß nicht, wann der Bus kommt.'}, {id:'h3', time:'Money', sit:'Write how you pay your rent (überweisen).', model:'Ich überweise die Miete jeden Monat.'}, {id:'hm', time:'Money (Goethe A2 Sprechen Teil 2)', sit:'Talk for one minute about money, out loud: What do you spend most money on? Do you save? Do you pay by card or in cash?', model:'Am meisten Geld gebe ich für die Miete aus. Ich spare jeden Monat ein bisschen, weil ich im Sommer reisen möchte. Meistens zahle ich mit Karte, aber auf dem Markt zahle ich bar.'}],
   GRAMMAR:[{t:'Indirect W-questions', tags:['indirect-w']}]
 }, [L65, L64]);
 
@@ -10592,7 +10607,7 @@ const L70 = regLesson({
         <p>Listen first, then read. Frau Kraus speaks with the second voice, you with the first.</p>
         <div data-h="dialog"></div>
         <div class="callout"><span class="lbl">Notice</span><p style="margin:0">In formal situations, ask with an indirect question: <b>Können Sie mir sagen</b>, was Probezeit <b>bedeutet</b>? <b>Ich möchte wissen, ob</b> ich im Homeoffice arbeiten <b>darf</b>. The verb always goes to the end.</p></div>`,
-    words:'Ten words for contracts and official letters.',
+    words:'Twelve words for contracts and official letters.',
     sounds:'Stress in long compound words: ARbeitsvertrag, KÜNdigungsfrist.',
     track:'Sentence structure', g:70, gt:'Formal questions', gs:'Ich möchte wissen, ob …',
     grammar:`        <p>Useful sentences for contracts, offices and official letters:</p>
@@ -10620,7 +10635,10 @@ ${cards([['Verb at the end', `${de('…, was das bedeutet.')} · ${de('…, ob i
     vo('das Amt', 'office, authority (Pl. die Ämter)', 'das amt', 'Ich muss zum Amt.', 'I have to go to the authorities.'),
     vo('der Bescheid', 'official letter, decision', 'dair be-SHITE', 'Ich habe einen Bescheid bekommen.', 'I got an official letter.'),
     vo('die Frist', 'deadline', 'dee frist', 'Die Frist ist am Freitag.', 'The deadline is on Friday.'),
-    vo('die Unterlagen (Pl.)', 'documents, papers', 'dee OON-ter-lah-gen', 'Bringen Sie Ihre Unterlagen mit.', 'Bring your documents.')],
+    vo('die Unterlagen (Pl.)', 'documents, papers', 'dee OON-ter-lah-gen', 'Bringen Sie Ihre Unterlagen mit.', 'Bring your documents.'),
+    vo('die Versicherung', 'the insurance', 'dee fair-ZIKH-e-roong', 'Ich brauche eine Haftpflichtversicherung.', 'I need liability insurance.'),
+    vo('abschließen', 'to take out (a contract), to lock', 'AP-shlee-sen', 'Ich habe eine Versicherung abgeschlossen.', 'I took out insurance.')
+  ],
   REVIEW:[rv('das Formular', 'form', 'for-moo-LAHR'), rv('unterschreiben', 'to sign', 'oon-ter-SHRY-ben'), rv('z. B.', 'for example', 'tsoom BYE-shpeel')],
   SOUNDS:[so('long compounds', 'stress the first part', 'der Arbeitsvertrag', 'dair AR-bites-fair-trahk', 1), so('long compounds', 'stress the first part', 'die Kündigungsfrist', 'dee KEWN-di-goongs-frist'), so('ie', 'long “ee”', 'die Kopie', 'dee ko-PEE'), so('ei', 'like “eye”', 'der Bescheid', 'dair be-SHITE'), so('-ung', '“oong”', 'die Personalabteilung', 'dee per-zo-NAHL-ap-ty-loong')],
   P2Q:{prompt:'How many days of holiday do you have?', options:[{t:'28 days a year', ok:1}, {t:'30 days a year'}, {t:'20 days a year'}], why:'„28 Tage im Jahr.“'},
@@ -11473,7 +11491,7 @@ const L76 = regLesson({
         <p>Listen first, then read. Lina speaks with the second voice, you with the first.</p>
         <div data-h="dialog"></div>
         <div class="callout"><span class="lbl">Notice</span><p style="margin:0">Ich freue mich <b>über</b> die Nachricht (it’s here now). Ich freue mich <b>auf</b> den Umzug (it’s still coming). Both take the accusative.</p></div>`,
-    words:'Ten words for feelings.',
+    words:'Eleven words for feelings.',
     sounds:'Emotion in the voice: higher and stronger for joy, lower for annoyance; ä in sich ärgern.',
     track:'Verbs and tenses', g:76, gt:'Feelings with prepositions', gs:'sich freuen auf / über',
     grammar:`        <p>Many feelings use a <b>reflexive verb + preposition</b>. Learn them as a unit.</p>
@@ -11501,7 +11519,9 @@ ${cards([['Pronoun', `${de('ich freue mich')} · ${de('du freust dich')} · ${de
     vo('nervös', 'nervous', 'nair-VURS', 'Vor dem Termin bin ich nervös.', 'I’m nervous before the appointment.'),
     vo('die Laune', 'mood', 'dee LOW-ne', 'Heute habe ich gute Laune.', 'I’m in a good mood today.'),
     vo('sich ärgern (über)', 'to be annoyed (about)', 'zikh AIR-gern', 'Ich ärgere mich über den Stau.', 'I’m annoyed about the traffic jam.'),
-    vo('sich verlieben (in)', 'to fall in love (with)', 'zikh fair-LEE-ben', 'Sie hat sich in Hamburg verliebt.', 'She fell in love with Hamburg.')],
+    vo('sich verlieben (in)', 'to fall in love (with)', 'zikh fair-LEE-ben', 'Sie hat sich in Hamburg verliebt.', 'She fell in love with Hamburg.'),
+    vo('sich unterhalten', 'to talk, to have a conversation', 'zikh oon-ter-HAL-ten', 'Wir haben uns lange unterhalten.', 'We talked for a long time.')
+  ],
   REVIEW:[rv('seit einer Woche', 'for a week', 'zite EYE-ner VO-khe'), rv('Könnten Sie …?', 'Could you …?', 'KURN-ten zee'), rv('mit einem guten Freund', 'with a good friend', 'mit EYE-nem GOO-ten froynt')],
   SOUNDS:[so('joy in the voice', 'higher pitch, stress the key word', 'Ich habe die Wohnung bekommen!', 'ikh HAH-be dee VOH-noong be-KOM-men ↗', 1), so('annoyance in the voice', 'lower pitch, slower', 'Ich ärgere mich.', 'ikh AIR-ge-re mikh ↘'), so('äu', 'like “oy”', 'enttäuscht', 'ent-TOYSHT'), so('ü', 'round lips', 'wütend', 'VEW-tent'), so('ö', 'round lips, say “e”', 'nervös', 'nair-VURS')],
   P2Q:{prompt:'Why are you in a good mood?', options:[{t:'You got the flat.', ok:1}, {t:'You got a new job.'}, {t:'Your holiday starts tomorrow.'}], why:'„Ich habe die Wohnung bekommen!“'},
@@ -11651,7 +11671,7 @@ const L78 = regLesson({
         <p>Listen first, then read. Ben speaks with the second voice, you with the first.</p>
         <div data-h="dialog"></div>
         <div class="callout"><span class="lbl">Notice</span><p style="margin:0">After <b>Es tut mir leid, dass …</b> and <b>Ich bin froh, dass …</b> the verb goes to the <b>end</b>: …, dass ich deinen Geburtstag vergessen <b>habe</b>.</p></div>`,
-    words:'Ten words for apologies and arguments.',
+    words:'Eleven words for apologies and arguments.',
     sounds:'A sincere apology: slow, falling melody; z and tz in Entschuldigung, verzeihen.',
     track:'Sentence structure', g:78, gt:'dass after feelings', gs:'Es tut mir leid, dass …',
     grammar:`        <p>Feelings often introduce a <b>dass-clause</b>. The conjugated verb goes to the <b>end</b>.</p>
@@ -11679,7 +11699,9 @@ ${cards([['Perfekt', `${de('…, dass ich es vergessen habe.')}`], ['Modal', `${
     vo('sich streiten', 'to argue (Perfekt: haben sich gestritten)', 'zikh SHTRY-ten', 'Die Kinder streiten sich oft.', 'The children often argue.'),
     vo('sich vertragen', 'to get on, to make up', 'zikh fair-TRAH-gen', 'Wir vertragen uns wieder.', 'We’re friends again.'),
     vo('das Missverständnis', 'misunderstanding', 'das MIS-fair-shtent-nis', 'Das war ein Missverständnis.', 'That was a misunderstanding.'),
-    vo('absichtlich', 'on purpose', 'AP-zikht-likh', 'Das war nicht absichtlich.', 'That wasn’t on purpose.')],
+    vo('absichtlich', 'on purpose', 'AP-zikht-likh', 'Das war nicht absichtlich.', 'That wasn’t on purpose.'),
+    vo('versprechen', 'to promise', 'fair-SHPRE-khen', 'Ich verspreche dir, dass ich pünktlich bin.', 'I promise you that I’ll be on time.')
+  ],
   REVIEW:[rv('Ich habe Angst davor.', 'I’m afraid of it.', 'ikh HAH-be angst dah-FOR'), rv('sich erinnern an', 'to remember', 'zikh air-IN-nern an'), rv('sich freuen über', 'to be happy about', 'zikh FROY-en EW-ber')],
   SOUNDS:[so('sincere apology', 'slow, the voice falls at the end', 'Es tut mir so leid.', 'es toot meer zoh LITE ↘', 1), so('z', 'like “ts”', 'verzeihen', 'fair-TSY-en'), so('sch', 'like “sh”', 'die Entschuldigung', 'dee ent-SHOOL-di-goong'), so('ss', 'sharp s', 'das Missverständnis', 'das MIS-fair-shtent-nis'), so('ei', 'like “eye”', 'der Streit', 'dair shtrite')],
   P2Q:{prompt:'Why do you call Ben?', options:[{t:'You forgot his birthday.', ok:1}, {t:'You had an argument.'}, {t:'You want to invite him to a party.'}], why:'„… es tut mir so leid, dass ich deinen Geburtstag vergessen habe.“'},
@@ -13078,7 +13100,7 @@ const L90 = regLesson({
         <p>Listen first, then read. Herr Wolf speaks with the second voice, you with the first.</p>
         <div data-h="dialog"></div>
         <div class="callout"><span class="lbl">Notice</span><p style="margin:0">On the phone, say who you are and why you call: Hier ist Alex Sommer von Nordsoft. <b>Ich rufe an, weil</b> wir das Update verschieben <b>müssen</b>.</p></div>`,
-    words:'Ten words for the phone at work.',
+    words:'Eleven words for the phone at work.',
     sounds:'Spelling and numbers on the phone: say them slowly, in groups: null fünf eins eins …',
     track:'Sentence structure', g:90, gt:'Phone calls and e-mails at work', gs:'Ich rufe an, weil …',
     grammar:`        <p>On the phone and in an e-mail to your manager:</p>
@@ -13106,7 +13128,9 @@ ${cards([['End', `${de('Auf Wiederhören!')} (phone) · ${de('Viele Grüße')} (
     vo('notieren', 'to note down', 'no-TEE-ren', 'Ich notiere Ihre Nummer.', 'I’ll note down your number.'),
     vo('der Rückruf', 'call back (Pl. die Rückrufe)', 'dair REWK-roof', 'Ich warte auf Ihren Rückruf.', 'I’m waiting for your call back.'),
     vo('die Mailbox', 'voicemail', 'dee MAIL-boks', 'Ich spreche auf die Mailbox.', 'I’m leaving a voicemail.'),
-    vo('das Telefonat', 'phone call (Pl. die Telefonate)', 'das te-le-fo-NAHT', 'Danke für das Telefonat.', 'Thanks for the call.')],
+    vo('das Telefonat', 'phone call (Pl. die Telefonate)', 'das te-le-fo-NAHT', 'Danke für das Telefonat.', 'Thanks for the call.'),
+    vo('mitteilen', 'to inform, to let someone know', 'MIT-ty-len', 'Ich möchte Ihnen mitteilen, dass ich morgen frei habe.', 'I’d like to let you know that I have the day off tomorrow.')
+  ],
   REVIEW:[rv('Ich brauche Hilfe bei …', 'I need help with …', 'ikh BROW-khe HIL-fe by'), rv('erledigt', 'done', 'air-LAY-dikht'), rv('dringend', 'urgent', 'DRING-ent')],
   SOUNDS:[so('numbers in pairs', 'slow, with pauses', '05 11 · 12 34 56', 'null fewnf · elf · tsvurlf · fear-oont-dry-sish …', 1), so('ü', 'round lips', 'zurückrufen', 'tsoo-REWK-roo-fen'), so('tzt', 'say t-z-t', 'besetzt', 'be-ZETST'), so('ö in Wiederhören', 'round lips', 'Auf Wiederhören', 'owf VEE-der-hur-ren'), so('ei', 'like “eye”', 'erreichen', 'air-RY-khen')],
   P2Q:{prompt:'Why are you calling?', options:[{t:'The update has to be postponed.', ok:1}, {t:'The invoice is wrong.'}, {t:'You want a meeting next week.'}], why:'„Ich rufe an, weil wir das Update verschieben müssen.“'},
@@ -13959,7 +13983,7 @@ const L96 = regLesson({
         <p>Listen first, then read. Frau Petersen speaks with the second voice, you with the first.</p>
         <div data-h="dialog"></div>
         <div class="callout"><span class="lbl">Notice</span><p style="margin:0">Frau Petersen says <b>Die</b> kostet acht Euro, and you say <b>Den</b> nehme ich. <b>der, die, das</b> can stand alone instead of the noun. They are stressed and often come first.</p></div>`,
-    words:'Ten words for neighbours and the flea market.',
+    words:'Eleven words for neighbours and the flea market.',
     sounds:'Sentence rhythm: the important word gets the stress (DEN nehme ich).',
     track:'Pronouns', g:96, gt:'Demonstrative pronouns', gs:'Den nehme ich.',
     grammar:`        <p>When everyone knows which thing you mean, you can drop the noun and use <b>der, die, das</b> alone. They look like the article and are <b>stressed</b>. In speech they often come <b>first</b>, so the verb comes straight after them.</p>
@@ -13987,7 +14011,9 @@ ${cards([['Only change', `masculine accusative: ${de('der')} → ${de('den')}`],
     vo('das Regal', 'shelf (Pl. die Regale)', 'das re-GAHL', 'Das Regal ist zu groß.', 'The shelf is too big.'),
     vo('behalten', 'to keep (er behält)', 'be-HAL-ten', 'Die Lampe behalte ich.', 'I’ll keep the lamp.'),
     vo('handeln', 'to haggle', 'HAN-deln', 'Auf dem Flohmarkt kann man handeln.', 'You can haggle at the flea market.'),
-    vo('tauschen', 'to swap', 'TOW-shen', 'Wollen wir Bücher tauschen?', 'Shall we swap books?')],
+    vo('tauschen', 'to swap', 'TOW-shen', 'Wollen wir Bücher tauschen?', 'Shall we swap books?'),
+    vo('ausleihen', 'to borrow, to lend', 'OWS-ly-en', 'Kann ich mir deine Leiter ausleihen?', 'Can I borrow your ladder?')
+  ],
   REVIEW:[rv('Die Feier dauerte bis Mitternacht.', 'The party lasted until midnight.', 'dee FY-er DOW-er-te'), rv('Als ich klein war, …', 'When I was little, …', 'als ikh kline var'), rv('zum Glück', 'luckily', 'tsoom glük')],
   SOUNDS:[so('stressed pronoun', 'the pronoun gets the stress', 'DEN nehme ich. | DIE ist schön. ||', 'dayn NAY-me ikh …', 1), so('sentence rhythm', 'strong – weak – weak', 'Den nehme ich.', 'DAYN nay-me ikh'), so('o in Hof', 'long o', 'der Hof', 'dair hohf'), so('h after a vowel', 'silent, makes the vowel long', 'der Flohmarkt', 'dair FLOH-markt'), so('pp', 'short e before pp', 'der Teppich', 'dair TEP-pikh')],
   P2Q:{prompt:'What do you buy from Frau Petersen?', options:[{t:'The carpet and the lamp', ok:1}, {t:'The shelf and the lamp'}, {t:'Only the carpet'}], why:'„Den nehme ich! … Aber die Lampe nehme ich auch.“'},
@@ -14051,7 +14077,7 @@ const L97 = regLesson({
         <p>Listen first, then read. Jana speaks with the second voice, you with the first.</p>
         <div data-h="dialog"></div>
         <div class="callout"><span class="lbl">Notice</span><p style="margin:0"><b>kostenlos</b> (Kosten + los), <b>Freundlichkeit</b> (freundlich + keit), <b>erreichbar</b> (erreichen + bar), <b>Stadtteilzentrum</b> (Stadtteil + Zentrum). If you know the parts, you can understand new words.</p></div>`,
-    words:'Ten words for volunteering, many of them built from parts.',
+    words:'Eleven words for volunteering, many of them built from parts.',
     sounds:'Long words: the first part of a compound gets the main stress (STADTteilzentrum).',
     track:'Verbs and tenses', g:97, gt:'Word building: -heit, -keit, -bar, -los', gs:'kostenlos · die Freundlichkeit',
     grammar:`        <p>German builds new words from parts. If you know the endings, you can understand (and guess) many new words.</p>
@@ -14079,7 +14105,9 @@ ${cards([['Compounds', `${de('der Stadtteil')} + ${de('das Zentrum')} = ${de('da
     vo('die Geduld', 'patience', 'dee ge-DOOLT', 'Mit Kindern braucht man Geduld.', 'You need patience with children.'),
     vo('erreichbar', 'reachable', 'air-RYKH-bar', 'Das Zentrum ist mit dem Bus gut erreichbar.', 'The centre is easy to reach by bus.'),
     vo('typisch', 'typical', 'TÜ-pish', 'Das ist typisch deutsch.', 'That’s typically German.'),
-    vo('das Päckchen', 'small packet, parcel (Pl. die Päckchen)', 'das PEK-khen', 'Ich bringe ein Päckchen Kaffee mit.', 'I’ll bring a small packet of coffee.')],
+    vo('das Päckchen', 'small packet, parcel (Pl. die Päckchen)', 'das PEK-khen', 'Ich bringe ein Päckchen Kaffee mit.', 'I’ll bring a small packet of coffee.'),
+    vo('die Rente', 'the pension; in Rente sein = to be retired', 'dee REN-te', 'Meine Nachbarin ist seit einem Jahr in Rente.', 'My neighbour has been retired for a year.')
+  ],
   REVIEW:[rv('Den nehme ich.', 'I’ll take it. (masculine)', 'dayn NAY-me ikh'), rv('gebraucht', 'used, second-hand', 'ge-BROWKHT'), rv('die Bestellung', 'the order', 'dee be-SHTEL-loong')],
   SOUNDS:[so('compound stress', 'the first part gets the main stress', 'das STADTteilzentrum | der FLOHmarkt ||', 'das SHTAT-tile-tsen-troom', 1), so('-keit', 'like “kite”', 'die Möglichkeit', 'dee MÖG-likh-kite'), so('-chen', 'soft ch, like a whisper', 'das Päckchen', 'das PEK-khen'), so('-los', 'long o', 'kostenlos', 'KOS-ten-lohs'), so('y in typisch', 'like ü', 'typisch', 'TÜ-pish')],
   P2Q:{prompt:'What does Jana say is important in the work?', options:[{t:'Friendliness and patience', ok:1}, {t:'Experience and German'}, {t:'Punctuality and a car'}], why:'„Freundlichkeit und Geduld. Erfahrung brauchst du nicht.“'},
@@ -14236,7 +14264,7 @@ const L99 = regLesson({
         <p>Listen first, then read. Frau Petersen speaks with the second voice, you with the first.</p>
         <div data-h="dialog"></div>
         <div class="callout"><span class="lbl">Notice</span><p style="margin:0"><b>Ich finde, dass</b> ein Garten schön <b>wäre</b>: verb at the end. <b>Meiner Meinung nach brauchen</b> wir …: the verb comes straight after. To disagree politely: <b>Das sehe ich anders.</b></p></div>`,
-    words:'Ten words for opinions and life in a building.',
+    words:'Eleven words for opinions and life in a building.',
     sounds:'Polite rhythm: a short pause before aber and after Meiner Meinung nach.',
     track:'Sentence structure', g:99, gt:'Giving your opinion', gs:'Ich finde, dass … · Meiner Meinung nach …',
     grammar:`        <p>Three ways to give your opinion. Watch the verb.</p>
@@ -14265,7 +14293,9 @@ ${cards([['Polite', `${de('Das sehe ich anders.')} (not: ${de('Das ist falsch.')
     vo('die Hausversammlung', 'residents’ meeting (Pl. die Hausversammlungen)', 'dee HOWS-fer-zam-loong', 'Die Hausversammlung ist am Montag.', 'The residents’ meeting is on Monday.'),
     vo('die Ruhezeit', 'quiet hours (Pl. die Ruhezeiten)', 'dee ROO-e-tsite', 'Die Ruhezeit beginnt um 22 Uhr.', 'Quiet hours start at 10 pm.'),
     vo('der Fahrradständer', 'bike stand (Pl. die Fahrradständer)', 'dair FAR-raht-shten-der', 'Der Fahrradständer steht im Hof.', 'The bike stand is in the courtyard.'),
-    vo('stören', 'to bother, to disturb', 'SHTÖ-ren', 'Die laute Musik stört mich.', 'The loud music bothers me.')],
+    vo('stören', 'to bother, to disturb', 'SHTÖ-ren', 'Die laute Musik stört mich.', 'The loud music bothers me.'),
+    vo('der Hausmeister / die Hausmeisterin', 'the caretaker', 'dair HOWS-my-ster', 'Der Hausmeister repariert die Tür.', 'The caretaker is repairing the door.')
+  ],
   REVIEW:[rv('sondern', 'but (rather)', 'ZON-dern'), rv('Nicht heute, sondern morgen.', 'Not today, but tomorrow.', 'nikht HOY-te, ZON-dern MOR-gen'), rv('deshalb', 'that’s why, so', 'DES-halp')],
   SOUNDS:[so('polite pause', 'pause after nach and before aber', 'Meiner Meinung nach | brauchen wir einen Garten, | aber … ||', 'MINE-er MINE-oong nakh …', 1), so('ei', 'like “eye”', 'die Meinung', 'dee MINE-oong'), so('ö', 'lips round, say “e”', 'stören', 'SHTÖ-ren'), so('ä in Ständer', 'like e in “bed”', 'der Fahrradständer', 'dair FAR-raht-shten-der'), so('ch after e', 'soft, like a whisper', 'recht', 'rekht')],
   P2Q:{prompt:'What do the neighbours decide in the end?', options:[{t:'Both: a garden and a bike stand', ok:1}, {t:'Only a garden'}, {t:'Only more space for bikes'}], why:'„… hinten einen Garten, vorne einen Fahrradständer.“'},
