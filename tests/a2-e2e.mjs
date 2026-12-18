@@ -139,7 +139,7 @@ async function signIn(pg, email, password) {
 
   // ---------- A1 still loads only its own progress ----------
   await p.goto(BASE + '/a1'); await ready(p);
-  ok(await p.evaluate(() => window.__dk.LESSONS.length) === 126, 'A1 course still full (126)');
+  ok(await p.evaluate(() => window.__dk.LESSONS.length) === 127, 'A1 course still full (127)');
   ok(await p.evaluate(() => !Object.keys(window.__dk.getState().lessons).some((k) => k.startsWith('A2-'))), 'A1 state holds no A2 documents');
   ok(await p.evaluate(() => window.__dk.S('A1-W1-L1').checks.p2 === 1), 'A1 progress loads as before');
   await p.waitForTimeout(5000);
