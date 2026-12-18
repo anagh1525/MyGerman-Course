@@ -1,6 +1,6 @@
 {
  "voice": "de_DE-thorsten-medium@fd270eb3",
- "count": 8250,
+ "count": 8394,
  "phrases": [
   {
    "id": "1bd9e8afaebb36",
@@ -402,6 +402,7 @@
    "where": [
     "A1-W18-R3",
     "A1-W18-R5",
+    "A1-W19-E",
     "A1-W9-L42",
     "A1-W9-R",
     "bank"
@@ -2365,6 +2366,14 @@
    "public": false
   },
   {
+   "id": "04309ef3ec5238",
+   "key": "Am Abend habe ich ferngesehen.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "0f2578c5427612",
    "key": "Am Abend lerne ich Deutsch.",
    "where": [
@@ -2512,6 +2521,14 @@
    "public": false
   },
   {
+   "id": "1d57165b38e751",
+   "key": "Am Flughafen gehen wir durch den Zoll.",
+   "where": [
+    "A1-W17-L83"
+   ],
+   "public": false
+  },
+  {
    "id": "057072f48cb300",
    "key": "Am Freitag arbeite ich zu Hause.",
    "where": [
@@ -2556,6 +2573,15 @@
     "A1-W18-R3",
     "A1-W18-R5",
     "A1-W9-R",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "02e26e0b48809d",
+   "key": "Am Freitag nach 15 Uhr",
+   "where": [
+    "A1-W19-E",
     "bank"
    ],
    "public": false
@@ -2954,6 +2980,17 @@
    "public": false
   },
   {
+   "id": "02866f500bfdad",
+   "key": "Am Samstag habe ich meine Wohnung aufgeräumt und eingekauft. Am Sonntag habe ich meine Eltern besucht. Wir haben zusammen gegessen.",
+   "where": [
+    "A1-W17-L87",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5"
+   ],
+   "public": false
+  },
+  {
    "id": "1c383a6b05e7e5",
    "key": "Am Samstag ist die Bibliothek geschlossen.",
    "where": [
@@ -3097,11 +3134,21 @@
    "public": false
   },
   {
+   "id": "0f30b8fd22c8dc",
+   "key": "Am Sonntag bin ich zu Hause geblieben.",
+   "where": [
+    "A1-W17-L87",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5"
+   ],
+   "public": false
+  },
+  {
    "id": "004bb33c83cd9b",
    "key": "Am Sonntag gehe ich mit meiner Schwester schwimmen. Mein Bruder kommt nicht mit.",
    "where": [
-    "A1-W14-E",
-    "bank"
+    "A1-W14-E"
    ],
    "public": false
   },
@@ -3543,6 +3590,18 @@
    "public": false
   },
   {
+   "id": "1e061945ed812e",
+   "key": "angerufen",
+   "where": [
+    "A1-W17-L87",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "134823a620b54e",
    "key": "ankommen",
    "where": [
@@ -3603,6 +3662,7 @@
     "A1-W10-L49",
     "A1-W10-R",
     "A1-W14-L68",
+    "A1-W17-L87",
     "A1-W18-R3",
     "A1-W18-R5",
     "bank"
@@ -3660,15 +3720,6 @@
     "A1-W2-L6",
     "A1-W3-L13",
     "A1-W3-R",
-    "bank"
-   ],
-   "public": false
-  },
-  {
-   "id": "102cac84744b24",
-   "key": "Arbeitest du am Wochenende?",
-   "where": [
-    "A1-W19-E",
     "bank"
    ],
    "public": false
@@ -4078,6 +4129,58 @@
    "public": false
   },
   {
+   "id": "1794b19547e9fe",
+   "key": "aufgeräumt",
+   "where": [
+    "A1-W17-L87",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "1152461c9fd4fb",
+   "key": "aufgeräumt.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "0a460cdb76ed5e",
+   "key": "aufgestanden",
+   "where": [
+    "A1-W17-L87",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "1d6a952683d153",
+   "key": "aufgestanden (sein)",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "0b4996c074678b",
+   "key": "aufhören",
+   "where": [
+    "A1-W10-L46",
+    "A1-W10-R",
+    "A1-W18-R3",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "17d8a58f2cabf0",
    "key": "aufpassen",
    "where": [
@@ -4118,9 +4221,18 @@
     "A1-W10-L47",
     "A1-W10-L48",
     "A1-W10-R",
+    "A1-W17-L87",
     "A1-W18-R3",
     "A1-W18-R5",
     "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "05e9ca1ff2f847",
+   "key": "aufstehen · anrufen · einkaufen",
+   "where": [
+    "A1-W10-L46"
    ],
    "public": false
   },
@@ -4129,6 +4241,14 @@
    "key": "AUFstehen · EINkaufen",
    "where": [
     "A1-W10-L46"
+   ],
+   "public": false
+  },
+  {
+   "id": "14f06e4d259c74",
+   "key": "aufstehen, bleiben, fahren, gehen",
+   "where": [
+    "A1-W17-L87"
    ],
    "public": false
   },
@@ -4505,15 +4625,6 @@
    "public": false
   },
   {
-   "id": "10e03a341ff47e",
-   "key": "bar",
-   "where": [
-    "A1-W19-E",
-    "bank"
-   ],
-   "public": false
-  },
-  {
    "id": "0c6344f8c973a8",
    "key": "Bar oder mit Karte?",
    "where": [
@@ -4555,6 +4666,7 @@
    "id": "00b27e224f51ce",
    "key": "Becker",
    "where": [
+    "A1-W19-E",
     "bank"
    ],
    "public": false
@@ -4579,6 +4691,15 @@
     "bank"
    ],
    "public": true
+  },
+  {
+   "id": "0f165a594e73d1",
+   "key": "Beh – Eh – Tseh – Kah – Eh – Err",
+   "where": [
+    "A1-W19-E",
+    "bank"
+   ],
+   "public": false
   },
   {
    "id": "0128142818d84a",
@@ -4805,6 +4926,34 @@
    "public": false
   },
   {
+   "id": "1e8ef9e3864462",
+   "key": "besuchen",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "17a757e89221cb",
+   "key": "besucht",
+   "where": [
+    "A1-W17-L87",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "13e2f2f84664d5",
+   "key": "besucht · bezahlt.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "05682f51b5c4f8",
    "key": "Betreff: Bescheinigung",
    "where": [
@@ -4816,6 +4965,7 @@
    "id": "172908bb83625e",
    "key": "bezahlen",
    "where": [
+    "A1-W17-L87",
     "A1-W18-R1",
     "A1-W18-R5",
     "A1-W4-L17",
@@ -4831,6 +4981,18 @@
    "key": "bezahlen. Zimmer.",
    "where": [
     "A1-W4-L17"
+   ],
+   "public": false
+  },
+  {
+   "id": "056edf667b3921",
+   "key": "bezahlt",
+   "where": [
+    "A1-W17-L87",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
    ],
    "public": false
   },
@@ -4918,6 +5080,7 @@
    "key": "bin",
    "where": [
     "A1-W1-L5",
+    "A1-W17-L87",
     "A1-W17-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -5229,6 +5392,14 @@
    "public": false
   },
   {
+   "id": "0d539f37502a1b",
+   "key": "Bitte zahlen Sie an der Kasse.",
+   "where": [
+    "A1-W7-L32"
+   ],
+   "public": false
+  },
+  {
    "id": "1cdde95cf8b97a",
    "key": "Bitte ziehen!",
    "where": [
@@ -5255,6 +5426,15 @@
    "public": false
   },
   {
+   "id": "08201613f16bc9",
+   "key": "Blau",
+   "where": [
+    "A1-W19-E",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "06411a62166c84",
    "key": "blau · grau · braun.",
    "where": [
@@ -5270,6 +5450,7 @@
     "A1-W12-L58",
     "A1-W12-L59",
     "A1-W12-R",
+    "A1-W17-L87",
     "A1-W18-R3",
     "A1-W18-R5",
     "bank"
@@ -5281,15 +5462,6 @@
    "key": "bleiben. reisen.",
    "where": [
     "A1-W12-L57"
-   ],
-   "public": false
-  },
-  {
-   "id": "04b67889c9be11",
-   "key": "Blue",
-   "where": [
-    "A1-W19-E",
-    "bank"
    ],
    "public": false
   },
@@ -5422,6 +5594,15 @@
    "public": false
   },
   {
+   "id": "1199564532717f",
+   "key": "Brot",
+   "where": [
+    "A1-W19-E",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "15ac024301ab5c",
    "key": "Brötchen",
    "where": [
@@ -5502,6 +5683,7 @@
     "A1-W1-L3",
     "A1-W16-L80",
     "A1-W16-R",
+    "A1-W17-L82",
     "A1-W18-R4",
     "A1-W18-R5",
     "bank"
@@ -5520,8 +5702,7 @@
    "id": "14161e01f2c4b9",
    "key": "By bike",
    "where": [
-    "A1-W11-E",
-    "bank"
+    "A1-W11-E"
    ],
    "public": false
   },
@@ -5551,8 +5732,7 @@
    "id": "0a8c0e180c22ad",
    "key": "Calls their mother",
    "where": [
-    "A1-W10-E",
-    "bank"
+    "A1-W10-E"
    ],
    "public": false
   },
@@ -5796,6 +5976,14 @@
    "key": "D",
    "where": [
     "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "02abfe743f81ee",
+   "key": "Da habe ich meine Freundin Sara besucht. Wir haben zusammen gekocht.",
+   "where": [
+    "A1-W17-L87"
    ],
    "public": false
   },
@@ -6712,6 +6900,18 @@
    "public": false
   },
   {
+   "id": "0ed86987f38e79",
+   "key": "das Baby",
+   "where": [
+    "A1-W18-R2",
+    "A1-W18-R5",
+    "A1-W5-L21",
+    "A1-W5-R",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "17e1d1aa32a323",
    "key": "das Bad",
    "where": [
@@ -7018,7 +7218,6 @@
    "where": [
     "A1-W17-L83",
     "A1-W17-L84",
-    "A1-W17-L85",
     "A1-W17-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -7055,6 +7254,7 @@
    "key": "das Einzelzimmer",
    "where": [
     "A1-W17-L83",
+    "A1-W17-L84",
     "A1-W17-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -7192,6 +7392,18 @@
    "public": false
   },
   {
+   "id": "0dbfc00b13d3a2",
+   "key": "das Flugzeug",
+   "where": [
+    "A1-W17-L83",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "0f8db19ccec014",
    "key": "das Formular",
    "where": [
@@ -7260,6 +7472,7 @@
    "key": "das Frühstück",
    "where": [
     "A1-W17-L83",
+    "A1-W17-L84",
     "A1-W17-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -7344,6 +7557,26 @@
    "key": "das Gepäck.",
    "where": [
     "A1-W17-L83"
+   ],
+   "public": false
+  },
+  {
+   "id": "0d96c6b5749816",
+   "key": "das Geschäft",
+   "where": [
+    "A1-W11-L51",
+    "A1-W11-R",
+    "A1-W18-R3",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "1dbe57230947dc",
+   "key": "Das Geschäft ist am Sonntag zu.",
+   "where": [
+    "A1-W11-L51"
    ],
    "public": false
   },
@@ -8214,6 +8447,14 @@
    "public": false
   },
   {
+   "id": "1cfaac7fbae1f6",
+   "key": "Das ist mein Mann. Er heißt Tom.",
+   "where": [
+    "A1-W5-L21"
+   ],
+   "public": false
+  },
+  {
    "id": "1ef2a637c83f8f",
    "key": "Das ist mein Schlüssel.",
    "where": [
@@ -8768,6 +9009,7 @@
    "key": "das Krankenhaus",
    "where": [
     "A1-W11-L51",
+    "A1-W11-L52",
     "A1-W11-R",
     "A1-W18-R3",
     "A1-W18-R5",
@@ -9232,6 +9474,7 @@
     "A1-W18-R2",
     "A1-W18-R5",
     "A1-W7-L32",
+    "A1-W7-L33",
     "A1-W7-R",
     "bank"
    ],
@@ -9491,6 +9734,14 @@
    "public": false
   },
   {
+   "id": "12d346abccba70",
+   "key": "das Schlafzimmer · die Mietwohnung",
+   "where": [
+    "A1-W13-L61"
+   ],
+   "public": false
+  },
+  {
    "id": "06a0743809dc46",
    "key": "Das Schlafzimmer ist hell.",
    "where": [
@@ -9665,6 +9916,18 @@
    "key": "das Studium.",
    "where": [
     "A1-W9-L44"
+   ],
+   "public": false
+  },
+  {
+   "id": "1ce985cf3ee341",
+   "key": "das Taxi",
+   "where": [
+    "A1-W11-L54",
+    "A1-W11-R",
+    "A1-W18-R3",
+    "A1-W18-R5",
+    "bank"
    ],
    "public": false
   },
@@ -10528,11 +10791,47 @@
    "public": false
   },
   {
+   "id": "0491d86081ddc5",
+   "key": "der Abflug · die Ankunft",
+   "where": [
+    "A1-W17-L83"
+   ],
+   "public": false
+  },
+  {
+   "id": "1d275a94516a5e",
+   "key": "Der Abflug ist um neun Uhr.",
+   "where": [
+    "A1-W17-L83"
+   ],
+   "public": false
+  },
+  {
+   "id": "1859c3879a8cca",
+   "key": "der Abflug, die Ankunft",
+   "where": [
+    "A1-W17-L83"
+   ],
+   "public": false
+  },
+  {
    "id": "097ad70389ab98",
    "key": "der Anhang",
    "where": [
     "A1-W16-L78",
     "A1-W16-L79",
+    "A1-W16-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "0b2da1adbcfb7e",
+   "key": "der Anrufbeantworter",
+   "where": [
+    "A1-W16-L80",
     "A1-W16-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -10671,6 +10970,22 @@
     "A1-W18-R3",
     "A1-W18-R5",
     "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "093d6c4ca63a7e",
+   "key": "der Ausländer · die Ausländerin",
+   "where": [
+    "A1-W16-L77"
+   ],
+   "public": false
+  },
+  {
+   "id": "0ff1e82ddb1cdc",
+   "key": "der Ausländer, die Ausländerin",
+   "where": [
+    "A1-W16-L77"
    ],
    "public": false
   },
@@ -10964,7 +11279,6 @@
     "A1-W18-R2",
     "A1-W18-R5",
     "A1-W5-L21",
-    "A1-W5-L23",
     "A1-W5-R",
     "bank"
    ],
@@ -10985,7 +11299,6 @@
    "key": "der Bus",
    "where": [
     "A1-W11-L54",
-    "A1-W11-L55",
     "A1-W11-R",
     "A1-W18-R3",
     "A1-W18-R5",
@@ -11306,6 +11619,18 @@
    "key": "der Fisch. das Fleisch.",
    "where": [
     "A1-W7-L35"
+   ],
+   "public": false
+  },
+  {
+   "id": "11dfb777e7b2cf",
+   "key": "der Flughafen",
+   "where": [
+    "A1-W11-L54",
+    "A1-W11-R",
+    "A1-W18-R3",
+    "A1-W18-R5",
+    "bank"
    ],
    "public": false
   },
@@ -11843,6 +12168,26 @@
    "public": false
   },
   {
+   "id": "06317c388e0495",
+   "key": "der Krankenwagen",
+   "where": [
+    "A1-W15-L71",
+    "A1-W15-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "1d00ef16431241",
+   "key": "Der Krankenwagen kommt sofort.",
+   "where": [
+    "A1-W15-L71"
+   ],
+   "public": false
+  },
+  {
    "id": "0a5c3ce728a9ac",
    "key": "der Kuchen",
    "where": [
@@ -12222,6 +12567,22 @@
    "public": false
   },
   {
+   "id": "0561584d3e568c",
+   "key": "der Mann · die Frau",
+   "where": [
+    "A1-W5-L21"
+   ],
+   "public": false
+  },
+  {
+   "id": "1fcd4b8e1eac08",
+   "key": "der Mann, die Frau",
+   "where": [
+    "A1-W5-L21"
+   ],
+   "public": false
+  },
+  {
    "id": "00a2f3ac94a32a",
    "key": "der Mietvertrag",
    "where": [
@@ -12309,6 +12670,26 @@
    "public": false
   },
   {
+   "id": "0acd33ba01b71f",
+   "key": "der Notruf",
+   "where": [
+    "A1-W15-L71",
+    "A1-W15-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "1bbd03612e674e",
+   "key": "Der Notruf ist 112. Die Polizei ist 110.",
+   "where": [
+    "A1-W15-L71"
+   ],
+   "public": false
+  },
+  {
    "id": "0406f0db7889b7",
    "key": "der Orangensaft",
    "where": [
@@ -12333,7 +12714,7 @@
    "key": "der Park",
    "where": [
     "A1-W11-L51",
-    "A1-W11-L52",
+    "A1-W11-L53",
     "A1-W11-L55",
     "A1-W11-R",
     "A1-W18-R3",
@@ -12449,7 +12830,7 @@
     "A1-W18-R2",
     "A1-W18-R5",
     "A1-W7-L32",
-    "A1-W7-L33",
+    "A1-W7-L34",
     "A1-W7-R",
     "bank"
    ],
@@ -12480,7 +12861,6 @@
    "key": "der Rücken",
    "where": [
     "A1-W15-L71",
-    "A1-W15-L72",
     "A1-W15-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -12572,6 +12952,7 @@
    "key": "der Schalter",
    "where": [
     "A1-W11-L54",
+    "A1-W11-L55",
     "A1-W11-R",
     "A1-W16-L77",
     "A1-W16-R",
@@ -12786,6 +13167,22 @@
    "key": "der Softwareentwickler, die Softwareentwicklerin",
    "where": [
     "A1-W3-L12"
+   ],
+   "public": false
+  },
+  {
+   "id": "0485f81c12d1cb",
+   "key": "der Sohn · die Tochter",
+   "where": [
+    "A1-W5-L21"
+   ],
+   "public": false
+  },
+  {
+   "id": "1093a16b5ad785",
+   "key": "der Sohn, die Tochter",
+   "where": [
+    "A1-W5-L21"
    ],
    "public": false
   },
@@ -13365,6 +13762,18 @@
    "public": false
   },
   {
+   "id": "1234c57896e887",
+   "key": "der Zoll",
+   "where": [
+    "A1-W17-L83",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "04d61dd9f6720b",
    "key": "der Zucker",
    "where": [
@@ -13565,6 +13974,14 @@
    "public": false
   },
   {
+   "id": "17b98693e80127",
+   "key": "Deutsch ist für mich sehr wichtig.",
+   "where": [
+    "A1-W4-L20"
+   ],
+   "public": false
+  },
+  {
    "id": "0501eeb7273149",
    "key": "Deutsch ist schwer, aber nicht zu schwer.",
    "where": [
@@ -13593,15 +14010,6 @@
    "key": "Deutscher · Deutsche",
    "where": [
     "A1-W3-L11"
-   ],
-   "public": false
-  },
-  {
-   "id": "0fd8c5b6190947",
-   "key": "Deutschkurs A1: Montag und Mittwoch, 18–20 Uhr, Volkshochschule Hannover.",
-   "where": [
-    "A1-W19-E",
-    "bank"
    ],
    "public": false
   },
@@ -13649,8 +14057,7 @@
     "A1-W14-L69",
     "A1-W14-R",
     "A1-W18-R4",
-    "A1-W18-R5",
-    "bank"
+    "A1-W18-R5"
    ],
    "public": false
   },
@@ -13931,8 +14338,7 @@
    "id": "1d72798b49ec10",
    "key": "Die Ärztin sagt, ich soll diese Woche nicht arbeiten und viel schlafen.",
    "where": [
-    "A1-W15-E",
-    "bank"
+    "A1-W15-E"
    ],
    "public": false
   },
@@ -13965,6 +14371,14 @@
    "public": false
   },
   {
+   "id": "0487ab4b83fdfb",
+   "key": "Die Ärztin sagt: „Trinken Sie viel!“ → Ich soll viel trinken.",
+   "where": [
+    "A1-W15-L73"
+   ],
+   "public": false
+  },
+  {
    "id": "0090de800039f0",
    "key": "die Ärztin.",
    "where": [
@@ -13991,6 +14405,7 @@
    "key": "die Augen",
    "where": [
     "A1-W15-L71",
+    "A1-W15-L72",
     "A1-W15-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -14042,7 +14457,7 @@
     "A1-W18-R2",
     "A1-W18-R5",
     "A1-W7-L32",
-    "A1-W7-L34",
+    "A1-W7-L33",
     "A1-W7-R",
     "bank"
    ],
@@ -14212,6 +14627,15 @@
    "public": false
   },
   {
+   "id": "1b2a5b4f7139b1",
+   "key": "Die Bestätigung vom Vermieter",
+   "where": [
+    "A1-W19-E",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "0bb4bac9bb150f",
    "key": "die Bestätigung.",
    "where": [
@@ -14274,6 +14698,18 @@
    "key": "die Brezel.",
    "where": [
     "A1-W8-L37"
+   ],
+   "public": false
+  },
+  {
+   "id": "1f36494b3c3192",
+   "key": "die Briefmarke",
+   "where": [
+    "A1-W16-L76",
+    "A1-W16-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
    ],
    "public": false
   },
@@ -14630,6 +15066,7 @@
     "A1-W18-R5",
     "A1-W3-L12",
     "A1-W3-L13",
+    "A1-W3-L14",
     "A1-W3-R",
     "bank"
    ],
@@ -14833,12 +15270,19 @@
    "public": false
   },
   {
+   "id": "0263105d1b02b3",
+   "key": "die Großmutter · der Großvater",
+   "where": [
+    "A1-W5-L21"
+   ],
+   "public": false
+  },
+  {
    "id": "05477d8a4519b2",
    "key": "die Haltestelle",
    "where": [
     "A1-W11-L51",
     "A1-W11-L52",
-    "A1-W11-L53",
     "A1-W11-R",
     "A1-W18-R3",
     "A1-W18-R5",
@@ -14923,8 +15367,7 @@
    "where": [
     "A1-W13-L62",
     "A1-W5-E",
-    "A1-W5-L23",
-    "bank"
+    "A1-W5-L23"
    ],
    "public": false
   },
@@ -15256,6 +15699,18 @@
     "A1-W6-L26",
     "A1-W6-L28",
     "A1-W6-R",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "01e8a123ae727f",
+   "key": "die Kasse",
+   "where": [
+    "A1-W18-R2",
+    "A1-W18-R5",
+    "A1-W7-L32",
+    "A1-W7-R",
     "bank"
    ],
    "public": false
@@ -15626,6 +16081,18 @@
    "public": false
   },
   {
+   "id": "1b5823722ef04a",
+   "key": "die Lebensmittel",
+   "where": [
+    "A1-W18-R2",
+    "A1-W18-R5",
+    "A1-W7-L32",
+    "A1-W7-R",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "0dbda71f46a09f",
    "key": "die Lehrer",
    "where": [
@@ -15715,8 +16182,8 @@
    "key": "die Linie",
    "where": [
     "A1-W11-L54",
-    "A1-W11-L55",
     "A1-W11-R",
+    "A1-W12-L56",
     "A1-W18-R1",
     "A1-W18-R3",
     "A1-W18-R5",
@@ -16256,6 +16723,18 @@
    "public": false
   },
   {
+   "id": "0a6332995cc4b2",
+   "key": "die Polizei",
+   "where": [
+    "A1-W11-L51",
+    "A1-W11-R",
+    "A1-W18-R3",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "1e757eb30096da",
    "key": "die Post",
    "where": [
@@ -16297,6 +16776,7 @@
    "key": "die Postkarte",
    "where": [
     "A1-W17-L86",
+    "A1-W17-L87",
     "A1-W17-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -16512,7 +16992,6 @@
    "key": "die Rezeption",
    "where": [
     "A1-W17-L83",
-    "A1-W17-L84",
     "A1-W17-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -16542,7 +17021,6 @@
    "where": [
     "A1-W15-L71",
     "A1-W15-L72",
-    "A1-W15-L73",
     "A1-W15-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -16683,6 +17161,7 @@
     "A1-W18-R2",
     "A1-W18-R5",
     "A1-W5-L21",
+    "A1-W5-L23",
     "A1-W5-R",
     "bank"
    ],
@@ -16869,7 +17348,6 @@
     "A1-W4-L20",
     "A1-W4-R",
     "A1-W5-L21",
-    "A1-W5-L22",
     "bank"
    ],
    "public": false
@@ -16993,7 +17471,6 @@
    "where": [
     "A1-W11-L54",
     "A1-W11-R",
-    "A1-W12-L56",
     "A1-W18-R3",
     "A1-W18-R5",
     "bank"
@@ -17424,6 +17901,14 @@
    "public": false
   },
   {
+   "id": "1bb8ba0ca5a1a2",
+   "key": "die Universität · der Student",
+   "where": [
+    "A1-W2-L9"
+   ],
+   "public": false
+  },
+  {
    "id": "1c947d696beca2",
    "key": "die Unterschrift",
    "where": [
@@ -17739,6 +18224,7 @@
     "A1-W18-R5",
     "A1-W4-L20",
     "A1-W4-R",
+    "A1-W5-L22",
     "A1-W5-L23",
     "A1-W5-L24",
     "A1-W5-L25",
@@ -17859,8 +18345,7 @@
    "id": "1a5db894cd0b5c",
    "key": "Die Wohnung hat drei Zimmer und zwei Bäder.",
    "where": [
-    "A1-W6-E",
-    "bank"
+    "A1-W6-E"
    ],
    "public": false
   },
@@ -18529,6 +19014,7 @@
    "where": [
     "A1-W14-L68",
     "A1-W17-L86",
+    "A1-W17-L87",
     "A1-W17-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -18621,8 +19107,7 @@
    "id": "18b66d88530621",
    "key": "Doctor",
    "where": [
-    "A1-W3-E",
-    "bank"
+    "A1-W3-E"
    ],
    "public": false
   },
@@ -18642,6 +19127,15 @@
    "key": "Donnerstag",
    "where": [
     "A1-W4-L18"
+   ],
+   "public": false
+  },
+  {
+   "id": "015311ceb3c9ef",
+   "key": "Donnerstag, 9:30 Uhr",
+   "where": [
+    "A1-W19-E",
+    "bank"
    ],
    "public": false
   },
@@ -20196,6 +20690,14 @@
    "public": false
   },
   {
+   "id": "10e86a838bfae5",
+   "key": "dreizehn · dreißig",
+   "where": [
+    "A1-W4-L16"
+   ],
+   "public": false
+  },
+  {
    "id": "107e3fdf727359",
    "key": "dreizehn Euro",
    "where": [
@@ -21095,6 +21597,14 @@
    "public": false
   },
   {
+   "id": "08d7864a34d40e",
+   "key": "ein + ge + kauft = eingekauft",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "1b81f392edea27",
    "key": "ein bisschen · gut · fließend",
    "where": [
@@ -21887,6 +22397,34 @@
    "public": false
   },
   {
+   "id": "07ab2065d44b63",
+   "key": "eingekauft",
+   "where": [
+    "A1-W17-L87",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "00afccdbc65913",
+   "key": "eingekauft · angerufen · aufgeräumt · ferngesehen",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "0a99ebbd05ade3",
+   "key": "eingekauft · angerufen.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "119d0a136b480b",
    "key": "einhundert",
    "where": [
@@ -21901,6 +22439,7 @@
     "A1-W10-L46",
     "A1-W10-L47",
     "A1-W10-R",
+    "A1-W17-L87",
     "A1-W18-R3",
     "A1-W18-R5",
     "bank"
@@ -22692,6 +23231,15 @@
    "key": "Englisch",
    "where": [
     "A1-W2-L9"
+   ],
+   "public": false
+  },
+  {
+   "id": "10b1482598627b",
+   "key": "Englisch, Spanisch",
+   "where": [
+    "A1-W19-E",
+    "bank"
    ],
    "public": false
   },
@@ -24593,8 +25141,7 @@
    "id": "1ee0fc00981e9c",
    "key": "Es ist zwanzig vor zehn.",
    "where": [
-    "A1-W9-E",
-    "bank"
+    "A1-W9-E"
    ],
    "public": false
   },
@@ -24652,7 +25199,6 @@
     "A1-W18-R5",
     "A1-W4-L20",
     "A1-W4-R",
-    "A1-W5-L21",
     "bank"
    ],
    "public": false
@@ -25239,6 +25785,18 @@
    "public": false
   },
   {
+   "id": "0f04da4ea49421",
+   "key": "ferngesehen",
+   "where": [
+    "A1-W17-L87",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "0ca73a1e96338d",
    "key": "fernsehen",
    "where": [
@@ -25452,6 +26010,15 @@
    "public": false
   },
   {
+   "id": "06ffd2068b2f4c",
+   "key": "Frau Keller zurückrufen",
+   "where": [
+    "A1-W19-E",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "09771e0821e9ec",
    "key": "Frau Klein ist Ärztin.",
    "where": [
@@ -25523,6 +26090,15 @@
   {
    "id": "0873e5d5ab00be",
    "key": "Frau: Welche Farbe hat Ihr Koffer? Mann: Er ist blau und ziemlich groß.",
+   "where": [
+    "A1-W19-E",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "0936250a4bf188",
+   "key": "Frau: Wie ist Ihre Telefonnummer? Mann: Null fünf eins eins, vier vier drei, sechs null zwo.",
    "where": [
     "A1-W19-E",
     "bank"
@@ -25694,8 +26270,7 @@
    "id": "1c59dd099a15a1",
    "key": "From three o’clock",
    "where": [
-    "A1-W16-E",
-    "bank"
+    "A1-W16-E"
    ],
    "public": false
   },
@@ -27479,6 +28054,35 @@
    "public": false
   },
   {
+   "id": "0696f570125f10",
+   "key": "Gartenstraße 12",
+   "where": [
+    "A1-W19-E",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "19ff3281e4ecd3",
+   "key": "geblieben",
+   "where": [
+    "A1-W17-L87",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "14dd65f42cc1b0",
+   "key": "geblieben (sein)",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "0aee621f91c643",
    "key": "geboren",
    "where": [
@@ -27511,11 +28115,20 @@
    "public": false
   },
   {
+   "id": "08265b3fcd4c7c",
+   "key": "geeinkauft",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "1f24012bd6c1b4",
    "key": "gefahren",
    "where": [
     "A1-W17-L85",
     "A1-W17-L86",
+    "A1-W17-L87",
     "A1-W17-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -27624,6 +28237,7 @@
    "key": "gegessen",
    "where": [
     "A1-W17-L85",
+    "A1-W17-L87",
     "A1-W17-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -27980,6 +28594,7 @@
     "A1-W17-E",
     "A1-W17-L85",
     "A1-W17-L86",
+    "A1-W17-L87",
     "A1-W17-R",
     "A1-W18-R1",
     "A1-W18-R2",
@@ -27987,6 +28602,14 @@
     "A1-W18-R4",
     "A1-W18-R5",
     "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "1ae0a67418f61d",
+   "key": "gemacht · angerufen",
+   "where": [
+    "A1-W17-L85"
    ],
    "public": false
   },
@@ -28105,7 +28728,6 @@
     "A1-W11-R",
     "A1-W16-L80",
     "A1-W16-R",
-    "A1-W17-L82",
     "A1-W18-R3",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -28596,8 +29218,7 @@
    "id": "16827b30b1657d",
    "key": "Gestern war ich nicht im Büro. Ich war krank und hatte Fieber.",
    "where": [
-    "A1-W17-E",
-    "bank"
+    "A1-W17-E"
    ],
    "public": false
   },
@@ -28650,6 +29271,7 @@
    "key": "getrunken",
    "where": [
     "A1-W17-L85",
+    "A1-W17-L87",
     "A1-W17-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -28844,6 +29466,18 @@
     "A1-W17-R",
     "A1-W18-R4",
     "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "02cb6506f629fb",
+   "key": "glücklich",
+   "where": [
+    "A1-W18-R1",
+    "A1-W18-R5",
+    "A1-W4-L20",
+    "A1-W4-R",
     "bank"
    ],
    "public": false
@@ -29845,6 +30479,14 @@
    "public": true
   },
   {
+   "id": "0db2c64a9ca26f",
+   "key": "Guten Morgen! Wie war dein Wochenende?",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "125def23fac986",
    "key": "Guten Morgen. Ich brauche einen Termin.",
    "where": [
@@ -29925,8 +30567,7 @@
    "id": "13497680ed419b",
    "key": "Guten Tag, Herr Braun. Das Licht im Keller funktioniert seit gestern nicht.",
    "where": [
-    "A1-W13-E",
-    "bank"
+    "A1-W13-E"
    ],
    "public": false
   },
@@ -29976,6 +30617,15 @@
   {
    "id": "0b5e27fcab5bd7",
    "key": "Guten Tag, hier ist das Bürgeramt. Für Ihre Anmeldung fehlt noch die Bestätigung vom Vermieter. Bitte bringen Sie sie am Montag mit.",
+   "where": [
+    "A1-W19-E",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "1e4ac47afb750d",
+   "key": "Guten Tag, hier ist Frau Keller von Nordsoft. Bitte rufen Sie mich zurück. Meine Nummer ist null fünf eins eins, sechs null null, zwölf vierunddreißig.",
    "where": [
     "A1-W19-E",
     "bank"
@@ -30826,8 +31476,8 @@
    "public": false
   },
   {
-   "id": "01bacce042eeb4",
-   "key": "Hallo zusammen! Ich heiße Ana und komme aus Spanien. Ich bin Softwareentwicklerin, aber ich lerne noch Python. Ich spreche Spanisch und Englisch, aber leider nur ein bisschen Deutsch. Ich lerne Deutsch, denn ich wohne jetzt in Hannover. Kaffee oder Tee? Beides! Viele Grüße, Ana",
+   "id": "13f6f800a627c3",
+   "key": "Hallo zusammen! Ich heiße Ana und komme aus Spanien. Ich bin Softwareentwicklerin, aber ich lerne noch Python. Ich spreche Spanisch und Englisch, aber leider nur ein bisschen Deutsch. Ich lerne Deutsch, denn ich wohne jetzt in Hannover. Kaffee oder Tee? Beides! Viele Grüße Ana",
    "where": [
     "A1-W3-L15"
    ],
@@ -30838,6 +31488,15 @@
    "key": "Hallo,",
    "where": [
     "A1-W16-L78"
+   ],
+   "public": false
+  },
+  {
+   "id": "106e2088a04d9a",
+   "key": "Hallo, hier ist die Praxis Dr. Lang. Ihr Termin am Mittwoch geht leider nicht. Können Sie am Donnerstag um halb zehn kommen?",
+   "where": [
+    "A1-W19-E",
+    "bank"
    ],
    "public": false
   },
@@ -30862,15 +31521,6 @@
    "public": false
   },
   {
-   "id": "0d6ba0e7edc4e6",
-   "key": "Hallo, hier ist Mia. Die Party ist am Samstag, nicht am Freitag! Sie beginnt um acht.",
-   "where": [
-    "A1-W19-E",
-    "bank"
-   ],
-   "public": false
-  },
-  {
    "id": "158b810c93f76d",
    "key": "Hallo, hier ist Mia. Ich mache am Freitag eine Party bei mir. Komm doch um acht und bring bitte einen Kuchen mit!",
    "where": [
@@ -30882,8 +31532,8 @@
    "public": false
   },
   {
-   "id": "1b776455697910",
-   "key": "Hallo, hier ist Tom. Gestern war ich nicht im Büro, ich war krank. Kannst du mir bitte die Datei schicken?",
+   "id": "1ef37b826197ad",
+   "key": "Hallo, hier ist Sara. Ich bin im Hotel Astoria, Zimmer zweihundertvierzehn. Ruf mich bitte heute Abend an!",
    "where": [
     "A1-W19-E",
     "bank"
@@ -31212,6 +31862,7 @@
    "key": "Hannover",
    "where": [
     "A1-W1-R",
+    "A1-W19-E",
     "bank"
    ],
    "public": false
@@ -31280,6 +31931,14 @@
    "key": "Hast du auch etwas gekauft?",
    "where": [
     "A1-W17-R"
+   ],
+   "public": false
+  },
+  {
+   "id": "0859255e6e58aa",
+   "key": "Hast du auch ferngesehen?",
+   "where": [
+    "A1-W17-L87"
    ],
    "public": false
   },
@@ -31419,6 +32078,22 @@
    "key": "Hast du Lust? Möchtest du mitkommen?",
    "where": [
     "A1-W10-R"
+   ],
+   "public": false
+  },
+  {
+   "id": "02ec7c8b4a645b",
+   "key": "Hast du morgen Zeit?",
+   "where": [
+    "A1-W6-L26"
+   ],
+   "public": false
+  },
+  {
+   "id": "1013ff39f3573d",
+   "key": "Hast du schon bezahlt?",
+   "where": [
+    "A1-W17-L87"
    ],
    "public": false
   },
@@ -31578,15 +32253,6 @@
     "A1-W18-R3",
     "A1-W18-R4",
     "A1-W18-R5",
-    "bank"
-   ],
-   "public": false
-  },
-  {
-   "id": "0eb6d60fe8f57a",
-   "key": "He was ill.",
-   "where": [
-    "A1-W19-E",
     "bank"
    ],
    "public": false
@@ -31881,8 +32547,7 @@
    "where": [
     "A1-W4-E",
     "A1-W4-L18",
-    "A1-W4-R",
-    "bank"
+    "A1-W4-R"
    ],
    "public": false
   },
@@ -31923,6 +32588,14 @@
    "key": "Heute esse ich Reis. Lena isst einen Salat.",
    "where": [
     "A1-W7-L32"
+   ],
+   "public": false
+  },
+  {
+   "id": "1489c406f89231",
+   "key": "Heute habe ich keine ZEIT.",
+   "where": [
+    "A1-W4-L18"
    ],
    "public": false
   },
@@ -32207,15 +32880,6 @@
    "public": false
   },
   {
-   "id": "04f595e3dd7a82",
-   "key": "Heute sind alle Jacken zwanzig Prozent billiger. Sie finden die Jacken im zweiten Stock.",
-   "where": [
-    "A1-W19-E",
-    "bank"
-   ],
-   "public": false
-  },
-  {
    "id": "08ceac2b9bbb0d",
    "key": "heute.",
    "where": [
@@ -32335,6 +32999,15 @@
    "key": "Hi Lena! Wie geht’s? Welche Sprachen sprichst du? Ich lerne seit zwei Wochen Deutsch.",
    "where": [
     "A1-W2-E",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "0787b931933f31",
+   "key": "Hi, hier ist Tom. Ich komme heute später, so um sieben. Kannst du bitte Brot kaufen? Danke!",
+   "where": [
+    "A1-W19-E",
     "bank"
    ],
    "public": false
@@ -33091,6 +33764,26 @@
    "key": "hier, da",
    "where": [
     "A1-W5-L25"
+   ],
+   "public": false
+  },
+  {
+   "id": "1d35abe0efe02c",
+   "key": "Hilfe!",
+   "where": [
+    "A1-W15-L71",
+    "A1-W15-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "1e2c3cd8edea1f",
+   "key": "Hilfe! Rufen Sie einen Krankenwagen!",
+   "where": [
+    "A1-W15-L71"
    ],
    "public": false
   },
@@ -34399,6 +35092,15 @@
    "public": false
   },
   {
+   "id": "1e464f2f9fd81a",
+   "key": "Ich bin achtundzwanzig Jahre alt. Meine Telefonnummer ist null fünf eins eins, zwei sechs vier sieben.",
+   "where": [
+    "A1-W19-E",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "170c37328279a8",
    "key": "Ich bin allergisch gegen Nüsse.",
    "where": [
@@ -34493,6 +35195,22 @@
    "public": false
   },
   {
+   "id": "1ef8bab8df4693",
+   "key": "Ich bin aufgestanden / geblieben.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "0aea47078fc13c",
+   "key": "Ich bin aufgestanden. · Ich bin zu Hause geblieben.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "1f0c72af7e2828",
    "key": "Ich bin bald wieder da.",
    "where": [
@@ -34524,6 +35242,17 @@
    "key": "Ich bin einunddreißig.",
    "where": [
     "A1-W4-L16"
+   ],
+   "public": false
+  },
+  {
+   "id": "171e65a6dba173",
+   "key": "Ich bin früh aufgestanden.",
+   "where": [
+    "A1-W17-L87",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5"
    ],
    "public": false
   },
@@ -34575,6 +35304,14 @@
    "key": "Ich bin heute müde.",
    "where": [
     "A1-W1-L5"
+   ],
+   "public": false
+  },
+  {
+   "id": "076e5894f64460",
+   "key": "Ich bin hier sehr glücklich.",
+   "where": [
+    "A1-W4-L20"
    ],
    "public": false
   },
@@ -35128,6 +35865,33 @@
    "public": false
   },
   {
+   "id": "05127902f96059",
+   "key": "Ich bin um neun aufgestanden.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "14c59ef45d16d2",
+   "key": "Ich bin um neun aufgestanden. Dann habe ich meine Wohnung aufgeräumt. Am Nachmittag habe ich meine Eltern besucht.",
+   "where": [
+    "A1-W17-L87",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5"
+   ],
+   "public": false
+  },
+  {
+   "id": "14ea8cffacf70e",
+   "key": "Ich bin um sieben aufgestanden.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "02dd7de846b8c4",
    "key": "Ich bin Vegetarier / Vegetarierin.",
    "where": [
@@ -35179,10 +35943,34 @@
    "public": false
   },
   {
+   "id": "0b459b52437d78",
+   "key": "Ich bin zu Hause geblieben und habe aufgeräumt.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "1f98fbf69d1e7b",
+   "key": "Ich bin zu Hause geblieben.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "078c28c6256bf6",
    "key": "Ich bin zu Hause.",
    "where": [
     "A1-W11-L55"
+   ],
+   "public": false
+  },
+  {
+   "id": "0bd74a09b541a3",
+   "key": "Ich bin zufrieden.",
+   "where": [
+    "A1-W4-L20"
    ],
    "public": false
   },
@@ -35246,6 +36034,14 @@
    "key": "Ich brauche Brot, Milch und Eier.",
    "where": [
     "A1-W7-L32"
+   ],
+   "public": false
+  },
+  {
+   "id": "0c1da3df4c8adb",
+   "key": "Ich brauche Brot, Milch und Käse.",
+   "where": [
+    "A1-W12-L56"
    ],
    "public": false
   },
@@ -35354,6 +36150,14 @@
    "public": false
   },
   {
+   "id": "12851f0b6fc8f4",
+   "key": "Ich brauche eine Briefmarke.",
+   "where": [
+    "A1-W16-L76"
+   ],
+   "public": false
+  },
+  {
    "id": "17788c05846ef1",
    "key": "Ich brauche eine Fahrkarte nach Berlin.",
    "where": [
@@ -35421,8 +36225,7 @@
    "id": "1af798ec53e27a",
    "key": "Ich brauche einen Rucksack und zwei Stifte.",
    "where": [
-    "A1-W7-E",
-    "bank"
+    "A1-W7-E"
    ],
    "public": false
   },
@@ -35842,8 +36645,7 @@
    "id": "1ee48ad2b1e5b8",
    "key": "Ich fahre jeden Tag mit dem Fahrrad zur Uni. Das dauert zwanzig Minuten.",
    "where": [
-    "A1-W11-E",
-    "bank"
+    "A1-W11-E"
    ],
    "public": false
   },
@@ -36528,6 +37330,14 @@
    "public": false
   },
   {
+   "id": "00e2c5b0a0f2f6",
+   "key": "Ich habe die Küche aufgeräumt.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "16b49ea8214569",
    "key": "Ich habe Durst.",
    "where": [
@@ -36741,6 +37551,22 @@
    "public": false
   },
   {
+   "id": "07fd704d364d31",
+   "key": "Ich habe eingekauft.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "137305aada3d20",
+   "key": "Ich habe eingekauft. Ich habe meine Eltern besucht.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "00c7f5adbcb57a",
    "key": "Ich habe erst morgen Zeit.",
    "where": [
@@ -36913,6 +37739,14 @@
    "where": [
     "A1-W15-L71",
     "A1-W15-L73"
+   ],
+   "public": false
+  },
+  {
+   "id": "1a1fd9179b13a4",
+   "key": "Ich habe im Supermarkt eingekauft.",
+   "where": [
+    "A1-W17-L87"
    ],
    "public": false
   },
@@ -37193,6 +38027,65 @@
    "key": "Ich habe Lust.",
    "where": [
     "A1-W6-L29"
+   ],
+   "public": false
+  },
+  {
+   "id": "0398122c7a9f54",
+   "key": "Ich habe meine Eltern angerufen.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "10f3ffb24a3a1b",
+   "key": "Ich habe meine Mutter angerufen.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "15f3f9d4fceb85",
+   "key": "Ich habe meinen Bruder angerufen und am Abend Deutsch gelernt.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "119c1dc43ae0b3",
+   "key": "Ich habe meinen Bruder angerufen.",
+   "where": [
+    "A1-W17-L87",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5"
+   ],
+   "public": false
+  },
+  {
+   "id": "18738cd019487c",
+   "key": "Ich habe mit Karte bezahlt.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "11644bbee082fc",
+   "key": "Ich habe mit meinen Eltern telefoniert.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "10d666fc0896e2",
+   "key": "Ich habe mit Tom telefoniert.",
+   "where": [
+    "A1-W17-L87"
    ],
    "public": false
   },
@@ -37734,8 +38627,7 @@
    "id": "082ca3351248b6",
    "key": "Ich heiße Frau Klein. Ich bin Ärztin und arbeite in Hannover.",
    "where": [
-    "A1-W3-E",
-    "bank"
+    "A1-W3-E"
    ],
    "public": false
   },
@@ -38306,6 +39198,14 @@
    "public": false
   },
   {
+   "id": "0cd01fac954712",
+   "key": "Ich kaufe Lebensmittel im Supermarkt.",
+   "where": [
+    "A1-W7-L32"
+   ],
+   "public": false
+  },
+  {
    "id": "1fb4d0cf9d9316",
    "key": "Ich kenne Frau Weber.",
    "where": [
@@ -38757,8 +39657,7 @@
     "A1-W10-L48",
     "A1-W10-R",
     "A1-W18-R3",
-    "A1-W18-R5",
-    "bank"
+    "A1-W18-R5"
    ],
    "public": false
   },
@@ -40001,8 +40900,7 @@
     "A1-W15-L75",
     "A1-W15-R",
     "A1-W18-R4",
-    "A1-W18-R5",
-    "bank"
+    "A1-W18-R5"
    ],
    "public": false
   },
@@ -40160,6 +41058,14 @@
     "A1-W18-R4",
     "A1-W18-R5",
     "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "00c78bbd1e72bd",
+   "key": "Ich nehme ein Taxi.",
+   "where": [
+    "A1-W11-L54"
    ],
    "public": false
   },
@@ -40718,8 +41624,7 @@
    "id": "1890901eef3825",
    "key": "Ich spiele gern Fußball, aber ich laufe nicht gern.",
    "where": [
-    "A1-W4-E",
-    "bank"
+    "A1-W4-E"
    ],
    "public": false
   },
@@ -40786,6 +41691,14 @@
    "where": [
     "A1-W4-L19",
     "A1-W4-R"
+   ],
+   "public": false
+  },
+  {
+   "id": "1d7d5bcc2a1047",
+   "key": "Ich spreche auf den Anrufbeantworter.",
+   "where": [
+    "A1-W16-L80"
    ],
    "public": false
   },
@@ -41964,6 +42877,7 @@
    "id": "1df1b913a06d5f",
    "key": "Ich wohne in Berlin.",
    "where": [
+    "A1-W2-L6",
     "A1-W2-L8"
    ],
    "public": false
@@ -42008,7 +42922,9 @@
    "where": [
     "A1-W1-L4",
     "A1-W1-R",
-    "A1-W18-R1"
+    "A1-W18-R1",
+    "A1-W19-E",
+    "bank"
    ],
    "public": false
   },
@@ -42214,8 +43130,7 @@
     "A1-W16-L79",
     "A1-W16-R",
     "A1-W18-R4",
-    "A1-W18-R5",
-    "bank"
+    "A1-W18-R5"
    ],
    "public": false
   },
@@ -42827,6 +43742,15 @@
    "public": false
   },
   {
+   "id": "1ace8e369b6b9b",
+   "key": "Im ersten Stock, neben dem Büro",
+   "where": [
+    "A1-W19-E",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "1177e1cc76c1f6",
    "key": "Im Fitnessstudio. Und du? Hattest du einen schönen Abend?",
    "where": [
@@ -43275,8 +44199,7 @@
    "key": "in der",
    "where": [
     "A1-W11-E",
-    "A1-W9-L42",
-    "bank"
+    "A1-W9-L42"
    ],
    "public": false
   },
@@ -43619,15 +44542,6 @@
    "key": "Informatik.",
    "where": [
     "A1-W2-L6"
-   ],
-   "public": false
-  },
-  {
-   "id": "06b9e33ca83a65",
-   "key": "Informatiker",
-   "where": [
-    "A1-W19-E",
-    "bank"
    ],
    "public": false
   },
@@ -44162,6 +45076,14 @@
    "key": "IT-Support, Wolf. Guten Morgen!",
    "where": [
     "A1-W5-L24"
+   ],
+   "public": false
+  },
+  {
+   "id": "1e59ba6be8f585",
+   "key": "Italien → der Italiener",
+   "where": [
+    "A1-W3-L11"
    ],
    "public": false
   },
@@ -44730,6 +45652,15 @@
    "key": "Ja, gern. Ich nehme meinen Hund mit. Im Herbst sind die Bäume so schön!",
    "where": [
     "A1-W17-L82"
+   ],
+   "public": false
+  },
+  {
+   "id": "163023e5324057",
+   "key": "Ja, gern. Sie ist null fünf eins eins, zwölf vierunddreißig.",
+   "where": [
+    "A1-W19-E",
+    "bank"
    ],
    "public": false
   },
@@ -45544,10 +46475,27 @@
    "public": false
   },
   {
+   "id": "0e0e69a1a7df4d",
+   "key": "jede",
+   "where": [
+    "A1-W10-L49"
+   ],
+   "public": false
+  },
+  {
+   "id": "1e28c774b1e0d8",
+   "key": "jede Woche",
+   "where": [
+    "A1-W10-L49"
+   ],
+   "public": false
+  },
+  {
    "id": "171c81cf77d6eb",
    "key": "jeden",
    "where": [
     "A1-W10-E",
+    "A1-W10-L49",
     "A1-W10-R",
     "A1-W11-R",
     "A1-W12-R",
@@ -45605,6 +46553,14 @@
   {
    "id": "1c498be93a43d4",
    "key": "jeden Tag.",
+   "where": [
+    "A1-W10-L49"
+   ],
+   "public": false
+  },
+  {
+   "id": "18955089529df8",
+   "key": "jedes Jahr",
    "where": [
     "A1-W10-L49"
    ],
@@ -46326,9 +47282,7 @@
    "where": [
     "A1-W1-L3",
     "A1-W18-R1",
-    "A1-W18-R5",
-    "A1-W19-E",
-    "bank"
+    "A1-W18-R5"
    ],
    "public": true
   },
@@ -46904,6 +47858,14 @@
    "public": false
   },
   {
+   "id": "0d2c88bf805dd7",
+   "key": "Klingt gut. Ich bin zu Hause geblieben und habe meine Wohnung aufgeräumt.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "14f00b7316fd9a",
    "key": "Kollegin",
    "where": [
@@ -47101,6 +48063,14 @@
     "A1-W8-R",
     "A1-W9-R",
     "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "0e9cf0e43b6a21",
+   "key": "Kommen Sie aus Indien?",
+   "where": [
+    "A1-W1-L4"
    ],
    "public": false
   },
@@ -47383,15 +48353,6 @@
    "public": false
   },
   {
-   "id": "0451d9461c4c1c",
-   "key": "Können Sie bitte das Fenster aufmachen?",
-   "where": [
-    "A1-W19-E",
-    "bank"
-   ],
-   "public": false
-  },
-  {
    "id": "17b4bb0e491b97",
    "key": "Können Sie bitte einen Handwerker schicken?",
    "where": [
@@ -47406,7 +48367,9 @@
     "A1-W12-L58",
     "A1-W12-R",
     "A1-W18-R3",
-    "A1-W18-R5"
+    "A1-W18-R5",
+    "A1-W19-E",
+    "bank"
    ],
    "public": false
   },
@@ -47478,15 +48441,6 @@
    "where": [
     "A1-W16-E",
     "A1-W16-L78",
-    "bank"
-   ],
-   "public": false
-  },
-  {
-   "id": "18f655ee28952d",
-   "key": "Können Sie mir bitte einen Kuli geben?",
-   "where": [
-    "A1-W19-E",
     "bank"
    ],
    "public": false
@@ -47907,6 +48861,7 @@
    "key": "krank",
    "where": [
     "A1-W15-L71",
+    "A1-W15-L72",
     "A1-W15-R",
     "A1-W18-R2",
     "A1-W18-R4",
@@ -47960,8 +48915,7 @@
     "A1-W10-L50",
     "A1-W10-R",
     "A1-W18-R3",
-    "A1-W18-R5",
-    "bank"
+    "A1-W18-R5"
    ],
    "public": false
   },
@@ -48291,8 +49245,7 @@
    "id": "03208420d2eaf8",
    "key": "leicht",
    "where": [
-    "A1-W4-E",
-    "bank"
+    "A1-W4-E"
    ],
    "public": false
   },
@@ -49012,8 +49965,8 @@
    "public": false
   },
   {
-   "id": "00453b4b220aab",
-   "key": "Liebe Frau Krause, leider kann ich morgen nicht zum Kurs kommen. Ich habe einen Termin beim Arzt. Können Sie mir bitte die Hausaufgaben schicken? Am Donnerstag bin ich wieder da. Viele Grüße, Anagh",
+   "id": "07d657d1887188",
+   "key": "Liebe Fahrgäste, der Bus Linie zwölf fährt heute ab Haltestelle Rathaus, nicht am Bahnhof.",
    "where": [
     "A1-W19-E",
     "bank"
@@ -49030,10 +49983,19 @@
    "public": false
   },
   {
-   "id": "1f50e390545c13",
-   "key": "Liebe Grüße, Alex",
+   "id": "1557aa30a0416d",
+   "key": "Liebe Grüße Alex",
    "where": [
     "A1-W17-L86"
+   ],
+   "public": false
+  },
+  {
+   "id": "1fec23b16a8fb6",
+   "key": "Liebe Kunden, morgen, am Montag, ist unser Geschäft geschlossen. Ab Dienstag sind wir wieder für Sie da.",
+   "where": [
+    "A1-W19-E",
+    "bank"
    ],
    "public": false
   },
@@ -49178,8 +50140,8 @@
    "public": false
   },
   {
-   "id": "16f09b923216a4",
-   "key": "Lieber Tom, viele Grüße aus Wien! Das Wetter ist schön und das Hotel ist super. Bis bald! Liebe Grüße, Alex",
+   "id": "1cc23749372ad1",
+   "key": "Lieber Tom, viele Grüße aus Wien! Das Wetter ist schön und das Hotel ist super. Bis bald! Liebe Grüße Alex",
    "where": [
     "A1-W17-L86",
     "A1-W17-R",
@@ -49368,6 +50330,15 @@
    "key": "machst",
    "where": [
     "A1-W2-L6"
+   ],
+   "public": false
+  },
+  {
+   "id": "022bd8ef3d1d94",
+   "key": "Machst du gern Sport?",
+   "where": [
+    "A1-W19-E",
+    "bank"
    ],
    "public": false
   },
@@ -49612,6 +50583,15 @@
    "public": false
   },
   {
+   "id": "0e6f42fb1912a2",
+   "key": "Mann: Wann hast du Zeit? Frau: Am Donnerstag kann ich nicht, aber am Freitag nach drei.",
+   "where": [
+    "A1-W19-E",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "132c3b370e0b07",
    "key": "Mann: Was kostet das Brot? Frau: Zwei Euro vierzig.",
    "where": [
@@ -49621,8 +50601,8 @@
    "public": false
   },
   {
-   "id": "17a2271b59861c",
-   "key": "Mann: Wie ist das Wetter morgen? Frau: Morgen regnet es, und es sind nur acht Grad.",
+   "id": "1767009e802f55",
+   "key": "Mann: Wie komme ich zum Bahnhof? Frau: Nehmen Sie den Bus Nummer zwölf bis zur Endstation.",
    "where": [
     "A1-W19-E",
     "bank"
@@ -50232,6 +51212,14 @@
    "public": false
   },
   {
+   "id": "07a0b84871051f",
+   "key": "Mein Sohn ist fünf und meine Tochter ist drei.",
+   "where": [
+    "A1-W5-L21"
+   ],
+   "public": false
+  },
+  {
    "id": "00215e43369d4a",
    "key": "Mein Studium ist 2027 fertig.",
    "where": [
@@ -50620,6 +51608,14 @@
    "key": "Meine Schuhe sind weg.",
    "where": [
     "A1-W7-L34"
+   ],
+   "public": false
+  },
+  {
+   "id": "1e6bb54d2d8eae",
+   "key": "Meine Schwester hat ein Baby.",
+   "where": [
+    "A1-W5-L21"
    ],
    "public": false
   },
@@ -51051,6 +52047,15 @@
    "public": false
   },
   {
+   "id": "171de034aa3eb9",
+   "key": "Mit dem Bus 12",
+   "where": [
+    "A1-W19-E",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "04d83da3c1ed90",
    "key": "mit dem Fahrrad",
    "where": [
@@ -51153,8 +52158,8 @@
    "public": false
   },
   {
-   "id": "0f6426302e173c",
-   "key": "Mit freundlichen Grüßen, Alex Sommer",
+   "id": "0903df14bc2dde",
+   "key": "Mit freundlichen Grüßen Alex Sommer",
    "where": [
     "A1-W16-L78"
    ],
@@ -51497,6 +52502,14 @@
    "public": false
   },
   {
+   "id": "1cc1d7e8705e8b",
+   "key": "Möchten Sie einen Kaffee?",
+   "where": [
+    "A1-W8-L36"
+   ],
+   "public": false
+  },
+  {
    "id": "0943643e74f15c",
    "key": "Möchten Sie etwas trinken?",
    "where": [
@@ -51509,6 +52522,14 @@
    "key": "Möchten Sie Sahne zum Kuchen?",
    "where": [
     "A1-W18-R2"
+   ],
+   "public": false
+  },
+  {
+   "id": "149dc30f9d5560",
+   "key": "Möchten Sie Tee oder Kaffee?",
+   "where": [
+    "A1-W15-L71"
    ],
    "public": false
   },
@@ -52203,6 +53224,7 @@
     "A1-W11-L55",
     "A1-W11-R",
     "A1-W12-R",
+    "A1-W13-L65",
     "A1-W13-R",
     "A1-W14-R",
     "A1-W15-R",
@@ -52247,6 +53269,14 @@
    "public": false
   },
   {
+   "id": "091f3faeb35470",
+   "key": "nach dem Essen · nach Berlin",
+   "where": [
+    "A1-W13-L65"
+   ],
+   "public": false
+  },
+  {
    "id": "15a230e7d20b07",
    "key": "nach dem Studium",
    "where": [
@@ -52270,8 +53300,7 @@
    "id": "0ea50a015c709e",
    "key": "Nach dem Studium will ich in Deutschland bleiben und eine Stelle suchen.",
    "where": [
-    "A1-W12-E",
-    "bank"
+    "A1-W12-E"
    ],
    "public": false
   },
@@ -53148,6 +54177,14 @@
    "public": false
   },
   {
+   "id": "1c779f8f1fecad",
+   "key": "Nein, ich bin erst um zehn aufgestanden.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "10e4bd7f8efe89",
    "key": "Nein, ich bin nicht müde.",
    "where": [
@@ -53226,6 +54263,14 @@
     "A1-W6-E",
     "A1-W6-R",
     "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "1be5c75eff6705",
+   "key": "Nein, ich habe lange mit meinen Eltern telefoniert. Und du?",
+   "where": [
+    "A1-W17-L87"
    ],
    "public": false
   },
@@ -55320,8 +56365,7 @@
     "A1-W12-L59",
     "A1-W12-R",
     "A1-W18-R3",
-    "A1-W18-R5",
-    "bank"
+    "A1-W18-R5"
    ],
    "public": false
   },
@@ -56595,6 +57639,15 @@
    "public": false
   },
   {
+   "id": "04cf490cd5044c",
+   "key": "Pizzeria Roma: täglich 12–23 Uhr.",
+   "where": [
+    "A1-W19-E",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "01ac749cee36a2",
    "key": "Platform 9",
    "where": [
@@ -56829,15 +57882,6 @@
    "public": false
   },
   {
-   "id": "1e27d64054d3ca",
-   "key": "Rain, 8 degrees",
-   "where": [
-    "A1-W19-E",
-    "bank"
-   ],
-   "public": false
-  },
-  {
    "id": "03a86ff166309f",
    "key": "Raj ist Inder. Priya ist Inderin.",
    "where": [
@@ -56987,7 +58031,7 @@
    "key": "reservieren",
    "where": [
     "A1-W17-L83",
-    "A1-W17-L84",
+    "A1-W17-L85",
     "A1-W17-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -57178,8 +58222,7 @@
    "id": "1f03955b2b9632",
    "key": "Running",
    "where": [
-    "A1-W4-E",
-    "bank"
+    "A1-W4-E"
    ],
    "public": false
   },
@@ -57211,9 +58254,7 @@
    "id": "13c3df5f75b61d",
    "key": "Samstag",
    "where": [
-    "A1-W19-E",
-    "A1-W4-L18",
-    "bank"
+    "A1-W4-L18"
    ],
    "public": false
   },
@@ -57480,6 +58521,14 @@
    "public": false
   },
   {
+   "id": "01c03138f9147f",
+   "key": "Schlafen Sie viel!",
+   "where": [
+    "A1-W15-L73"
+   ],
+   "public": false
+  },
+  {
    "id": "031d7ba9dfcd15",
    "key": "schläfst ein",
    "where": [
@@ -57590,10 +58639,26 @@
    "public": false
   },
   {
+   "id": "11c0fa446050c4",
+   "key": "Schön, danke! Am Samstag bin ich früh aufgestanden und habe auf dem Markt eingekauft.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "1353999f6ad94f",
    "key": "Schön! Also: Gefällt Ihnen die Wohnung?",
    "where": [
     "A1-W13-L63"
+   ],
+   "public": false
+  },
+  {
+   "id": "06eaf4ad54fe70",
+   "key": "Schön! Am Samstag habe ich eingekauft.",
+   "where": [
+    "A1-W17-L87"
    ],
    "public": false
   },
@@ -59401,6 +60466,15 @@
    "public": false
   },
   {
+   "id": "10a47b6e22461c",
+   "key": "Sehr geehrter Herr Braun, die Dusche in meiner Wohnung funktioniert seit Montag nicht. Können Sie bitte einen Handwerker schicken? Ich bin morgens immer zu Hause. Mit freundlichen Grüßen Alex Sommer",
+   "where": [
+    "A1-W19-E",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "18fc739e234e32",
    "key": "Sehr geehrter Herr Braun, die Heizung funktioniert seit zwei Tagen nicht. Können Sie bitte einen Handwerker schicken? Mit freundlichen Grüßen",
    "where": [
@@ -60448,8 +61522,8 @@
    "public": false
   },
   {
-   "id": "0278cf9978510a",
-   "key": "Sie haben eine Grippe. Sie sollen viel trinken und im Bett bleiben.",
+   "id": "1852fb0b4ab111",
+   "key": "Sie haben eine Grippe. Trinken Sie viel und bleiben Sie im Bett.",
    "where": [
     "A1-W15-L73"
    ],
@@ -61060,14 +62134,6 @@
    "public": false
   },
   {
-   "id": "1c2f1dfcf5f4bc",
-   "key": "Sie sollen viel trinken. · Ich soll im Bett bleiben.",
-   "where": [
-    "A1-W15-L73"
-   ],
-   "public": false
-  },
-  {
    "id": "04f5e98aab0311",
    "key": "Sie sprechen",
    "where": [
@@ -61215,6 +62281,14 @@
    "key": "Sie studiert Medizin.",
    "where": [
     "A1-W3-L13"
+   ],
+   "public": false
+  },
+  {
+   "id": "118995ce23fa7e",
+   "key": "Sie verdient gut.",
+   "where": [
+    "A1-W3-L12"
    ],
    "public": false
   },
@@ -63805,6 +64879,14 @@
    "public": false
   },
   {
+   "id": "11a6f76b1532fd",
+   "key": "studieren · telefonieren",
+   "where": [
+    "A1-W3-L12"
+   ],
+   "public": false
+  },
+  {
    "id": "056907a8de55cd",
    "key": "studierst",
    "where": [
@@ -64482,6 +65564,50 @@
    "public": true
   },
   {
+   "id": "19818885f783ba",
+   "key": "telefonieren",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "0de72b1b10a7bf",
+   "key": "telefoniert",
+   "where": [
+    "A1-W17-L87",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "0f31bffd7f58fd",
+   "key": "telefoniert · studiert · besucht · bezahlt",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "1da5d713ccd479",
+   "key": "telefoniert, studiert, besucht, bezahlt",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "068da33a46d232",
+   "key": "telefoniert.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "13a150102d184c",
    "key": "Tennis, okay! Und was machst du am liebsten?",
    "where": [
@@ -64552,8 +65678,7 @@
    "id": "03b95de8d24998",
    "key": "They were ill.",
    "where": [
-    "A1-W17-E",
-    "bank"
+    "A1-W17-E"
    ],
    "public": false
   },
@@ -65017,15 +66142,6 @@
    "public": false
   },
   {
-   "id": "1a21e66a4ed82a",
-   "key": "Türkei",
-   "where": [
-    "A1-W19-E",
-    "bank"
-   ],
-   "public": false
-  },
-  {
    "id": "0cce427ffb16f0",
    "key": "Turkey",
    "where": [
@@ -65067,8 +66183,7 @@
    "id": "1ef9769cda49de",
    "key": "Tut mir leid, Frau Lindner ist gerade in einer Besprechung. Sie ist ab drei Uhr wieder da.",
    "where": [
-    "A1-W16-E",
-    "bank"
+    "A1-W16-E"
    ],
    "public": false
   },
@@ -65236,6 +66351,14 @@
    "key": "um die Ecke",
    "where": [
     "A1-W11-L51"
+   ],
+   "public": false
+  },
+  {
+   "id": "05e6e99491ddb1",
+   "key": "Um fünf höre ich auf.",
+   "where": [
+    "A1-W10-L46"
    ],
    "public": false
   },
@@ -65469,10 +66592,34 @@
    "public": false
   },
   {
+   "id": "1be341483638e6",
+   "key": "Und am Nachmittag?",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "03babd2a765afa",
    "key": "Und am Sonntag?",
    "where": [
     "A1-W17-L84"
+   ],
+   "public": false
+  },
+  {
+   "id": "0a6fb9fd0dce53",
+   "key": "Und am Sonntag? Bist du früh aufgestanden?",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
+   "id": "0adaeb4b3202ff",
+   "key": "Und am Sonntag? Hast du ferngesehen?",
+   "where": [
+    "A1-W17-L87"
    ],
    "public": false
   },
@@ -65506,6 +66653,14 @@
    "where": [
     "A1-W10-L49",
     "A1-W11-L53"
+   ],
+   "public": false
+  },
+  {
+   "id": "1a832de869c9ef",
+   "key": "Und dann? Was hast du gemacht?",
+   "where": [
+    "A1-W17-L87"
    ],
    "public": false
   },
@@ -66450,6 +67605,18 @@
    "public": false
   },
   {
+   "id": "00dc85bec71eb1",
+   "key": "verdienen",
+   "where": [
+    "A1-W18-R1",
+    "A1-W18-R5",
+    "A1-W3-L12",
+    "A1-W3-R",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "13193eedb33f1d",
    "key": "vergessen",
    "where": [
@@ -66638,9 +67805,18 @@
    "public": false
   },
   {
+   "id": "17a4fc7e9e9ab9",
+   "key": "Viele Ausländer wohnen in der Stadt.",
+   "where": [
+    "A1-W16-L77"
+   ],
+   "public": false
+  },
+  {
    "id": "004a969d456e17",
    "key": "Viele Grüße",
    "where": [
+    "A1-W13-L65",
     "A1-W18-R1",
     "A1-W18-R5",
     "A1-W3-L15",
@@ -66659,6 +67835,14 @@
    "public": false
   },
   {
+   "id": "0c9ddfabaddd89",
+   "key": "Viele Grüße Ana",
+   "where": [
+    "A1-W3-L15"
+   ],
+   "public": false
+  },
+  {
    "id": "0b9afbf66b92b8",
    "key": "Viele Grüße aus",
    "where": [
@@ -66671,14 +67855,6 @@
    "key": "Viele Grüße aus Wien!",
    "where": [
     "A1-W17-L86"
-   ],
-   "public": false
-  },
-  {
-   "id": "1bfd8a14ca3978",
-   "key": "Viele Grüße, Ana",
-   "where": [
-    "A1-W3-L15"
    ],
    "public": false
   },
@@ -66811,8 +67987,8 @@
    "public": false
   },
   {
-   "id": "006622c3b35902",
-   "key": "Vielen Dank für Ihre Hilfe. Mit freundlichen Grüßen, Anagh",
+   "id": "012b55395fa43e",
+   "key": "Vielen Dank für Ihre Hilfe. Mit freundlichen Grüßen Anagh",
    "where": [
     "A1-W16-L78"
    ],
@@ -68470,6 +69646,15 @@
    "public": false
   },
   {
+   "id": "07656c3d907218",
+   "key": "Volleyball im Verein: Training am Dienstag, neue Spieler willkommen!",
+   "where": [
+    "A1-W19-E",
+    "bank"
+   ],
+   "public": false
+  },
+  {
    "id": "1f4ac30096e8aa",
    "key": "vom 3. bis zum 5. Mai",
    "where": [
@@ -69349,7 +70534,16 @@
    "id": "19adcfd954284d",
    "key": "Was hast du am Wochenende gemacht?",
    "where": [
+    "A1-W14-L66",
     "A1-W17-L85"
+   ],
+   "public": false
+  },
+  {
+   "id": "000f8603a0d8a4",
+   "key": "Was hast du am Wochenende gemacht? – Ich habe Tennis gespielt.",
+   "where": [
+    "A1-W14-L66"
    ],
    "public": false
   },
@@ -69436,6 +70630,14 @@
    "where": [
     "A1-W11-L54",
     "A1-W13-L65"
+   ],
+   "public": false
+  },
+  {
+   "id": "1aa7431203068d",
+   "key": "Was kaufst du?",
+   "where": [
+    "A1-W7-L31"
    ],
    "public": false
   },
@@ -69586,15 +70788,6 @@
    "key": "Was kostet die Anmeldung?",
    "where": [
     "A1-W16-L77"
-   ],
-   "public": false
-  },
-  {
-   "id": "0819759eb5de58",
-   "key": "Was kostet die Jacke?",
-   "where": [
-    "A1-W19-E",
-    "bank"
    ],
    "public": false
   },
@@ -69880,7 +71073,6 @@
     "A1-W18-R5",
     "A1-W3-L12",
     "A1-W3-L13",
-    "A1-W3-L14",
     "A1-W3-R",
     "A1-W4-R",
     "A1-W5-R",
@@ -70081,7 +71273,7 @@
    "key": "wehtun",
    "where": [
     "A1-W15-L71",
-    "A1-W15-L72",
+    "A1-W15-L73",
     "A1-W15-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -70642,6 +71834,19 @@
     "A1-W17-R",
     "A1-W18-R4",
     "A1-W18-R5"
+   ],
+   "public": false
+  },
+  {
+   "id": "0d904736d94c29",
+   "key": "wichtig",
+   "where": [
+    "A1-W18-R1",
+    "A1-W18-R5",
+    "A1-W4-L20",
+    "A1-W4-R",
+    "A1-W5-L21",
+    "bank"
    ],
    "public": false
   },
@@ -71322,6 +72527,14 @@
    "public": false
   },
   {
+   "id": "13768d2dbb361c",
+   "key": "Wie komme ich zum Flughafen?",
+   "where": [
+    "A1-W11-L54"
+   ],
+   "public": false
+  },
+  {
    "id": "09bfdc0c1a3857",
    "key": "Wie komme ich zum Rathaus?",
    "where": [
@@ -71472,6 +72685,14 @@
     "A1-W9-L43",
     "A1-W9-R",
     "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "0ec9241667705a",
+   "key": "Wie spät ist es? – Halb acht.",
+   "where": [
+    "A1-W9-L41"
    ],
    "public": false
   },
@@ -71801,7 +73022,20 @@
    "id": "04748d62b841d8",
    "key": "Wie war dein Wochenende?",
    "where": [
-    "A1-W17-L84"
+    "A1-W17-L84",
+    "A1-W17-L87",
+    "A1-W17-R",
+    "A1-W18-R4",
+    "A1-W18-R5",
+    "bank"
+   ],
+   "public": false
+  },
+  {
+   "id": "0278a273be8062",
+   "key": "Wie war dein Wochenende? – Schön!",
+   "where": [
+    "A1-W17-L87"
    ],
    "public": false
   },
@@ -71809,6 +73043,7 @@
    "id": "0ace0621a4b4f2",
    "key": "Wie war dein Wochenende? Was hast du gemacht?",
    "where": [
+    "A1-W17-L87",
     "A1-W17-R"
    ],
    "public": false
@@ -72001,6 +73236,15 @@
    "key": "Willst du mitkommen?",
    "where": [
     "A1-W12-L57"
+   ],
+   "public": false
+  },
+  {
+   "id": "17976bf9909032",
+   "key": "Winter-Sale: Mäntel, Jacken und Pullover 30 % billiger.",
+   "where": [
+    "A1-W19-E",
+    "bank"
    ],
    "public": false
   },
@@ -72295,6 +73539,14 @@
    "public": false
   },
   {
+   "id": "16b00766949aa4",
+   "key": "Wir fliegen mit dem Flugzeug.",
+   "where": [
+    "A1-W17-L83"
+   ],
+   "public": false
+  },
+  {
    "id": "0d70b835ce56a3",
    "key": "Wir gehen am Freitag ins Kino. Möchtest du mitkommen?",
    "where": [
@@ -72512,10 +73764,26 @@
    "public": false
   },
   {
+   "id": "01f3c48855a4dc",
+   "key": "Wir haben meine Eltern besucht.",
+   "where": [
+    "A1-W17-L87"
+   ],
+   "public": false
+  },
+  {
    "id": "07187542f2b118",
    "key": "Wir haben noch fünfzehn Minuten.",
    "where": [
     "A1-W9-L41"
+   ],
+   "public": false
+  },
+  {
+   "id": "120605e267efb6",
+   "key": "Wir haben Sara besucht.",
+   "where": [
+    "A1-W17-L87"
    ],
    "public": false
   },
@@ -72786,6 +74054,14 @@
    "public": false
   },
   {
+   "id": "04873b789cbfa3",
+   "key": "Wir möchten gern zwei Mineralwasser, bitte.",
+   "where": [
+    "A1-W8-L38"
+   ],
+   "public": false
+  },
+  {
    "id": "0c1049ec21210e",
    "key": "Wir möchten hier essen.",
    "where": [
@@ -72816,8 +74092,7 @@
    "id": "110027847a8561",
    "key": "Wir möchten zwei Kaffee und ein Stück Apfelkuchen.",
    "where": [
-    "A1-W8-E",
-    "bank"
+    "A1-W8-E"
    ],
    "public": false
   },
@@ -72837,14 +74112,6 @@
    "key": "Wir möchten zwei Kaffee.",
    "where": [
     "A1-W8-L36"
-   ],
-   "public": false
-  },
-  {
-   "id": "1c7d65560c5450",
-   "key": "Wir möchten zwei Mineralwasser trinken.",
-   "where": [
-    "A1-W8-L38"
    ],
    "public": false
   },
@@ -73356,6 +74623,7 @@
    "key": "wissen",
    "where": [
     "A1-W17-L86",
+    "A1-W17-L87",
     "A1-W17-R",
     "A1-W18-R4",
     "A1-W18-R5",
@@ -73582,6 +74850,14 @@
    "public": false
   },
   {
+   "id": "10a0ff2b7b1aa5",
+   "key": "Wo ist die Polizei?",
+   "where": [
+    "A1-W11-L51"
+   ],
+   "public": false
+  },
+  {
    "id": "1db06b2fba957c",
    "key": "Wo ist die Post?",
    "where": [
@@ -73637,8 +74913,7 @@
    "id": "0dd733a0734184",
    "key": "Wo ist mein Schlüssel? – Er ist in der Küche, auf dem Tisch.",
    "where": [
-    "A1-W5-E",
-    "bank"
+    "A1-W5-E"
    ],
    "public": false
   },
@@ -74973,8 +76248,7 @@
    "id": "19ceaab8a87783",
    "key": "Zuerst kaufe ich ein, dann räume ich auf, und danach rufe ich meine Mutter an.",
    "where": [
-    "A1-W10-E",
-    "bank"
+    "A1-W10-E"
    ],
    "public": false
   },
@@ -74991,6 +76265,18 @@
    "key": "zuerst.",
    "where": [
     "A1-W10-L49"
+   ],
+   "public": false
+  },
+  {
+   "id": "08cf00e6453041",
+   "key": "zufrieden",
+   "where": [
+    "A1-W18-R1",
+    "A1-W18-R5",
+    "A1-W4-L20",
+    "A1-W4-R",
+    "bank"
    ],
    "public": false
   },
@@ -76687,8 +77973,7 @@
    "id": "138e1541efdccb",
    "key": "zweitausendzwölf",
    "where": [
-    "A1-W9-E",
-    "bank"
+    "A1-W9-E"
    ],
    "public": false
   },
