@@ -1,6 +1,6 @@
 # Natural German voice (audio clips)
 
-Every German phrase in the course plays as a recorded clip in a natural native voice instead of the browser's robotic text-to-speech. The browser voice stays as the fallback, so nothing ever goes silent.
+Every German phrase in both levels (A1 and A2) plays as a recorded clip in a natural native voice instead of the browser's robotic text-to-speech. The browser voice stays as the fallback, so nothing ever goes silent. What is covered, lesson by lesson, and what still isn't: [AUDIO_AUDIT.md](../AUDIO_AUDIT.md).
 
 ## The voice
 
@@ -33,11 +33,13 @@ Whisper large-v3-turbo transcribed 950 clips (all 211 sample-lesson clips, 600 r
 ## How it plays
 
 - `scripts/course-lib.mjs` adds five small hooks to the course at build time (the course source stays untouched): its speech function first asks `window.__dkAudio` (`src/lib/course-audio.js`) for a clip, its stop button stops clips too, the voice menu gets **Thorsten · natural German voice** as the first entry, and opening a lesson loads its first few clips.
-- A clip's id is a hash of the voice name and the phrase (`src/lib/audio-key.js`), so the build and the browser agree without a list of phrases being published.
+- A clip's id is a hash of the voice name and the phrase (`src/lib/audio-key.js`), so the build and the browser agree without a list of phrases being published. A phrase used in A1 and A2 has one clip.
+- **Random text** (a phone number made up for an exam, the phone keypad) has no clip of its own; it plays the clips of its comma-separated pieces one after another ("Meine Nummer ist null", "fünf", "eins" …).
+- **Two-voice dialogues** (A2 listening, `TTS.turns`): when the site has a second natural voice, every second turn uses it.
 - Clips come from `/api/course-audio?id=…` (`api/course-audio.js`):
   - **sample lessons** (Week 1, Lessons 1–3, listed in `course-audio/public-ids.json`): for everyone, cached by the browser and Vercel's CDN;
   - **everything else**: only with the ID token of an approved, not disabled account (the same check as the full course). Marked `private`, so only the learner's own browser caches it.
-- **Fallback to the browser voice** for anything without a clip (text the learner types, random phone numbers, prices in exams), for guests on locked lessons, and on any loading or playback error.
+- **Fallback to the browser voice** only for text that can't be recorded in advance (what the learner types, "Hear mine" in homework, the AI tutor's corrections), for guests on locked lessons, and on any loading or playback error.
 - **Speed**: 1× plays the clip as recorded. ¾×, ½× and the "slow" buttons play it slower with the pitch kept (the browser's time-stretching).
 - **Loading**: a clip starts downloading when the pointer or keyboard focus reaches its play button, and the first clips of a lesson load when it opens. Played clips stay cached, so replays are instant and use no data. On iPhone and iPad, the first tap unlocks audio so later clips (dialogues, auto-play) can start by themselves.
 - Learners can pick a device voice in the voice menu; the choice is remembered in their browser.
@@ -48,6 +50,12 @@ Whisper large-v3-turbo transcribed 950 clips (all 211 sample-lesson clips, 600 r
 - A learner downloads only the clips they play, once. A whole lesson's clips are typically 0.3–1 MB.
 - Hosting: the clips are part of the Vercel function bundle (limit 250 MB). Each first play of a protected clip is one function call; Vercel's free Hobby plan includes far more calls and bandwidth than a small course uses. **$0 a month** at current use. Note: the Hobby plan is for non-commercial use; a paid course needs Vercel Pro ($20 a month) regardless of audio.
 - Making the clips is free: about 20 minutes on a 4-core CPU for the whole course.
+
+## How the phrases are found
+
+`npm run audio:harvest` (`scripts/audio/harvest.mjs` and `harvest-page.mjs`) opens each level's course in headless Chromium and collects what it can say, six ways: the lesson data and question banks, the rendered page, the course **run** lesson by lesson with every part opened and every play button pressed (also in the Plan, Grammar, How and Progress tabs, while recording what the speech function receives), every seeded exam built 4,000 times (all prices, times and numbers it can ask), and the number, price and keypad games. Questions with too many random variants (phone numbers) are recorded in pieces.
+
+`npm run audio:status` lists phrases without a clip per level; `node scripts/audio/harvest.mjs --report` also writes `course-audio/coverage.json` (per level, week and lesson). `npm run test:audio` checks Week 1, Lesson 2 of both levels in a real browser (every play button served, no browser speech).
 
 ## Updating the clips after a course change
 
@@ -67,6 +75,16 @@ Then commit `course-audio/` with the course change. Unchanged phrases keep their
 ### Fixing a word the voice gets wrong
 
 Add a respelling to `scripts/audio/lexicon.json`, for example `"Chef": "Schef"`, then remake the clips that contain the word: `generate.py --only ID,ID` (ids are in `course-audio/phrases.json`).
+
+### Adding a second (female) voice
+
+The site can offer several natural voices (male/female choice in the voice menu; two-voice dialogues use both). A voice is an entry in `VOICES` (`src/lib/audio-key.js`) with its own clip folder, public-ids file and API function:
+
+1. Add the entry, for example `{ key: 'eve', voice: 'pocket-tts-german@1e08e6a2|eve', name: 'Eve', kind: 'female', api: '/api/course-audio-eve', dir: 'clips-eve', publicIds: 'public-ids-eve.json', pocket: { language: 'german', voice: 'eve' } }`.
+2. Add `api/course-audio-eve.js` (three lines, like `api/course-audio.js`, pointing at `clips-eve/` and `public-ids-eve.json`) and its `includeFiles` entry in `vercel.json`. One function per voice keeps each under Vercel's 250 MB limit.
+3. `npm run audio:harvest` (adds the voice's ids to `phrases.json`), then make the clips with Kyutai's Pocket TTS: `python3 -m venv .scratch/pocket && .scratch/pocket/bin/pip install -r scripts/audio/requirements-pocket.txt` and `.scratch/pocket/bin/python scripts/audio/generate_pocket.py --voice eve`. About 1.6× faster than real time on 4 CPU cores (roughly 5 hours for the whole course); shortest phrases first.
+
+Pocket TTS: model CC BY 4.0 (credit "Pocket TTS by Kyutai"), the public model without voice cloning (`kyutai/pocket-tts-without-voice-cloning`). A voice made from your own CC0 recording (for example the Kerstin dataset) needs the gated model with voice cloning and a Hugging Face account.
 
 ### Changing the voice
 

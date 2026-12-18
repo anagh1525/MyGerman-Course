@@ -6,8 +6,17 @@
 // id    a 14-hex-digit hash of the voice name and the key. Changing the voice changes every id, so
 //       browsers never mix old and new clips.
 
-/** The voice the clips were made with (Piper model and the first 8 hex digits of its file hash). */
-export const VOICE = 'de_DE-thorsten-medium@fd270eb3';
+/**
+ * The natural voices. `voice` names the model a voice's clips were made with (it is part of every clip
+ * id); `api` serves its clips (one Vercel function per voice, so each stays under the size limit);
+ * `dir` is its clip folder in course-audio/. The first voice is the default.
+ */
+export const VOICES = [
+  { key: 'thorsten', voice: 'de_DE-thorsten-medium@fd270eb3', name: 'Thorsten', kind: 'male', api: '/api/course-audio', dir: 'clips', publicIds: 'public-ids.json' },
+];
+
+/** The default voice (Piper model and the first 8 hex digits of its file hash). */
+export const VOICE = VOICES[0].voice;
 
 export function audioKey(text) {
   return String(text == null ? '' : text).normalize('NFC').replace(/…/g, ' ').replace(/\s+/g, ' ').trim();

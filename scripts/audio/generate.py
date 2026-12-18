@@ -44,7 +44,20 @@ def load_lexicon():
     if not LEXICON.exists():
         return []
     data = json.loads(LEXICON.read_text(encoding='utf-8'))
-    return [(re.compile(r'(?<![\wÄÖÜäöüß])' + re.escape(k) + r'(?![\wÄÖÜäöüß])'), v) for k, v in data.get('respell', {}).items()]
+    return lexicon_rules(data.get('expand', {})) + lexicon_rules(data.get('respell', {}))
+
+
+def lexicon_rules(entries):
+    # Longest first, so "Partizip II" wins over shorter keys inside it.
+    return [(re.compile(r'(?<![\wÄÖÜäöüß])' + re.escape(k) + r'(?![\wÄÖÜäöüß])'), v)
+            for k, v in sorted(entries.items(), key=lambda kv: -len(kv[0]))]
+
+
+def load_expansions():
+    """Only the "expand" entries (abbreviations, English labels): for voices other than Piper's."""
+    if not LEXICON.exists():
+        return []
+    return lexicon_rules(json.loads(LEXICON.read_text(encoding='utf-8')).get('expand', {}))
 
 
 MONTHS = 'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember'

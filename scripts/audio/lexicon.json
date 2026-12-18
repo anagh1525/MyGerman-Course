@@ -1,5 +1,5 @@
 {
- "_about": "Respellings for words the voice pronounces wrongly. Key: the word as written in the course; value: how to spell it for the voice. Applied as whole words. After a change, regenerate the clips that contain the word (generate.py --only).",
+ "_about": "Text fixes for the voices. \"respell\": words the Piper voice (Thorsten) pronounces wrongly, spelled the way it should say them. \"expand\": abbreviations and English grammar labels in the course text, said in full German by every voice. Key: as written in the course; applied as whole words. After a change, regenerate the clips that contain the word (generate.py --only, generate_pocket.py --only).",
  "respell": {
   "Hi": "Haai",
   "Hey": "Hej",
@@ -10,5 +10,18 @@
   "Recruiter": "Rikruter",
   "Recruiterin": "Rikruterin",
   "Doppel-S": "Doppel-Ess"
+ },
+ "expand": {
+  "Dat.": "Dativ",
+  "Akk.": "Akkusativ",
+  "Gen.": "Genitiv",
+  "dative": "Dativ",
+  "accusative": "Akkusativ",
+  "genitive": "Genitiv",
+  "infinitive": "Infinitiv",
+  "participle": "Partizip",
+  "Partizip II": "Partizip zwei",
+  "noun": "Nomen",
+  "BWL": "Beh-Weh-Ell"
  }
 }

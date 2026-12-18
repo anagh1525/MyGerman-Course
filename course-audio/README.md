@@ -1,9 +1,9 @@
 # Course audio
 
-Natural-voice clips for the course, made with the Piper voice `de_DE-thorsten-medium` (see [../docs/AUDIO.md](../docs/AUDIO.md)).
+Natural-voice clips for the course (A1 and A2), made with the Piper voice `de_DE-thorsten-medium` (see [../docs/AUDIO.md](../docs/AUDIO.md) and the coverage checklist [../AUDIO_AUDIT.md](../AUDIO_AUDIT.md)).
 
 - `clips/<id>.mp3`: one clip per phrase; the id is a hash of the voice and the phrase (`src/lib/audio-key.js`).
-- `phrases.json`: every phrase the course speaks, its clip id and where it appears. Made by `npm run audio:harvest`.
+- `phrases.json`: every phrase the course speaks (both levels), its clip id and where it appears (lesson ids, or tags such as `a2:bank`, `a1:view-grammar`). Made by `npm run audio:harvest`.
 - `public-ids.json`: clips of the free sample lessons, served without an account.
 - `check-report.json`: clips that Whisper speech recognition heard differently from the text, for review.
 
