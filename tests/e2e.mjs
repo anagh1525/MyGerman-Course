@@ -176,7 +176,8 @@ async function signUp(p, email, password, name) {
   await p.evaluate(() => { window.__dk.showView('lesson'); window.__dk.openLesson(window.__dk.byId('A1-W1-L1'), true); });
   const sec = '.lesson[data-lesson="A1-W1-L1"]';
   await p.click(`${sec} .sheet[data-part="1"] [data-goto="2"]`);
-  const opts = await p.$$(`${sec} [data-h="p2check"] .opt`); await opts[1].click();
+  const p2ok = await p.evaluate(() => window.__dk.byId('A1-W1-L1').P2Q.options.findIndex((o) => o.ok));
+  const opts = await p.$$(`${sec} [data-h="p2check"] .opt`); await opts[p2ok].click();
   await p.waitForTimeout(300);
   ok((await p.textContent(`${sec} [data-h="p2check"]`)).includes('Correct'), 'Part 2 quick check marks the right answer');
   await p.click(`${sec} .sheet[data-part="2"] [data-goto="3"]`);
@@ -302,7 +303,8 @@ async function signUp(p, email, password, name) {
   await g.goto(BASE + '/a1#lesson'); await ready(g);
   await g.evaluate(() => { window.__dk.showView('lesson'); window.__dk.openLesson(window.__dk.byId('A1-W1-L1'), true); });
   await g.click(`${sec} .sheet[data-part="1"] [data-goto="2"]`);
-  const o = await g.$$(`${sec} [data-h="p2check"] .opt`); await o[1].click(); await g.waitForTimeout(300);
+  const gok = await g.evaluate(() => window.__dk.byId('A1-W1-L1').P2Q.options.findIndex((o) => o.ok));
+  const o = await g.$$(`${sec} [data-h="p2check"] .opt`); await o[gok].click(); await g.waitForTimeout(300);
   ok((await g.textContent(`${sec} [data-h="p2check"]`)).includes('Correct'), 'demo lesson exercises work');
   for (const v of ['plan', 'grammar', 'progress', 'how', 'lesson']) { await g.click(`.tab[data-view="${v}"]`); ok(await g.isVisible('#view-' + v), 'demo tab ' + v + ' opens'); }
   await g.reload(); await ready(g);

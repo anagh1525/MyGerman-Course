@@ -15639,6 +15639,27 @@ const E19 = {
 const LESSONS = [L1, L2, L3, L4, L5, R1, E1, L6, L7, L8, L9, L10, R2, E2, L11, L12, L13, L14, L15, R3, E3, L16, L17, L18, L19, L20, R4, E4, L21, L22, L23, L24, L25, R5, E5, L26, L27, L28, L29, L30, R6, E6, L31, L32, L33, L34, L35, R7, E7, L36, L37, L38, L39, L40, R8, E8, L41, L42, L43, L44, L45, R9, E9, L46, L47, L48, L49, L50, R10, E10, L51, L52, L53, L54, L55, R11, E11, L56, L57, L58, L59, L60, R12, E12, L61, L62, L63, L64, L65, R13, E13, L66, L67, L68, L69, L70, R14, E14, L71, L72, L73, L74, L75, R15, E15, L76, L77, L78, L79, L80, R16, E16, L81, L82, L83, L84, L85, L86, L87, R17, E17, R18A, R18B, R18C, R18D, R18E, E19];
 /* Interleaving (curriculum audit 2026-12): every weekly exam swaps its last two grammar questions and its
    last listening question for questions from earlier weeks' banks, so older topics come back. Mocks are untouched. */
+/* Answer positions: most multiple-choice items were written with the right answer first. Give every lesson, revision and warm-up question a fixed, mixed order (the same on every visit), so the right answer is not always A. Exams mix their options on their own; two-option items (Ja / Nein) keep their order. */
+(function mixOptionOrder(){
+  const seen = new WeakSet();
+  const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const mixq = (q, key) => {
+    if (!q || typeof q !== 'object' || seen.has(q) || (q.type && q.type !== 'mcq') || q.fixed || !Array.isArray(q.options) || q.options.length < 3 || !q.options.some(o => o && o.ok)) return;
+    seen.add(q);
+    const r = mulberry32(hash(key + ':' + (q.id || '') + ':' + q.options.map(o => o.t).join('|'))), b = q.options.slice();
+    for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+    q.options = b;
+  };
+  const each = (list, key) => { if (Array.isArray(list)) list.forEach(q => mixq(q, key)); };
+  const groups = (list, key) => { if (Array.isArray(list)) list.forEach(g => g && each(g.items, key + ':' + g.id)); };
+  LESSONS.forEach(l => {
+    if (l.exam) return;
+    each(l.TEST, l.id); each(l.QBANK, l.id); mixq(l.P2Q, l.id + ':p2');
+    groups(l.BASE_MINI, l.id); groups(l.MINI, l.id); groups(l.STATIC_MINI, l.id);
+    if (l.FOCUS) Object.keys(l.FOCUS).forEach(t => l.FOCUS[t] && each(l.FOCUS[t].items, l.id + ':' + t));
+  });
+  Object.keys(FBANKS).forEach(w => { const b = FBANKS[w]; if (b) Object.keys(b).forEach(t => b[t] && each(b[t].items, 'W' + w + ':' + t)); });
+})();
 (function interleaveWeeklyExams(){
   const banks = {};
   LESSONS.forEach(l => { if (l.revision && l.QBANK && l.QBANK.length && !banks[l.week]) banks[l.week] = l.QBANK; });
@@ -16055,6 +16076,8 @@ function renderEar(){
 }
 
 /* ================= multiple choice ================= */
+/* A saved answer's position, found by its text (option order can change between course versions). */
+const savedPick = (q, a) => { const k = a && a.a != null ? q.options.findIndex(o => o.t === a.a) : -1; return k >= 0 ? k : a.i; };
 function mcq(host, q, savedIdx, onPick){
   const answered = savedIdx != null;
   host.innerHTML = `<div class="q">${q.prompt ? `<p class="q-p">${q.prompt}</p>` : ''}
@@ -16095,7 +16118,7 @@ function renderMini(ls, g){
   const host = H(ls, 'mini-' + g.id); if (!host) return;
   const st = S(ls.id); const rec = st.mini[g.id] || (st.mini[g.id] = {});
   host.innerHTML = `<div class="mini">${g.items.map((it, k) => {
-    const r = rec[it.id], done = r && r.ok, tag = it.tag || g.tag;
+    const r0 = rec[it.id], r = r0 && it.type === 'mcq' && it.options ? Object.assign({}, r0, {i:savedPick(it, r0)}) : r0, done = r && r.ok, tag = it.tag || g.tag;
     let body;
     if (it.type === 'mcq') {
       body = `${it.say ? `<div><button class="listen-btn" type="button" data-say="${esc(it.say)}">${ICON}Play</button></div>` : ''}<div class="opts">${it.options.map((o, i) => `<button class="opt ${r && o.ok ? 'right' : ''} ${r && r.i === i && !o.ok ? 'wrong' : ''}" type="button" data-pick="${i}" ${r ? 'disabled' : ''}><span class="k">${'ABCD'[i]}</span><span lang="de">${esc(o.t)}</span></button>`).join('')}</div>`;
@@ -16379,7 +16402,7 @@ function renderTest(ls){
     <div class="dots" style="margin-bottom:14px">${dots}</div>${body}
     ${a ? `<div class="row" style="margin-top:14px"><button class="btn primary" type="button" data-t-next>${cur.idx < TEST.length - 1 ? 'Next question' : 'See my results'}</button></div>` : ''}`;
   if (q.type === 'mcq') {
-    mcq($('[data-tq]', host), q, a ? a.i : null, i => {
+    mcq($('[data-tq]', host), q, a ? savedPick(q, a) : null, i => {
       const ok = !!q.options[i].ok;
       answerQ(ls, q, {i, a:q.options[i].t, score: ok ? 10 : 0, verdict: ok ? 'correct' : 'wrong', feedback:q.why, corrected:q.model, by:'answer key', mistakes: ok ? [] : [M(q.tag, `Chose "${q.options[i].t}"`)]});
     });
