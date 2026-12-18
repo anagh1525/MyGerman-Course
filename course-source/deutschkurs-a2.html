@@ -1187,6 +1187,7 @@ function renderExam(ls){
   if (q.type === 'mcq') body += `<div class="opts">${q.options.map((o, i) => `<button class="opt ${a && a.i === i ? 'picked' : ''}" type="button" data-ex-pick="${i}" aria-pressed="${a && a.i === i}"><span class="k">${(q.keys || 'ABCD')[i]}</span>${o.de ? `<span lang="de">${esc(o.t)}</span>` : `<span>${esc(o.t)}</span>`}</button>`).join('')}</div>`;
   else if (q.type === 'write') body += `<textarea data-ex-ans placeholder="${esc(q.ph || '')}" spellcheck="false" aria-label="Your answer" style="min-height:130px">${a ? esc(a.a) : ''}</textarea>`;
   else body += `<input type="text" data-ex-ans placeholder="${esc(q.ph || '')}" autocomplete="off" spellcheck="false" aria-label="Your answer" value="${a ? esc(a.a) : ''}">`;
+  if (q.sec === 'sp' && q.type !== 'mcq' && SPEECH) body += `<div class="row" style="margin-top:8px;align-items:center">${MIC_BTN('Speak your answer')}<span class="small muted" data-mic-fb>Speak, then check the words in the box. You can also type.</span></div>`;
   const dots = QS.map((x, i) => `<button type="button" class="dot ${i === cur.idx ? 'cur' : ''} ${cur.answers[x.id] && cur.answers[x.id].a ? 'r' : ''}" data-ex-go="${i}" aria-label="Question ${i + 1}" style="cursor:pointer">${i + 1}</button>`).join('');
   host.innerHTML = `<div class="q-meta"><span class="chip blue">${esc(s.name)} · ${s.pts} points</span><span class="chip">Question ${cur.idx + 1} of ${QS.length}</span>${cur.practice ? '<span class="chip warn">Practice retake</span>' : ''}${ls.build ? '<span class="chip">Version ' + String(cur.seed % 10000).padStart(4, '0') + '</span>' : ''}</div>
     <div class="dots" style="margin-bottom:14px">${dots}</div>
@@ -1196,6 +1197,7 @@ function renderExam(ls){
       ${cur.idx < QS.length - 1 ? '<button class="btn primary" type="button" data-ex-next>Next</button>' : '<button class="btn primary" type="button" data-ex-review>Review and submit</button>'}</div>`;
   decorate(host);
   const fld = $('[data-ex-ans]', host);
+  wireMic($('[data-mic]', host), fld, $('[data-mic-fb]', host));
   let t;
   if (fld) { fld.oninput = () => { cur.answers[q.id] = {a:fld.value}; clearTimeout(t); t = setTimeout(save, 600); }; if (!reduced()) fld.focus({preventScroll:true}); }
   $$('[data-ex-pick]', host).forEach(b => b.onclick = () => { const i = +b.dataset.exPick; cur.answers[q.id] = {a:q.options[i].t, i}; save(); renderExam(ls); });
@@ -1471,7 +1473,7 @@ const EX2_SECTIONS = [
   {id:'rd', name:'Reading', skill:'Reading', pts:15, intro:'Read the text, then answer three questions.'},
   {id:'li', name:'Listening', skill:'Listening', pts:15, intro:'Each recording can be played <b>twice</b>, like in a real exam.'},
   {id:'wr', name:'Writing', skill:'Writing', pts:20, intro:'Two short texts. Full sentences, correct endings, capital letters.'},
-  {id:'sp', name:'Speaking', skill:'Speaking', pts:25, intro:'Five situations. <b>Say your answer out loud first</b>, then type exactly what you said. Use the practice details given, never your real ones.'}
+  {id:'sp', name:'Speaking', skill:'Speaking', pts:25, intro:'Five situations. <b>Say your answer out loud</b>: press Speak your answer and the browser writes it down (check it), or type exactly what you said. Use the practice details given, never your real ones.'}
 ];
 function mulberry32(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const newSeed = () => ((Date.now() % 2147483647) ^ Math.floor(Math.random() * 2147483647)) >>> 0 || 7;
@@ -14950,7 +14952,7 @@ const EX22_SECTIONS = [
   {id:'rd', name:'Lesen (Reading)', skill:'Reading', pts:25, intro:'Lesen, 30 Minuten, 20 Aufgaben. Teil 1: ein Zeitungsartikel (a, b oder c). Teil 2: eine Informationstafel (Wohin gehen Sie?). Teil 3: eine E-Mail (a, b oder c). Teil 4: sechs Anzeigen (a–f) für fünf Personen; für eine Person passt keine Anzeige (X). <i>English: 20 questions in four parts; in Teil 4, one person has no matching ad.</i>'},
   {id:'li', name:'Hören (Listening)', skill:'Listening', pts:25, intro:'Hören, etwa 30 Minuten, 20 Aufgaben. Teil 1: kurze Ansagen (zweimal). Teil 2: Was macht eine Person wann? Neun Möglichkeiten a–i, jeder Buchstabe nur einmal (einmal hören). Teil 3: kurze Gespräche (einmal). Teil 4: ein Radio-Interview mit zwei Personen, Ja oder Nein (zweimal). <i>English: here every recording plays at most twice; in Teil 2 and Teil 3, try to answer after one play.</i>'},
   {id:'wr', name:'Schreiben (Writing)', skill:'Writing', pts:25, intro:'Schreiben, 30 Minuten. Teil 1: eine Nachricht, 20–30 Wörter (10 Punkte). Teil 2: eine E-Mail, 30–40 Wörter (15 Punkte). Schreiben Sie zu allen drei Punkten, mit Anrede und Gruß. <i>English: cover all three points, with greeting and sign-off.</i>'},
-  {id:'sp', name:'Sprechen (Speaking)', skill:'Speaking', pts:25, intro:'Sprechen mit einem simulierten Partner. Teil 1: Fragen stellen und beantworten, mit Karten (8 Punkte). Teil 2: über sich sprechen (8 Punkte). Teil 3: gemeinsam etwas planen (9 Punkte). <b>Sprechen Sie jede Antwort laut</b> und tippen Sie dann genau, was Sie gesagt haben. Sie können Details erfinden. <i>English: say each answer out loud, then type it; made-up details are fine.</i>'}
+  {id:'sp', name:'Sprechen (Speaking)', skill:'Speaking', pts:25, intro:'Sprechen mit einem simulierten Partner. Teil 1: Fragen stellen und beantworten, mit Karten (8 Punkte). Teil 2: über sich sprechen (8 Punkte). Teil 3: gemeinsam etwas planen (9 Punkte). <b>Sprechen Sie jede Antwort laut</b>: mit „Speak your answer“ schreibt der Browser mit (bitte prüfen), oder tippen Sie genau, was Sie gesagt haben. Sie können Details erfinden. <i>English: say each answer out loud, then type it; made-up details are fine.</i>'}
 ];
 const JN = ok => [Object.assign({t:'Ja'}, ok ? {ok:1} : {}), Object.assign({t:'Nein'}, ok ? {} : {ok:1})];
 const OPT = (list, de1) => list.map((t, i) => Object.assign({t}, i === 0 ? {ok:1} : {}, de1 ? {de:1} : {}));
@@ -15179,7 +15181,7 @@ const EXT22_SECTIONS = [
   {id:'li', name:'Hören (Listening)', skill:'Listening', pts:25, intro:'Hören, etwa 20 Minuten, 15 Aufgaben (in der Prüfung 15 Punkte). Teil 1: fünf Telefonnachrichten, ergänzen Sie die Notiz (zweimal). Teil 2: fünf Radio-Ansagen, a, b oder c (einmal). Teil 3: ein Gespräch, fünf Personen und neun Orte a–i (zweimal). <i>English: here each part counts 25 of 100; your result page converts to telc points.</i>'},
   {id:'rd', name:'Lesen (Reading)', skill:'Reading', pts:25, intro:'Lesen, 15 Aufgaben (in der Prüfung 15 Punkte; Lesen und Schreiben zusammen 50 Minuten). Teil 1: ein Wegweiser (a, b oder c). Teil 2: ein Zeitungstext (richtig oder falsch). Teil 3: acht Anzeigen (a–h) für fünf Situationen; für eine Situation passt keine Anzeige (X).'},
   {id:'wr', name:'Schreiben (Writing)', skill:'Writing', pts:25, intro:'Schreiben (in der Prüfung 15 Punkte). Teil 1: ein Formular, fünf Lücken (5 Punkte). Teil 2: eine Antwort, etwa 40 Wörter, zu drei von vier Punkten, mit Anrede und Gruß (10 Punkte).'},
-  {id:'sp', name:'Sprechen (Speaking)', skill:'Speaking', pts:25, intro:'Sprechen mit einem simulierten Partner (in der Prüfung 15 Punkte). Teil 1: sich vorstellen und eine Frage beantworten (3 Punkte). Teil 2: Alltagsgespräch mit Karten, drei Fragen stellen und drei Fragen beantworten (6 Punkte). Teil 3: etwas aushandeln (6 Punkte). <b>Sprechen Sie jede Antwort laut</b> und tippen Sie dann, was Sie gesagt haben. Sie können Details erfinden.'}
+  {id:'sp', name:'Sprechen (Speaking)', skill:'Speaking', pts:25, intro:'Sprechen mit einem simulierten Partner (in der Prüfung 15 Punkte). Teil 1: sich vorstellen und eine Frage beantworten (3 Punkte). Teil 2: Alltagsgespräch mit Karten, drei Fragen stellen und drei Fragen beantworten (6 Punkte). Teil 3: etwas aushandeln (6 Punkte). <b>Sprechen Sie jede Antwort laut</b>: mit „Speak your answer“ schreibt der Browser mit (bitte prüfen), oder tippen Sie, was Sie gesagt haben. Sie können Details erfinden.'}
 ];
 const RF22 = ok => [Object.assign({t:'Richtig'}, ok ? {ok:1} : {}), Object.assign({t:'Falsch'}, ok ? {} : {ok:1})];
 /* The last step of A2: its "next" line points to B1, as A1's last exam pointed to A2 (content helper; set when the page is built). */
@@ -16011,10 +16013,11 @@ function renderRP(ls){
   const t = turns[rp.turn];
   inp.innerHTML = `<div class="rp-input"><p class="task" style="margin:0"><b>Your turn:</b> ${esc(t.task)} <button class="btn link" type="button" data-rp-hint>Need a hint?</button></p>
     <p class="small muted" data-rp-hinttext hidden>${esc(t.hint)}</p>
-    <form class="row" data-rp-form><input type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Type your answer in German" aria-label="Your answer in German"><button class="btn primary" type="submit">Send</button></form>
-    <p class="small muted" style="margin:0">Say it out loud first, then type it. ue / ss work if you can't type ü / ß.</p>
+    <form class="row" data-rp-form><input type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Type your answer in German" aria-label="Your answer in German"><button class="btn primary" type="submit">Send</button>${MIC_BTN()}</form>
+    <p class="small muted" style="margin:0" data-mic-fb>${SPEECH ? 'Press <b>Speak</b> and say your answer: it is written into the box, and you can correct it before you send. Or say it out loud and type it.' : 'Say it out loud first, then type it.'} ue / ss work if you can't type ü / ß.</p>
     ${rp.retry ? '<p class="small muted" style="margin:0">Try again, using the feedback above. Your first try is what counts for the score. <button class="btn link" type="button" data-rp-skip>Skip to the next line</button></p>' : ''}</div>`;
   $('[data-rp-hint]', inp).onclick = () => { $('[data-rp-hinttext]', inp).hidden = false; };
+  wireMic($('[data-mic]', inp), $('[data-rp-form] input', inp), $('[data-mic-fb]', inp));
   const adv = () => { rp.retry = false; rp.turn++; if (rp.turn < turns.length) { if (turns[rp.turn].narr) rp.log.push({k:'narr', text:turns[rp.turn].narr}); rp.log.push({k:'them', i:rp.turn}); } else markPart(ls, 5); };
   const skip = $('[data-rp-skip]', inp); if (skip) skip.onclick = () => { adv(); save(); renderRP(ls); };
   $('[data-rp-form]', inp).onsubmit = async e => {
@@ -16298,6 +16301,32 @@ Reply with only JSON: {"explain":"…","examples":["…","…"]}`, {modelTier:'q
 // "Say it out loud": the browser's own speech recognition (free, no AI quota) hears the sentence and
 // compares it with the saved correct answer, the same way as typing. Hidden where the browser has none.
 const SPEECH = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+/* Speak instead of typing: the browser's own speech recognition (free, no AI quota) writes what it hears into the answer box. Typing always works too; hidden where the browser has no speech recognition. */
+const MIC_BTN = label => SPEECH ? `<button class="btn" type="button" data-mic>${label || 'Speak'}</button>` : '';
+function wireMic(btn, field, fb){
+  if (!btn || !field || !SPEECH) return;
+  btn.onclick = () => {
+    let rec;
+    try { rec = new SPEECH(); } catch (e) { if (fb) fb.textContent = 'Speaking isn’t available in this browser. Type your answer instead.'; return; }
+    rec.lang = 'de-DE'; rec.interimResults = false; rec.maxAlternatives = 1;
+    const label = btn.textContent; btn.disabled = true; btn.textContent = 'Listening… speak now';
+    let heard = false;
+    rec.onresult = ev => {
+      heard = true;
+      let t = String((ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || '').trim();
+      if (!t) return;
+      t = t.charAt(0).toUpperCase() + t.slice(1);
+      if (!/[.!?]$/.test(t)) t += '.';
+      field.value = field.tagName === 'TEXTAREA' && field.value.trim() ? field.value.trim() + ' ' + t : t;
+      field.dispatchEvent(new Event('input', {bubbles:true}));
+      if (fb) fb.textContent = 'Check what I wrote down and correct it if needed (for example a ? at the end of a question).';
+      try { field.focus({preventScroll:true}); } catch (e) {}
+    };
+    rec.onerror = ev => { heard = true; if (fb) fb.textContent = ev.error === 'not-allowed' || ev.error === 'service-not-allowed' ? 'Allow the microphone for this page to answer by speaking, or type your answer.' : ev.error === 'no-speech' ? 'I didn’t hear anything. Try again, or type your answer.' : 'Speech recognition stopped. Try again, or type your answer.'; };
+    rec.onend = () => { btn.disabled = false; btn.textContent = label; if (!heard && fb) fb.textContent = 'I didn’t hear anything. Try again, or type your answer.'; };
+    try { rec.start(); } catch (e) { btn.disabled = false; btn.textContent = label; }
+  };
+}
 function mmSay(R, m, el, btn){
   const out = $('[data-mm-say-fb]', el);
   let rec;
