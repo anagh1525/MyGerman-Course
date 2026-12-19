@@ -16,3 +16,4 @@ src/generated/
 firebase-debug.log*
 firestore-debug.log*
 course-audio/coverage.json
+__pycache__/

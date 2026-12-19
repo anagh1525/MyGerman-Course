@@ -130,6 +130,18 @@ export function initCourseAudio({ getToken = null } = {}) {
     return urls.every(Boolean) ? urls : null;
   }
 
+  /**
+   * Clips for a phrase in the wanted voice, else in another natural voice (a female clip that was left
+   * out because a check found it unclear gets the male one), else null for browser speech.
+   */
+  async function clipsFor(voice, key, parts) {
+    for (const v of [voice, ...VOICES.filter((x) => x !== voice)]) {
+      const urls = await urlsFor(v, audioId(v.voice, key), parts);
+      if (urls) return urls;
+    }
+    return null;
+  }
+
   /** The voice for a phrase: the chosen one, or for every second turn of a dialogue the other one. */
   function voiceFor(opt) {
     if (opt.turn !== 1 || VOICES.length < 2) return natural;
@@ -143,9 +155,8 @@ export function initCourseAudio({ getToken = null } = {}) {
     const key = audioKey(text);
     if (!key) return null;
     const voice = voiceFor(opt);
-    const id = audioId(voice.voice, key);
     const parts = piecesOf(text);
-    if (misses.has(ck(voice, id)) && !parts) return null;
+    if (!parts && VOICES.every((v) => misses.has(ck(v, audioId(v.voice, key))))) return null;
 
     try { speechSynthesis.cancel(); } catch { /* no speech synthesis */ }
     const my = ++tts.seq;
@@ -170,7 +181,7 @@ export function initCourseAudio({ getToken = null } = {}) {
         resolve(tts.speak(text, Object.assign({}, opt, { __dkDevice: true })));
       };
       pending = { done };
-      urlsFor(voice, id, parts).then((urls) => {
+      clipsFor(voice, key, parts).then((urls) => {
         if (settled || tts.seq !== my) return done(false);
         if (!urls) return fallback();
         let i = 0;
