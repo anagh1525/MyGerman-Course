@@ -142,7 +142,7 @@ const SCRIPT_PATCHES = [
     "\nshowView(window.__dkInitialView ? window.__dkInitialView() : (location.hash || '#lesson').slice(1));\n",
     'first tab'],
 ];
-const HOOK = `window.__dk = { LESSONS, PARTS, S, byId, wkOf, LBL, officialOf, unlocked, startedL, pickLesson, openLesson, showView, summaryText,
+const HOOK = `window.__dk = { LESSONS, PARTS, S, byId, wkOf, LBL, officialOf, unlocked, startedL, pickLesson, openLesson, showPart, showView, summaryText, TTS,
   getState: () => state, setState: (s) => { state = migrate(s); Store.saveLocal(); renderAll(); } };
 ${BOOT}`;
 

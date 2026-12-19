@@ -109,7 +109,7 @@ async function signUp(p, email, password, name) {
 
   // Natural voice for guests: sample-lesson clips only, browser voice for the rest.
   await p.goto(BASE + '/a1#lesson'); await ready(p);
-  ok(await p.$eval('.voice-select', (s) => s.options[0].textContent.includes('Thorsten') && s.value === 'dk:natural'), 'voice menu offers the natural voice first, selected by default');
+  ok(await p.$eval('.voice-select', (s) => s.options[0].textContent.includes('Thorsten') && s.value === 'dk:natural:thorsten'), 'voice menu offers the natural voice first, selected by default');
   const pubResp = await clickSay(p, 'A1-W1-L1');
   ok(pubResp && pubResp.status() === 200 && pubResp.headers()['content-type'] === 'audio/mpeg', 'guest: a Lesson 1 speaker plays its recorded clip');
   const pubApi = await clip(PUB.id);

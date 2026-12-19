@@ -15,3 +15,5 @@ src/generated/
 .DS_Store
 firebase-debug.log*
 firestore-debug.log*
+course-audio/coverage.json
+__pycache__/

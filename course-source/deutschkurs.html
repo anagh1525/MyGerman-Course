@@ -5250,7 +5250,7 @@ function priceOf(raw){
   return e == null || c == null ? null : {e, c};
 }
 const fmtPrice = (e, c) => `${e},${String(c).padStart(2, '0')} €`;
-const priceWords = (e, c) => e && c ? `${numWord(e)} Euro ${numWord(c)}` : e ? `${numWord(e)} Euro` : `${numWord(c)} Cent`;
+const priceWords = (e, c) => { const eu = e === 1 ? 'ein' : numWord(e); return e && c ? `${eu} Euro ${numWord(c)}` : e ? `${eu} Euro` : `${numWord(c)} Cent`; };
 const priceGrade = (e, c, opts) => raw => {
   opts = opts || {};
   const p = priceOf(raw), model = opts.words ? priceWords(e, c) : fmtPrice(e, c);

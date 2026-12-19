@@ -47,7 +47,7 @@ async function signIn(pg, email, password) {
 (async () => {
   const b = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
   const errs = [];
-  // A2 phrases have no natural-voice clip yet: /api/course-audio answers 404 and the browser voice plays.
+  // Clip requests may answer 404 for text without a clip (the browser voice plays it); see tests/audio-e2e.mjs.
   const watch = (pg, n) => {
     pg.on('pageerror', (e) => errs.push(n + ' PAGEERR ' + e));
     pg.on('response', (r) => { if (r.status() === 404 && !r.url().includes('/api/course-audio')) errs.push(n + ' 404 ' + r.url()); });

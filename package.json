@@ -16,6 +16,7 @@
     "test:revision": "node tests/revision-mistakes.mjs",
     "test:e2e": "node tests/e2e.mjs",
     "test:a2": "node tests/a2-e2e.mjs",
+    "test:audio": "node tests/audio-e2e.mjs",
     "audio:harvest": "node scripts/audio/harvest.mjs",
     "audio:status": "node scripts/audio/harvest.mjs --check"
   },
