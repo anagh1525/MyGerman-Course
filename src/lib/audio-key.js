@@ -13,6 +13,7 @@
  */
 export const VOICES = [
   { key: 'thorsten', voice: 'de_DE-thorsten-medium@fd270eb3', name: 'Thorsten', kind: 'male', api: '/api/course-audio', dir: 'clips', publicIds: 'public-ids.json' },
+  { key: 'kerstin', voice: 'pocket-tts-german_24l@3e82814a|kerstin-ref-1', name: 'Kerstin', kind: 'female', api: '/api/course-audio-kerstin', dir: 'clips-kerstin', publicIds: 'public-ids-kerstin.json', pocket: { language: 'german_24l', voice: 'scripts/audio/voices/kerstin-ref.wav' } },
 ];
 
 /** The default voice (Piper model and the first 8 hex digits of its file hash). */

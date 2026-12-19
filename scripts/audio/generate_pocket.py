@@ -1,15 +1,18 @@
 """Clips for a second natural voice made with Kyutai's Pocket TTS (see docs/AUDIO.md, "The voices").
 
     python3 -m venv .scratch/pocket && .scratch/pocket/bin/pip install -r scripts/audio/requirements-pocket.txt
-    .scratch/pocket/bin/python scripts/audio/generate_pocket.py --voice KEY [--jobs 2] [--only ID,ID] [--limit N]
+    .scratch/pocket/bin/python scripts/audio/generate_pocket.py --voice KEY [--config FILE] [--jobs 2] [--only ID,ID] [--limit N]
 
 KEY is a voice from VOICES in src/lib/audio-key.js that has a `pocket` entry, for example
-{ key: 'eve', voice: 'pocket-tts-german@1e08e6a2|eve', pocket: { language: 'german', voice: 'eve' }, dir: 'clips-eve' }.
+{ key: 'kerstin', voice: 'pocket-tts-german_24l@3e82814a|kerstin-ref-1', dir: 'clips-kerstin',
+  pocket: { language: 'german_24l', voice: 'scripts/audio/voices/kerstin-ref.wav' } }.
 The clip ids come from course-audio/phrases.json (`ids`), written by `npm run audio:harvest`.
 
-- Uses the official `pocket-tts` package and the public model without voice cloning
-  (kyutai/pocket-tts-without-voice-cloning, CC BY 4.0); `pocket.voice` is one of its preset voices,
-  or a path to an exported voice (.safetensors) for a voice made from your own recording.
+- Uses the official `pocket-tts` package. `pocket.voice` is a preset voice name or a path (from the repo
+  root) to a short recording of the speaker; a recording needs the voice-cloning weights of the gated
+  kyutai/pocket-tts model (accept its terms on Hugging Face and run `hf auth login` once).
+- `--config FILE` loads a pocket-tts YAML config instead of `pocket.language`, for example a copy of
+  german_24l.yaml whose weights_path / tokenizer_path point at local files (no Hugging Face login).
 - Skips phrases that already have a clip and deletes clips whose phrase is gone, like generate.py.
 - Text gets the same date, separator and "expand" handling as the Thorsten clips (generate.py), but
   not the "respell" entries of lexicon.json, which are for Piper's phonemiser.
@@ -40,7 +43,10 @@ def voice_config(key):
     if not pm:
         sys.exit(f'[pocket] voice {key!r} has no pocket: {{ language, voice }} entry')
     pget = lambda name: (re.search(name + r":\s*'([^']*)'", pm.group(1)) or [None, None])[1]
-    return {'dir': get('dir'), 'language': pget('language') or 'german', 'preset': pget('voice')}
+    preset = pget('voice')
+    if preset and '/' in preset:
+        preset = str(ROOT / preset)
+    return {'dir': get('dir'), 'language': pget('language') or 'german', 'preset': preset}
 
 
 _exp = None
@@ -60,14 +66,16 @@ def speech_text(key):
 _model = _state = None
 
 
-def _init(language, preset, jobs):
+def _init(language, preset, jobs, config=None):
     global _model, _state
     import warnings
     warnings.filterwarnings('ignore')
     import torch
     torch.set_num_threads(max(1, (os.cpu_count() or 2) // jobs))
     from pocket_tts import TTSModel
-    _model = TTSModel.load_model(language=language)
+    _model = TTSModel.load_model(config=config) if config else TTSModel.load_model(language=language)
+    if preset.endswith('.wav') and not getattr(_model, 'has_voice_cloning', True):
+        raise SystemExit('[pocket] a recorded voice needs the voice-cloning weights (kyutai/pocket-tts, see above)')
     _state = _model.get_state_for_audio_prompt(preset)
 
 
@@ -96,6 +104,7 @@ def _make(job):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--voice', required=True)
+    ap.add_argument('--config', default='', help='pocket-tts YAML config to load instead of pocket.language')
     ap.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 2) // 2))
     ap.add_argument('--only', default='', help='comma-separated clip ids to (re)make')
     ap.add_argument('--limit', type=int, default=0, help='make at most this many clips (for a trial run)')
@@ -125,7 +134,7 @@ def main():
     if not jobs:
         return
     done, secs = 0, 0.0
-    with ProcessPoolExecutor(args.jobs, initializer=_init, initargs=(cfg['language'], cfg['preset'], args.jobs)) as ex:
+    with ProcessPoolExecutor(args.jobs, initializer=_init, initargs=(cfg['language'], cfg['preset'], args.jobs, args.config or None)) as ex:
         for _, dur in ex.map(_make, jobs, chunksize=4):
             done += 1
             secs += dur
